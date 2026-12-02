@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fast Multiplication & Division</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm, patient coach for a capable Grade 9 student who still calculates slowly
+   IDEA: a squared-paper exercise book (buku kotak-kotak) that marks itself as you practise
+   PICTURE: the live 10×10 times-table grid; each fact turns green, yellow or red as it is practised
+   COLOUR and TYPE: paper white, coral-red bands, teal support, sunflower accent; Lexend (designed for reading fluency)
+   LAYOUT: red hero with the grid, sticky section links, lesson pages stacked in session order */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf7,#15141b);--ink:light-dark(#1f1c2c,#f2efe8);--mut:light-dark(#625e70,#aba7b8);
+--line:light-dark(#efe9dc,#24232c);--card:light-dark(#ffffff,#1e1d26);--bd:light-dark(#e2dccd,#34323e);
+--red:light-dark(#e04e35,#e8604a);--teal:light-dark(#0d6f7e,#46c3d3);--tealbg:light-dark(#e3f3f5,#163238);
+--sun:#ffc83d;--sunbg:light-dark(#fff4d1,#3a3115);--ok:light-dark(#1d8048,#58d38f);--okbg:light-dark(#e2f5ea,#15301f);
+--bad:light-dark(#c2331d,#ff7d68);--badbg:light-dark(#fde6e1,#3a1c17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:.3em 0 .8em}
+.tr{display:block;font-size:.86em;font-style:italic;color:var(--mut);font-weight:400;line-height:1.45}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.hero{background:var(--red);color:#fff}
+.hero .tr{color:#ffe1d9}
+.hero .in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.brand{font-weight:600;font-size:14px;opacity:.9;margin-bottom:10px}
+.lead{font-size:17px;max-width:34em}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.paper{background:var(--card);color:var(--ink);border-radius:16px;padding:14px;box-shadow:0 18px 0 -8px rgba(0,0,0,.18)}
+.tt{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
+.tt button,.tt span{aspect-ratio:1;display:grid;place-items:center;font:600 clamp(11px,1.6vw,16px) Lexend,sans-serif;border-radius:6px;border:0;padding:0;font-variant-numeric:tabular-nums}
+.tt span{color:var(--mut);font-weight:700}
+.tt button{background:var(--line);color:var(--ink);cursor:pointer}
+.tt button.g{background:#bfe8cf;color:#0e3d22}.tt button.y{background:#ffe08a;color:#4a3700}.tt button.r{background:#f7b3a6;color:#5a160b}
+.tt button.hl{outline:2px solid var(--teal);outline-offset:-2px}
+.tt button.sel{outline:3px solid var(--ink);outline-offset:-3px}
+.ttbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:10px;font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.info{margin-top:10px;background:var(--tealbg);border-radius:10px;padding:10px 12px;font-size:15px;min-height:64px}
+.nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px;align-items:center;padding:6px max(3vw,10px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--line)}
+.nav .st{margin-left:auto;flex:none;font-size:13px;white-space:nowrap;background:var(--sunbg);padding:6px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.sec-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.time{background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.wh{background:#fff;border-color:#fff;color:#b5361f}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--mut);min-height:36px;padding:4px 8px}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ex{background:var(--sunbg);border-radius:10px;padding:10px 12px;margin:8px 0;font-variant-numeric:tabular-nums}
+.ex b{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.plan .t{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan .n{font-size:13px;background:var(--tealbg);color:var(--teal);font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.plan a{color:var(--ink);font-weight:700}
+.rules{width:100%;border-collapse:collapse;font-size:15px}
+.rules td,.rules th{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:left;vertical-align:top}
+.big{font-size:22px;font-weight:700}
+/* drill */
+.drill{border:2px solid var(--ink);border-radius:14px;padding:14px 16px;background:var(--card);margin-top:12px}
+.dh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;font-weight:600}
+.dh .x{margin-left:auto}
+.dh .clk{background:var(--red);color:#fff;border-radius:8px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.dq{font-size:clamp(28px,6.5vw,46px);font-weight:700;text-align:center;padding:14px 0 8px;font-variant-numeric:tabular-nums;line-height:1.2}
+.dq.word{font-size:18px;text-align:left;font-weight:500;line-height:1.5}
+.dq .tr{font-size:.5em}.dq.word .tr{font-size:.88em}
+.din{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:end}
+.din label{display:grid;gap:2px;font-size:13px;color:var(--mut);text-align:center}
+.ans{font:inherit;font-size:28px;font-weight:700;width:min(200px,70vw);text-align:center;padding:6px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.ans.okk{border-color:var(--ok);background:var(--okbg)}.ans.no{border-color:var(--bad);background:var(--badbg)}
+.mc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
+.mc .btn{min-width:140px}
+.fb{margin-top:10px;border-radius:10px;padding:0 12px;font-variant-numeric:tabular-nums}
+.fb.ok{background:var(--okbg);padding:10px 12px}.fb.no{background:var(--badbg);padding:10px 12px}.fb.hint{background:var(--sunbg);padding:10px 12px}
+.fb strong{font-size:18px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.sum div{background:var(--tealbg);border-radius:10px;padding:10px;text-align:center}
+.sum b{display:block;font-size:clamp(24px,4vw,32px);color:var(--teal)}
+.wl{font-size:15px;columns:2 220px;margin:6px 0}
+/* long division */
+.ldwrap{overflow-x:auto;padding:8px 0}
+.ld{border-collapse:collapse;font:700 26px/1.2 Lexend,sans-serif;font-variant-numeric:tabular-nums;margin:0 auto}
+.ld td{min-width:1.1em;text-align:center;padding:2px 3px}
+.ld td.lft{text-align:right;padding-right:6px;color:var(--mut)}
+.ld .top{border-top:3px solid var(--ink)}
+.ld .bl{border-left:3px solid var(--ink);border-top-left-radius:14px}
+.ld .ul{border-bottom:3px solid var(--ink)}
+.ld .hid{visibility:hidden}
+.ld .now{color:var(--red)}
+.ld .dn{color:var(--teal)}
+.ld.sm{font-size:19px}
+.stepbox{background:var(--sunbg);border-radius:10px;padding:10px 12px;min-height:74px;margin-top:8px}
+.ladder{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;color:var(--mut)}
+.ladder b{color:var(--ink)}
+/* area model */
+.am{border-collapse:separate;border-spacing:4px;font-variant-numeric:tabular-nums;margin:6px 0}
+.am td,.am th{padding:8px 12px;border-radius:8px;text-align:center;font-weight:600}
+.am th{background:var(--tealbg);color:var(--teal)}
+.am td{background:var(--sunbg)}
+.am .c0{background:transparent}
+.field{display:grid;gap:4px;font-size:14px;font-weight:600}
+.field input,.field select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);width:120px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.hist{display:grid;gap:6px;margin-top:8px}
+.hist div{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.hist i{display:block;height:14px;border-radius:6px;background:var(--red)}
+.hist span:last-child{text-align:right;font-weight:700}
+.foot{text-align:center;font-size:13px;color:var(--mut);padding:30px 16px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.plan li{grid-template-columns:minmax(0,1fr)}.plan .t{font-size:17px}.ld{font-size:21px}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="wrap in">
+  <div>
+   <div class="brand">Math Tutoring by Deni · Grade 9 / Kelas 9</div>
+   <h1>Faster multiplication &amp; division<span class="tr" style="font-size:.5em;margin-top:6px">Perkalian &amp; pembagian lebih cepat</span></h1>
+   <p class="lead">Speed comes from two things: knowing the basic facts by heart, and using smart shortcuts instead of counting. Practise both here.<span class="tr">Kecepatan berasal dari dua hal: hafal fakta dasar, dan memakai jalan pintas cerdas, bukan menghitung satu-satu. Latih keduanya di sini.</span></p>
+   <div class="btns">
+    <a class="btn wh" href="#sprint">Start: 60-second test<span class="tr" style="color:#b5361f">Mulai: tes 60 detik</span></a>
+    <a class="btn alt" style="border-color:#fff;color:#fff" href="#plan">2-hour plan<span class="tr">Rencana 2 jam</span></a>
+   </div>
+  </div>
+  <div class="paper">
+   <div class="tt" id="tt"></div>
+   <div class="ttbar">
+    <div class="leg"><span><i style="background:var(--line)"></i>not yet / belum</span><span><i style="background:#bfe8cf"></i>fast / cepat</span><span><i style="background:#ffe08a"></i>slow / lambat</span><span><i style="background:#f7b3a6"></i>often wrong / sering salah</span></div>
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="hide"> Hide answers / Sembunyikan</label>
+   </div>
+   <div class="info" id="info">Tap any square to see a shortcut for that fact. The grid colours itself as you practise.<span class="tr">Klik kotak mana pun untuk melihat jalan pintas fakta itu. Warna kotak berubah sesuai hasil latihanmu.</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+ <a href="#plan">Plan</a><a href="#sprint">Speed test</a><a href="#facts">Times table</a><a href="#tricks">Tricks ×</a><a href="#column">Column ×</a><a href="#division">Division ÷</a><a href="#longdiv">Porogapit</a><a href="#signs">Signs &amp; order</a><a href="#arena">Arena</a><a href="#report">Report</a>
+ <span class="st" id="stat">0 answered</span>
+</nav>
+
+<main>
+<section class="band" id="plan"><div class="wrap">
+ <div class="sec-head"><h2>2-hour lesson plan<span class="tr">Rencana pelajaran 2 jam</span></h2><span class="time">120 min · ±380 questions / soal</span></div>
+ <ol class="plan">
+  <li><span class="t">00–08</span><div><a href="#sprint">Speed test #1 (diagnostic)</a><span class="tr">Tes kecepatan #1 — catat skor awal. Ulangi 2× untuk perkalian dan pembagian.</span></div><span class="n">±40</span></li>
+  <li><span class="t">08–25</span><div><a href="#facts">Times-table patterns + weak facts</a><span class="tr">Pola tabel perkalian, lalu latih fakta yang merah/kuning di tabel.</span></div><span class="n">±60</span></li>
+  <li><span class="t">25–50</span><div><a href="#tricks">8 fast multiplication tricks</a><span class="tr">8 trik perkalian cepat — 10 soal per trik.</span></div><span class="n">±80</span></li>
+  <li><span class="t">50–62</span><div><a href="#column">Area model &amp; column multiplication</a><span class="tr">Metode kotak (luas) dan perkalian bersusun.</span></div><span class="n">±30</span></li>
+  <li><span class="t">62–67</span><div>Break<span class="tr">Istirahat — minum, regangkan badan.</span></div><span class="n">—</span></li>
+  <li><span class="t">67–80</span><div><a href="#division">Division facts, divisibility, ÷ tricks</a><span class="tr">Fakta pembagian, ciri habis dibagi, trik pembagian.</span></div><span class="n">±50</span></li>
+  <li><span class="t">80–95</span><div><a href="#longdiv">Long division (porogapit)</a><span class="tr">Pembagian bersusun dengan langkah B-K-K-T.</span></div><span class="n">±25</span></li>
+  <li><span class="t">95–105</span><div><a href="#signs">Negative numbers &amp; order of operations</a><span class="tr">Bilangan negatif dan urutan operasi hitung.</span></div><span class="n">±30</span></li>
+  <li><span class="t">105–115</span><div><a href="#arena">Practice arena + word problems</a><span class="tr">Latihan campuran dan soal cerita.</span></div><span class="n">±40</span></li>
+  <li><span class="t">115–120</span><div><a href="#sprint">Speed test #2 + reflection</a><span class="tr">Tes kecepatan #2 — bandingkan dengan skor awal di bagian Laporan.</span></div><span class="n">±25</span></li>
+ </ol>
+ <p style="margin-top:14px;font-size:14px">Every practice set makes new random questions, so there is never a shortage. Press <b>Enter</b> to check and Enter again for the next question.<span class="tr">Setiap set latihan membuat soal acak baru, jadi soal tidak pernah habis. Tekan <b>Enter</b> untuk memeriksa, lalu Enter lagi untuk soal berikutnya.</span></p>
+</div></section>
+
+<section class="band" id="sprint" style="background:var(--sunbg)"><div class="wrap">
+ <div class="sec-head"><h2>60-second speed test<span class="tr">Tes kecepatan 60 detik</span></h2><span class="time">Target: 30+ per minute</span></div>
+ <p>Answer as many basic facts as you can in one minute. Don't count on your fingers — if you don't know it, guess and move on. The grid above learns which facts are slow.<span class="tr">Jawab fakta dasar sebanyak mungkin dalam satu menit. Jangan berhitung dengan jari — kalau tidak tahu, tebak lalu lanjut. Tabel di atas akan mencatat fakta mana yang lambat.</span></p>
+ <div class="row">
+  <button class="btn red" data-sprint="tbl">× facts / fakta perkalian</button>
+  <button class="btn" data-sprint="divf">÷ facts / fakta pembagian</button>
+  <button class="btn alt" data-sprint="tbl,divf,miss">Mixed / campuran</button>
+ </div>
+ <div id="sprintHost"></div>
+</div></section>
+
+<section class="band" id="facts"><div class="wrap">
+ <div class="sec-head"><h2>Know the times table by heart<span class="tr">Hafal tabel perkalian</span></h2><span class="time">17 min</span></div>
+ <div class="grid2">
+  <div class="card">
+   <h3>You only need to learn 36 facts<span class="tr">Kamu hanya perlu menghafal 36 fakta</span></h3>
+   <p>×1, ×2, ×5 and ×10 are easy. And 7×8 is the same as 8×7, so the table is really half as big. What's left are the "hard" facts with 3, 4, 6, 7, 8 and 9.<span class="tr">×1, ×2, ×5 dan ×10 itu mudah. Dan 7×8 sama dengan 8×7, jadi tabelnya sebenarnya hanya setengah. Yang tersisa adalah fakta "sulit" dengan 3, 4, 6, 7, 8 dan 9.</span></p>
+   <div class="ex">The hardest five / Lima tersulit: <b>6×7=42</b> · <b>6×8=48</b> · <b>7×8=56</b> · <b>7×7=49</b> · <b>8×8=64</b><br>Tip: <b>5, 6, 7, 8 → 56 = 7×8</b></div>
+  </div>
+  <div class="card">
+   <h3>Build hard facts from easy ones<span class="tr">Bangun fakta sulit dari fakta mudah</span></h3>
+   <table class="rules">
+    <tr><td><b>×4</b></td><td>double, double again<span class="tr">gandakan 2 kali: 7→14→28</span></td></tr>
+    <tr><td><b>×8</b></td><td>double three times<span class="tr">gandakan 3 kali: 6→12→24→48</span></td></tr>
+    <tr><td><b>×6</b></td><td>×5, plus one more<span class="tr">×5 lalu tambah satu lagi: 7×5=35, +7=42</span></td></tr>
+    <tr><td><b>×9</b></td><td>×10, minus one<span class="tr">×10 lalu kurangi satu: 7×10=70, −7=63</span></td></tr>
+    <tr><td><b>×3</b></td><td>double, plus one more<span class="tr">gandakan lalu tambah satu: 8×2=16, +8=24</span></td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Practise the facts<span class="tr">Latih fakta</span></h3>
+  <div class="row">
+   <button class="btn" data-drill="tbl" data-n="20">All facts ×20</button>
+   <button class="btn red" data-drill="hard" data-n="20">Hard facts / fakta sulit ×20</button>
+   <button class="btn alt" data-drill="weak" data-n="20">My weak facts / fakta lemahku ×20</button>
+   <button class="btn alt" data-drill="miss" data-n="15">Missing number / angka hilang ×15</button>
+  </div>
+  <div class="host"></div>
+ </div>
+</div></section>
+
+<section class="band" id="tricks" style="background:var(--tealbg)"><div class="wrap">
+ <div class="sec-head"><h2>8 fast multiplication tricks<span class="tr">8 trik perkalian cepat</span></h2><span class="time">25 min</span></div>
+ <p>Each trick turns a hard multiplication into easy steps you can do in your head. Read the example, then practise 10.<span class="tr">Setiap trik mengubah perkalian sulit menjadi langkah mudah yang bisa dihitung di kepala. Baca contohnya, lalu latih 10 soal.</span></p>
+ <div class="grid2" id="trickGrid"></div>
+</div></section>
+
+<section class="band" id="column"><div class="wrap">
+ <div class="sec-head"><h2>Bigger numbers: area model &amp; column method<span class="tr">Bilangan besar: metode kotak &amp; bersusun</span></h2><span class="time">12 min</span></div>
+ <div class="grid2">
+  <div class="card">
+   <h3>Area model (metode kotak)</h3>
+   <p>Split each number into tens and ones. Multiply every part by every part, then add. No carrying to forget!<span class="tr">Pecah tiap bilangan menjadi puluhan dan satuan. Kalikan setiap bagian, lalu jumlahkan. Tidak ada simpanan yang terlupa!</span></p>
+   <div class="row"><label class="field">a<input id="amA" type="number" value="47"></label><label class="field">b<input id="amB" type="number" value="36"></label></div>
+   <div id="amOut"></div>
+  </div>
+  <div class="card">
+   <h3>Column method (bersusun)</h3>
+   <p>The column method is the area model written short. Multiply by the ones digit first, then the tens digit (write a 0 first), then add the rows.<span class="tr">Cara bersusun adalah metode kotak yang ditulis ringkas. Kalikan dengan angka satuan dulu, lalu angka puluhan (tulis 0 dulu), lalu jumlahkan barisnya.</span></p>
+   <div class="ex" style="font-size:20px;line-height:1.35;text-align:right;max-width:200px;margin-left:auto;margin-right:auto">47<br>× 36<br><span style="border-top:2px solid;display:block">282</span><span style="color:var(--mut);font-size:14px;float:left">47×6</span>1410<br><span style="color:var(--mut);font-size:14px;float:left">47×30</span><span style="border-top:2px solid;display:block"><b>1692</b></span></div>
+   <p style="font-size:14px">Check with estimation: 47×36 ≈ 50×40 = 2000, so 1692 makes sense.<span class="tr">Cek dengan perkiraan: 47×36 ≈ 50×40 = 2000, jadi 1692 masuk akal.</span></p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Practise / Latihan</h3>
+  <div class="row">
+   <button class="btn" data-drill="mul31" data-n="10">3-digit × 1-digit</button>
+   <button class="btn red" data-drill="mul22" data-n="10">2-digit × 2-digit</button>
+   <button class="btn alt" data-drill="mul32" data-n="8">3-digit × 2-digit</button>
+  </div>
+  <div class="host"></div>
+ </div>
+</div></section>
+
+<section class="band" id="division" style="background:var(--sunbg)"><div class="wrap">
+ <div class="sec-head"><h2>Division is multiplication backwards<span class="tr">Pembagian adalah perkalian terbalik</span></h2><span class="time">13 min</span></div>
+ <div class="grid2">
+  <div class="card">
+   <h3>Fact families<span class="tr">Keluarga fakta</span></h3>
+   <p>If you know one multiplication fact, you know four facts. To solve 56 ÷ 7, ask: "7 times what is 56?"<span class="tr">Kalau tahu satu fakta perkalian, kamu tahu empat fakta. Untuk 56 ÷ 7, tanyakan: "7 kali berapa sama dengan 56?"</span></p>
+   <div class="ex big" style="text-align:center">7 × 8 = 56 &nbsp; 8 × 7 = 56<br>56 ÷ 7 = 8 &nbsp; 56 ÷ 8 = 7</div>
+  </div>
+  <div class="card">
+   <h3>Division shortcuts<span class="tr">Jalan pintas pembagian</span></h3>
+   <table class="rules">
+    <tr><td><b>÷5</b></td><td>×2 then ÷10<span class="tr">×2 lalu ÷10: 340÷5 → 680 → 68</span></td></tr>
+    <tr><td><b>÷25</b></td><td>×4 then ÷100<span class="tr">×4 lalu ÷100: 1500÷25 → 6000 → 60</span></td></tr>
+    <tr><td><b>÷4</b></td><td>halve twice<span class="tr">bagi dua 2 kali: 312 → 156 → 78</span></td></tr>
+    <tr><td><b>÷8</b></td><td>halve three times<span class="tr">bagi dua 3 kali: 456 → 228 → 114 → 57</span></td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Divisibility rules — check before you divide<span class="tr">Ciri habis dibagi — cek sebelum membagi</span></h3>
+  <table class="rules">
+   <tr><th>÷</th><th>Rule / Aturan</th><th>Example / Contoh</th></tr>
+   <tr><td><b>2</b></td><td>last digit is even<span class="tr">angka terakhir genap</span></td><td>3 57<b>4</b> ✓</td></tr>
+   <tr><td><b>3</b></td><td>sum of digits divisible by 3<span class="tr">jumlah angka-angkanya habis dibagi 3</span></td><td>471 → 4+7+1=12 ✓</td></tr>
+   <tr><td><b>4</b></td><td>last two digits divisible by 4<span class="tr">dua angka terakhir habis dibagi 4</span></td><td>5 3<b>16</b> → 16 ✓</td></tr>
+   <tr><td><b>5</b></td><td>ends in 0 or 5<span class="tr">berakhir 0 atau 5</span></td><td>2 34<b>5</b> ✓</td></tr>
+   <tr><td><b>6</b></td><td>divisible by 2 and 3<span class="tr">habis dibagi 2 dan 3</span></td><td>354 → even, 3+5+4=12 ✓</td></tr>
+   <tr><td><b>9</b></td><td>sum of digits divisible by 9<span class="tr">jumlah angka-angkanya habis dibagi 9</span></td><td>3 789 → 27 ✓</td></tr>
+   <tr><td><b>10</b></td><td>ends in 0<span class="tr">berakhir 0</span></td><td>5 67<b>0</b> ✓</td></tr>
+  </table>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Practise / Latihan</h3>
+  <div class="row">
+   <button class="btn" data-drill="divf" data-n="20">÷ facts ×20</button>
+   <button class="btn red" data-drill="dvsb" data-n="15">Divisible? / Habis dibagi? ×15</button>
+   <button class="btn alt" data-drill="d5,d25" data-n="10">÷5 &amp; ÷25 ×10</button>
+   <button class="btn alt" data-drill="half" data-n="10">÷4 &amp; ÷8 ×10</button>
+  </div>
+  <div class="host"></div>
+ </div>
+</div></section>
+
+<section class="band" id="longdiv"><div class="wrap">
+ <div class="sec-head"><h2>Long division (porogapit) step by step<span class="tr">Pembagian bersusun (porogapit) langkah demi langkah</span></h2><span class="time">15 min</span></div>
+ <p>Repeat four steps until no digits are left: <b>B</b>agi (divide) → <b>K</b>ali (multiply) → <b>K</b>urang (subtract) → <b>T</b>urunkan (bring down). The remainder after subtracting must always be smaller than the divisor.<span class="tr">Ulangi empat langkah sampai angkanya habis: Bagi → Kali → Kurang → Turunkan. Sisa setelah dikurangi harus selalu lebih kecil dari pembagi.</span></p>
+ <div class="grid2">
+  <div class="card">
+   <div class="row">
+    <label class="field">Dividend / yang dibagi<input id="ldN" type="number" value="7392"></label>
+    <label class="field">Divisor / pembagi<input id="ldD" type="number" value="8"></label>
+   </div>
+   <div class="row" style="margin-top:10px">
+    <button class="btn alt sm" id="ldPrev">◀ Back</button>
+    <button class="btn red sm" id="ldNext">Next step / Langkah ▶</button>
+    <button class="btn alt sm" id="ldAll">Show all</button>
+    <button class="btn ghost" id="ldRnd">New example / Contoh baru</button>
+   </div>
+  </div>
+  <div class="card">
+   <div class="ldwrap" id="ldOut"></div>
+   <div class="stepbox" id="ldStep"></div>
+   <div class="ladder" id="ldLad"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Practise / Latihan</h3>
+  <p style="font-size:14px">Use paper for these. If you get one wrong, the full porogapit is shown.<span class="tr">Gunakan kertas untuk soal-soal ini. Jika salah, porogapit lengkapnya akan ditampilkan.</span></p>
+  <div class="row">
+   <button class="btn" data-drill="div31" data-n="8">3-digit ÷ 1-digit</button>
+   <button class="btn" data-drill="div41" data-n="6">4-digit ÷ 1-digit</button>
+   <button class="btn red" data-drill="divr" data-n="6">With remainder / bersisa</button>
+   <button class="btn alt" data-drill="div42" data-n="6">÷ 2-digit</button>
+  </div>
+  <div class="host"></div>
+ </div>
+</div></section>
+
+<section class="band" id="signs" style="background:var(--tealbg)"><div class="wrap">
+ <div class="sec-head"><h2>Negative numbers &amp; order of operations<span class="tr">Bilangan negatif &amp; urutan operasi</span></h2><span class="time">10 min</span></div>
+ <div class="grid2">
+  <div class="card">
+   <h3>Sign rules (× and ÷ work the same)<span class="tr">Aturan tanda (× dan ÷ sama)</span></h3>
+   <table class="rules big" style="text-align:center">
+    <tr><td>+ × + = <b style="color:var(--ok)">+</b></td><td>− × − = <b style="color:var(--ok)">+</b></td></tr>
+    <tr><td>+ × − = <b style="color:var(--bad)">−</b></td><td>− × + = <b style="color:var(--bad)">−</b></td></tr>
+   </table>
+   <p style="margin-top:10px">Same signs → positive. Different signs → negative. First find the sign, then multiply the numbers normally.<span class="tr">Tanda sama → positif. Tanda berbeda → negatif. Tentukan tandanya dulu, lalu kalikan angkanya seperti biasa.</span></p>
+  </div>
+  <div class="card">
+   <h3>Order: brackets → × ÷ → + −<span class="tr">Urutan: kurung → × ÷ → + −</span></h3>
+   <p>Do brackets first. Then × and ÷ from left to right. Then + and − from left to right.<span class="tr">Kerjakan kurung dulu. Lalu × dan ÷ dari kiri ke kanan. Lalu + dan − dari kiri ke kanan.</span></p>
+   <div class="ex">5 + 3 × 4 = 5 + <b>12</b> = 17 &nbsp;(not 32!)<br>24 ÷ 6 × 2 = <b>4</b> × 2 = 8 &nbsp;(left → right)</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Practise / Latihan</h3>
+  <div class="row">
+   <button class="btn" data-drill="neg" data-n="15">Negative × ÷ ×15</button>
+   <button class="btn red" data-drill="ord" data-n="15">Order of operations ×15</button>
+  </div>
+  <div class="host"></div>
+ </div>
+</div></section>
+
+<section class="band" id="arena"><div class="wrap">
+ <div class="sec-head"><h2>Practice arena<span class="tr">Arena latihan</span></h2><span class="time">10 min +</span></div>
+ <div class="card">
+  <p style="margin-top:0">Pick a level or choose topics yourself, then start.<span class="tr">Pilih level atau pilih topik sendiri, lalu mulai.</span></p>
+  <div class="row" id="levels"></div>
+  <h3 style="margin-top:14px;font-size:16px">Topics / Topik</h3>
+  <div class="chips" id="chips"></div>
+  <div class="row" style="margin-top:14px">
+   <label class="field">Questions / Soal<select id="arN"><option>10</option><option selected>20</option><option>30</option><option value="0">∞</option></select></label>
+   <button class="btn red" id="arGo" style="align-self:end">Start / Mulai</button>
+  </div>
+  <div id="arHost"></div>
+ </div>
+</div></section>
+
+<section class="band" id="report" style="background:var(--sunbg)"><div class="wrap">
+ <div class="sec-head"><h2>Progress report<span class="tr">Laporan kemajuan</span></h2></div>
+ <div class="sum" id="repSum"></div>
+ <div class="grid2">
+  <div class="card"><h3>Speed tests / Tes kecepatan</h3><div class="hist" id="repHist"></div></div>
+  <div class="card"><h3>Slowest facts / Fakta terlambat</h3><div id="repSlow"></div>
+   <div class="row" style="margin-top:12px"><button class="btn alt sm" id="reset">Reset all progress</button></div>
+  </div>
+ </div>
+</div></section>
+</main>
+<div class="foot">Math Tutoring by Deni · Progress is saved in this browser only. / Progres tersimpan di browser ini saja.</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const tr=t=>`<span class="tr">${t}</span>`;
+const f=n=>{const s=String(Math.abs(n));const g=Math.abs(n)>=10000?s.replace(/\B(?=(\d{3})+(?!\d))/g,' '):s;return (n<0?'−':'')+g};
+const p=v=>v<0?`(−${-v})`:String(v);
+const KEY='mtd-muldiv-v1';
+let S={ans:0,cor:0,best:0,ms:0,facts:{},sprint:[]};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let streak=0;
+const fk=(a,b)=>Math.min(a,b)+'x'+Math.max(a,b);
+
+/* ---------- tips for basic facts ---------- */
+function tip(a,b){
+ const pr=[10,1,2,5,9,4,3,6,8,7];let fct=pr.find(x=>x===a||x===b);const n=fct===a?b:a;
+ switch(fct){
+  case 10:return `×10: add a zero → ${n}0`+tr(`×10: tambahkan nol → ${n}0`);
+  case 1:return `×1 keeps the number: ${n}`+tr(`×1 bilangannya tetap: ${n}`);
+  case 2:return `×2 = double: ${n}+${n} = ${2*n}`+tr(`×2 = gandakan: ${n}+${n} = ${2*n}`);
+  case 5:return `×5 = ×10 then half: ${n}×10 = ${10*n} → half = ${5*n}`+tr(`×5 = ×10 lalu bagi dua: ${10*n} → ${5*n}`);
+  case 9:return `×9 = ×10 minus one: ${n}×10 − ${n} = ${10*n} − ${n} = ${9*n}`+tr(`×9 = ×10 dikurangi satu kali: ${10*n} − ${n} = ${9*n}`);
+  case 4:return `×4 = double twice: ${n} → ${2*n} → ${4*n}`+tr(`×4 = gandakan 2 kali: ${n} → ${2*n} → ${4*n}`);
+  case 3:return `×3 = double + one more: ${2*n} + ${n} = ${3*n}`+tr(`×3 = gandakan lalu tambah satu: ${2*n} + ${n} = ${3*n}`);
+  case 6:return `×6 = ×5 + one more: ${5*n} + ${n} = ${6*n}`+tr(`×6 = ×5 tambah satu lagi: ${5*n} + ${n} = ${6*n}`);
+  case 8:return `×8 = double three times: ${n} → ${2*n} → ${4*n} → ${8*n}`+tr(`×8 = gandakan 3 kali: ${n} → ${2*n} → ${4*n} → ${8*n}`);
+  default:return `7×7: ×5 + ×2 → 35 + 14 = 49`+tr(`7×7: ×5 + ×2 → 35 + 14 = 49`);
+ }
+}
+
+/* ---------- long division ---------- */
+function ldSteps(n,d){const s=String(n),st=[];let cur=0,go=false;
+ for(let i=0;i<s.length;i++){cur=cur*10+ +s[i];if(!go&&cur<d&&i<s.length-1)continue;go=true;const q=Math.floor(cur/d),pp=q*d,r=cur-pp;st.push({i,cur,q,p:pp,r});cur=r}
+ return st}
+function ldBuild(n,d){
+ const s=String(n),L=s.length,st=ldSteps(n,d),tx=[],rows=[],qrow=Array(L).fill(null);let k=0;
+ tx[0]=`Write ${d} outside and ${n} inside. Work from left to right.`+tr(`Tulis ${d} di luar dan ${n} di dalam. Kerjakan dari kiri ke kanan.`);
+ let curStart=0;
+ st.forEach((x,j)=>{
+  const bg=++k;qrow[x.i]={t:x.q,rv:bg};
+  tx[bg]=`<b>Divide / Bagi:</b> ${x.cur} ÷ ${d} = <b>${x.q}</b> (because ${d} × ${x.q} = ${x.p}${x.q<9?`, and ${d} × ${x.q+1} = ${d*(x.q+1)} is too big`:''})`+tr(`${x.cur} ÷ ${d} = ${x.q}, karena ${d} × ${x.q} = ${x.p}${x.q<9?` dan ${d} × ${x.q+1} = ${d*(x.q+1)} terlalu besar`:''}. Tulis ${x.q} di atas.`);
+  const kl=++k;const prow=Array(L).fill(null),ps=String(x.p);[...ps].forEach((c,m)=>prow[x.i-ps.length+1+m]={t:c,rv:kl});
+  tx[kl]=`<b>Multiply / Kali:</b> ${x.q} × ${d} = <b>${x.p}</b>. Write it underneath.`+tr(`${x.q} × ${d} = ${x.p}. Tulis di bawahnya.`);
+  const kr=++k;const from=Math.min(curStart,x.i-ps.length+1);
+  tx[kr]=`<b>Subtract / Kurang:</b> ${x.cur} − ${x.p} = <b>${x.r}</b>. (${x.r} is smaller than ${d} ✓)`+tr(`${x.cur} − ${x.p} = ${x.r}. Sisa ${x.r} lebih kecil dari ${d} ✓`);
+  rows.push({cells:prow,minus:kl,line:[from,x.i,kr]});
+  const rrow=Array(L).fill(null),rs=String(x.r);[...rs].forEach((c,m)=>rrow[x.i-rs.length+1+m]={t:c,rv:kr});
+  curStart=x.i-rs.length+1;
+  if(j<st.length-1){const tu=++k,nd=s[x.i+1];rrow[x.i+1]={t:nd,rv:tu,c:'dn'};
+   tx[tu]=`<b>Bring down / Turunkan:</b> the next digit ${nd}. Now we have <b>${x.r*10+ +nd}</b>.`+tr(`Turunkan angka berikutnya, ${nd}. Sekarang kita punya ${x.r*10+ +nd}.`)}
+  rows.push({cells:rrow});
+ });
+ const last=st[st.length-1],qv=Math.floor(n/d);
+ tx[k]+=`<div style="margin-top:6px"><b>Answer / Jawaban: ${n} ÷ ${d} = ${qv}${last.r?` remainder / sisa ${last.r}`:''}</b></div>`;
+ return {L,s,d,qrow,rows,tx,k};
+}
+function ldHTML(b,rv,small){
+ const cell=(c,extra='')=>{if(!c)return `<td class="${extra}"></td>`;const h=c.rv>rv?' hid':'',nw=c.rv===rv&&rv>0?' now':'';return `<td class="${extra}${h}${nw} ${c.c||''}">${c.t}</td>`};
+ let h=`<table class="ld${small?' sm':''}"><tr><td class="lft"></td>${b.qrow.map(c=>cell(c)).join('')}</tr>`;
+ h+=`<tr><td class="lft" style="color:var(--ink)">${b.d}</td>${[...b.s].map((c,i)=>`<td class="top${i===0?' bl':''}">${c}</td>`).join('')}</tr>`;
+ b.rows.forEach(r=>{const ml=r.minus!==undefined?(r.minus<=rv?'−':''):'';
+  h+=`<tr><td class="lft">${ml}</td>${r.cells.map((c,i)=>{const ul=r.line&&i>=r.line[0]&&i<=r.line[1]&&r.line[2]<=rv?'ul':'';return cell(c,ul)}).join('')}</tr>`});
+ return h+'</table>';
+}
+const ldFull=(n,d)=>`<div class="ldwrap">${ldHTML(ldBuild(n,d),1e9,true)}</div>`;
+
+/* ---------- area model ---------- */
+const parts=n=>{const s=String(n);return [...s].map((c,i)=>+c*10**(s.length-1-i)).filter(x=>x)};
+function areaHTML(a,b){const A=parts(a),B=parts(b);const pr=[];
+ let h=`<table class="am"><tr><th class="c0">×</th>${B.map(x=>`<th>${f(x)}</th>`).join('')}</tr>`;
+ A.forEach(x=>{h+=`<tr><th>${f(x)}</th>${B.map(y=>{pr.push(x*y);return `<td>${f(x*y)}</td>`}).join('')}</tr>`});
+ return h+`</table><div class="ex">${pr.map(f).join(' + ')} = <b>${f(a*b)}</b></div>`}
+
+/* ---------- generators ---------- */
+const ds=n=>[...String(n)].reduce((s,c)=>s+ +c,0);
+const names=['Andi','Sinta','Budi','Rina','Dimas','Putri','Raka','Nadia','Fajar','Ayu'];
+const G={
+ tbl:{l:'× facts',g(){const a=R(2,10),b=R(2,10);return{q:`${a} × ${b}`,a:[a*b],fact:[a,b],hint:tip(a,b),ex:tip(a,b)}}},
+ hard:{l:'Hard facts',g(){const a=pick([3,4,6,7,8,9,12]),b=pick([6,7,8,9]);const q=Math.random()<.5?[a,b]:[b,a];return{q:`${q[0]} × ${q[1]}`,a:[a*b],fact:a<=10?q:null,hint:a<=10?tip(a,b):`×12 = ×10 + ×2: ${b*10} + ${b*2}`,ex:a<=10?tip(a,b):`${b}×12 = ${b}×10 + ${b}×2 = ${b*10} + ${b*2} = ${b*12}`+tr('×12 = ×10 ditambah ×2')}}},
+ weak:{l:'Weak facts',g(){
+  let c=[];for(let a=2;a<=10;a++)for(let b=a;b<=10;b++){const x=S.facts[a+'x'+b];if(x&&x.n){c.push({a,b,s:x.w/x.n*3+x.t/x.n/3000})}}
+  c.sort((u,v)=>v.s-u.s);c=c.slice(0,10);
+  const base=[[6,7],[6,8],[7,8],[7,7],[8,8],[6,9],[7,9],[8,9],[4,7],[4,8],[3,7],[3,8],[6,6],[9,9]];
+  let [a,b]=c.length>=4&&Math.random()<.8?(o=>[o.a,o.b])(pick(c)):pick(base);if(Math.random()<.5)[a,b]=[b,a];
+  return{q:`${a} × ${b}`,a:[a*b],fact:[a,b],hint:tip(a,b),ex:tip(a,b)}}},
+ divf:{l:'÷ facts',g(){const b=R(2,10),c=R(2,10);return{q:`${b*c} ÷ ${b}`,a:[c],fact:[b,c],hint:`Think: ${b} × ? = ${b*c}`+tr(`Pikirkan: ${b} × berapa = ${b*c}?`),ex:`${b} × ${c} = ${b*c}, so ${b*c} ÷ ${b} = ${c}`+tr(`karena ${b} × ${c} = ${b*c}`)}}},
+ miss:{l:'Missing ☐',g(){const a=R(2,10),b=R(2,10);return{q:`${a} × ☐ = ${a*b}`,a:[b],fact:[a,b],hint:`${a*b} ÷ ${a} = ?`,ex:`${a} × ${b} = ${a*b}`+tr(`Bilangan yang hilang adalah ${b}`)}}},
+ x5:{l:'×5',g(){const n=R(12,98);return{q:`${n} × 5`,a:[n*5],hint:'×10, then half'+tr('×10, lalu bagi dua'),ex:`${n} × 10 = ${n*10} → half / setengah → <b>${n*5}</b>`}}},
+ x4:{l:'×4',g(){const n=R(13,75);return{q:`${n} × 4`,a:[n*4],hint:'double, double'+tr('gandakan dua kali'),ex:`${n} → ${n*2} → <b>${n*4}</b>`}}},
+ x8:{l:'×8',g(){const n=R(12,45);return{q:`${n} × 8`,a:[n*8],hint:'double ×3'+tr('gandakan tiga kali'),ex:`${n} → ${n*2} → ${n*4} → <b>${n*8}</b>`}}},
+ x9:{l:'×9',g(){const n=R(12,99);return{q:`${n} × 9`,a:[n*9],hint:`${n}×10 − ${n}`,ex:`${n} × 10 − ${n} = ${n*10} − ${n} = <b>${n*9}</b>`}}},
+ x11:{l:'×11',g(){const n=R(12,99),a=Math.floor(n/10),b=n%10,m=a+b;return{q:`${n} × 11`,a:[n*11],hint:`${a} _ ${a}+${b} _ ${b}`+tr('pisahkan, tengahnya dijumlah'),ex:m<10?`${a} | ${a}+${b}=${m} | ${b} → <b>${n*11}</b>`:`${a} | ${m} | ${b} → ${m} is 2 digits, carry 1 to the left / simpan 1 ke kiri: ${a+1} | ${m-10} | ${b} → <b>${n*11}</b>`}}},
+ x25:{l:'×25',g(){const n=Math.random()<.7?4*R(3,30):R(5,60);return{q:`${n} × 25`,a:[n*25],hint:'×100, then ÷4'+tr('×100, lalu ÷4'),ex:`${n} × 100 = ${f(n*100)} → ÷4 (half, half / bagi dua 2×) → <b>${f(n*25)}</b>`}}},
+ split:{l:'Split',g(){const a=R(3,9),n=R(13,98),t=n-n%10,o=n%10;return{q:`${a} × ${n}`,a:[a*n],hint:`${a}×${t} + ${a}×${o}`,ex:`${a} × ${t} + ${a} × ${o} = ${a*t} + ${a*o} = <b>${a*n}</b>`}}},
+ near:{l:'Near 10s',g(){const m=pick([19,29,39,49,99,98]);const n=m>=98?R(12,45):R(3,12);const b=m===98?100:m+1,df=b-m;return{q:`${n} × ${m}`,a:[n*m],hint:`${n}×${b} − ${n}×${df}`,ex:`${n} × ${b} − ${n} × ${df} = ${f(n*b)} − ${n*df} = <b>${f(n*m)}</b>`+tr(`${m} dekat dengan ${b}, jadi kalikan ${b} lalu kurangi`)}}},
+ sq5:{l:'□5²',g(){const k=R(1,9),n=k*10+5;return{q:`${n} × ${n}`,a:[n*n],hint:`${k} × ${k+1}, then write 25`+tr(`${k} × ${k+1}, lalu tulis 25`),ex:`${k} × ${k+1} = ${k*(k+1)} → ${k*(k+1)}|25 = <b>${f(n*n)}</b>`}}},
+ mul31:{l:'3d×1d',g(){const a=R(102,989),b=R(3,9);return{q:`${a} × ${b}`,a:[a*b],hint:'split / pecah: '+parts(a).map(x=>x+'×'+b).join(' + '),ex:areaHTML(a,b)}}},
+ mul22:{l:'2d×2d',g(){const a=R(13,98),b=R(13,98);return{q:`${a} × ${b}`,a:[a*b],hint:'area model / metode kotak',ex:areaHTML(a,b)}}},
+ mul32:{l:'3d×2d',g(){const a=R(103,899),b=R(12,68);return{q:`${a} × ${b}`,a:[a*b],hint:'area model / metode kotak',ex:areaHTML(a,b)}}},
+ d5:{l:'÷5',g(){const n=5*R(11,199);return{q:`${n} ÷ 5`,a:[n/5],hint:'×2, then ÷10',ex:`${n} × 2 = ${n*2} → ÷10 → <b>${n/5}</b>`}}},
+ d25:{l:'÷25',g(){const n=25*R(5,80);return{q:`${f(n)} ÷ 25`,a:[n/25],hint:'×4, then ÷100',ex:`${f(n)} × 4 = ${f(n*4)} → ÷100 → <b>${n/25}</b>`}}},
+ half:{l:'÷4 ÷8',g(){const d=pick([4,8]),q=R(12,125),n=d*q;const st=[n,n/2,n/4].concat(d===8?[n/8]:[]);return{q:`${n} ÷ ${d}`,a:[q],hint:`halve ${d===4?'twice':'3 times'}`+tr(`bagi dua ${d===4?'2':'3'} kali`),ex:st.join(' → ').replace(/(\d+)$/,'<b>$1</b>')}}},
+ dvsb:{l:'Divisible?',g(){const d=pick([2,3,4,5,6,9,10]);const yes=Math.random()<.5;let n;do{n=R(100,9999)}while((n%d===0)!==yes);
+  const s=ds(n),l=n%10,l2=n%100;const why={2:`last digit ${l} is ${l%2?'odd / ganjil':'even / genap'}`,3:`digit sum / jumlah angka = ${s} → ${s%3?'not divisible by 3':'divisible by 3'}`,4:`last two digits / dua angka terakhir = ${l2} → ${l2%4?'not ÷4':'÷4 ✓'}`,5:`last digit ${l}`,6:`even? ${l%2?'no':'yes'} · digit sum ${s} ÷3? ${s%3?'no':'yes'}`,9:`digit sum / jumlah angka = ${s} → ${s%9?'not divisible by 9':'divisible by 9'}`,10:`last digit ${l}`}[d];
+  return{q:`Is ${f(n)} divisible by ${d}?`+tr(`Apakah ${f(n)} habis dibagi ${d}?`),mc:['Yes / Ya','No / Tidak'],a:[yes?0:1],hint:'Use the rule table / pakai tabel ciri',ex:why+` → <b>${yes?'Yes / Ya':'No / Tidak'}</b>`}}},
+ div31:{l:'3d÷1d',g(){const d=R(2,9),q=R(Math.ceil(100/d),Math.floor(999/d)),n=d*q;return{q:`${n} ÷ ${d}`,a:[q],hint:'B-K-K-T',ex:ldFull(n,d)}}},
+ div41:{l:'4d÷1d',g(){const d=R(3,9),q=R(Math.ceil(1000/d),Math.floor(9999/d)),n=d*q;return{q:`${n} ÷ ${d}`,a:[q],hint:'B-K-K-T',ex:ldFull(n,d)}}},
+ div42:{l:'÷2-digit',g(){const d=R(11,25),q=Math.random()<.5?R(12,99):R(101,399),n=d*q;return{q:`${n} ÷ ${d}`,a:[q],hint:`Multiples of ${d}: `+[1,2,3,4,5,6,7,8,9].map(i=>d*i).join(', '),ex:ldFull(n,d)}}},
+ divr:{l:'÷ remainder',g(){const d=R(3,9);let n;do{n=R(50,999)}while(n%d===0);return{q:`${n} ÷ ${d}`,a:[Math.floor(n/d),n%d],labels:['Quotient / Hasil','Remainder / Sisa'],hint:'B-K-K-T; the remainder is smaller than '+d,ex:ldFull(n,d)}}},
+ neg:{l:'Negatives',g(){const a=R(2,12),b=R(2,12),sa=pick([1,-1]),sb=pick([1,-1]);let x,y,ans,op;
+  if(Math.random()<.5){op='×';x=sa*a;y=sb*b;ans=x*y}else{op='÷';x=sa*a*b;y=sb*b;ans=x/y}
+  const same=sa===sb;return{q:`${p(x)} ${op} ${p(y)}`,a:[ans],hint:same?'same signs → +'+tr('tanda sama → positif'):'different signs → −'+tr('tanda beda → negatif'),
+  ex:`${same?'Same signs → positive':'Different signs → negative'}${tr(same?'Tanda sama → positif':'Tanda beda → negatif')} ${Math.abs(x)} ${op} ${Math.abs(y)} = ${Math.abs(ans)} → <b>${f(ans)}</b>`}}},
+ ord:{l:'Order of ops',g(){const t=R(1,6);let e,a,st;const A=R(2,12),B=R(2,9),C=R(2,9),D=R(2,6);
+  if(t===1){e=`${A} + ${B} × ${C}`;a=A+B*C;st=[`${B}×${C}=${B*C}`,`${A}+${B*C}=${a}`]}
+  else if(t===2){const c=D*R(2,9);e=`${A} × ${B} − ${c} ÷ ${D}`;a=A*B-c/D;st=[`${A}×${B}=${A*B}`,`${c}÷${D}=${c/D}`,`${A*B}−${c/D}=${a}`]}
+  else if(t===3){e=`(${A} + ${B}) × ${C}`;a=(A+B)*C;st=[`(${A}+${B})=${A+B}`,`${A+B}×${C}=${a}`]}
+  else if(t===4){e=`${A} − ${B} × ${C}`;a=A-B*C;st=[`${B}×${C}=${B*C}`,`${A}−${B*C}=${f(a)}`]}
+  else if(t===5){const k=R(2,9),x=B*k;e=`${x} ÷ ${B} × ${C}`;a=k*C;st=[`left → right: ${x}÷${B}=${k}`,`${k}×${C}=${a}`]}
+  else{const b2=B+R(1,6);e=`${A} × (${b2} − ${B}) + ${D}`;a=A*(b2-B)+D;st=[`(${b2}−${B})=${b2-B}`,`${A}×${b2-B}=${A*(b2-B)}`,`${A*(b2-B)}+${D}=${a}`]}
+  return{q:e,a:[a],hint:'brackets → × ÷ → + −'+tr('kurung → × ÷ → + −'),ex:st.join(' &nbsp;→&nbsp; ').replace(/=(−?[\d]+)$/,'= <b>$1</b>')}}},
+ word:{l:'Word problems',g(){const nm=pick(names),t=R(1,8);let en,id,a,ex;
+  if(t===1){const n=R(6,24),k=R(8,36);a=n*k;en=`${nm} buys ${n} boxes of pencils. Each box has ${k} pencils. How many pencils altogether?`;id=`${nm} membeli ${n} kotak pensil. Setiap kotak berisi ${k} pensil. Berapa jumlah semua pensil?`;ex=`${n} × ${k} = <b>${a}</b>`}
+  if(t===2){const k=R(3,8),g=R(6,25);a=g;en=`${k*g} students are put into groups of ${k}. How many groups are there?`;id=`${k*g} siswa dibagi ke dalam kelompok berisi ${k} orang. Ada berapa kelompok?`;ex=`${k*g} ÷ ${k} = <b>${g}</b>`}
+  if(t===3){const k=pick([24,32,36,40,45]),T=R(100,400);a=Math.ceil(T/k);en=`A bus can carry ${k} people. How many buses are needed for ${T} people?`;id=`Satu bus memuat ${k} orang. Berapa bus yang dibutuhkan untuk ${T} orang?`;ex=`${T} ÷ ${k} = ${Math.floor(T/k)} remainder / sisa ${T%k}${T%k?` → the remaining people need one more bus / sisa orang butuh 1 bus lagi → <b>${a}</b>`:` → <b>${a}</b>`}`}
+  if(t===4){const pr=500*R(3,17),n=R(4,15);a=pr*n;en=`One notebook costs Rp${f(pr)}. ${nm} buys ${n} notebooks. How much does ${nm} pay (in rupiah)?`;id=`Harga satu buku tulis Rp${f(pr)}. ${nm} membeli ${n} buku. Berapa rupiah yang harus dibayar?`;ex=`${f(pr)} × ${n} = <b>${f(a)}</b>`}
+  if(t===5){const n=R(3,8),each=1000*R(5,40);a=each;en=`Rp${f(n*each)} is shared equally among ${n} friends. How much does each friend get (in rupiah)?`;id=`Uang Rp${f(n*each)} dibagi sama rata kepada ${n} teman. Berapa rupiah yang diterima setiap teman?`;ex=`${f(n*each)} ÷ ${n} = <b>${f(a)}</b>`}
+  if(t===6){const v=R(45,85),h=R(3,9);a=v*h;en=`A car travels ${v} km every hour. How far does it travel in ${h} hours?`;id=`Sebuah mobil menempuh ${v} km setiap jam. Berapa km jarak yang ditempuh dalam ${h} jam?`;ex=`${v} × ${h} = <b>${a}</b> km`}
+  if(t===7){const n=R(8,20),k=R(12,25),u=R(5,30);a=n*k-u;en=`A hall has ${n} rows of ${k} chairs. ${u} chairs are empty. How many chairs are occupied?`;id=`Sebuah aula memiliki ${n} baris, masing-masing ${k} kursi. ${u} kursi kosong. Berapa kursi yang terisi?`;ex=`${n} × ${k} − ${u} = ${n*k} − ${u} = <b>${a}</b>`}
+  if(t===8){const k=pick([12,15,18,24,25]),m=R(8,30);a=m;en=`A ribbon ${k*m} cm long is cut into pieces of ${k} cm. How many pieces are there?`;id=`Pita sepanjang ${k*m} cm dipotong-potong masing-masing ${k} cm. Ada berapa potong?`;ex=`${k*m} ÷ ${k} = <b>${m}</b>`}
+  return{q:en+tr(id),word:1,a:[a],hint:'What operation? × for "each … altogether", ÷ for "share / groups"'+tr('Operasi apa? × untuk "setiap … semua", ÷ untuk "dibagi / kelompok"'),ex}}}
+};
+
+/* ---------- drill engine ---------- */
+const parse=v=>{v=String(v).replace(/[−–]/g,'-').replace(/[^\d-]/g,'');return v===''||v==='-'?NaN:parseInt(v,10)};
+function Drill(host,o){
+ const keys=o.keys,count=o.count||0;let i=0,cor=0,run=0,cur,t0,state='ask',tries=0,wrong=[],tsum=0,timer,end;
+ if(host._stop)host._stop();
+ host.innerHTML=`<div class="drill"><div class="dh"><span class="dp"></span><span class="ds"></span>${o.seconds?'<span class="clk"></span>':''}<button type="button" class="btn ghost x">Close / Tutup ✕</button></div><div class="bar"><i></i></div><div class="dq"></div><form class="din" autocomplete="off"></form><div class="fb" aria-live="polite"></div></div>`;
+ const q=c=>host.querySelector(c),form=q('.din'),fb=q('.fb');
+ const stop=()=>{clearInterval(timer)};host._stop=stop;
+ q('.x').onclick=()=>{stop();host.innerHTML=''};
+ if(o.seconds){end=Date.now()+o.seconds*1000;timer=setInterval(()=>{const l=Math.max(0,end-Date.now());q('.clk').textContent=`⏱ ${Math.ceil(l/1000)} s`;q('.bar i').style.width=(100-l/o.seconds/10)+'%';if(!l)finish()},200)}
+ function head(){q('.dp').textContent=count?`Question ${Math.min(i+1,count)} / ${count}`:`Question ${i+1}`;q('.ds').textContent=`✓ ${cor}  ·  streak ${run}`;if(count)q('.bar i').style.width=(i/count*100)+'%'}
+ function next(){
+  if(count&&i>=count)return finish();
+  cur=G[pick(keys)].g();state='ask';tries=0;head();
+  const dq=q('.dq');dq.className='dq'+(cur.word?' word':'');dq.innerHTML=cur.q+(cur.word||cur.mc?'':' = ?');
+  fb.className='fb';fb.innerHTML='';
+  if(cur.mc){form.innerHTML=`<div class="mc">${cur.mc.map((m,j)=>`<button type="button" class="btn alt" data-j="${j}">${m}</button>`).join('')}</div>`;
+   form.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(state==='ask')check([+b.dataset.j]);else next()});form.querySelector('button').focus({preventScroll:true})}
+  else{const lb=cur.labels||[''];form.innerHTML=lb.map(l=>`<label>${l}<input class="ans" inputmode="numeric" aria-label="${l||'answer'}"></label>`).join('')+
+   `<button class="btn red">Check / Periksa</button>${o.fast?'':'<button type="button" class="btn alt hb">Hint</button>'}`;
+   const hb=form.querySelector('.hb');if(hb)hb.onclick=()=>{fb.className='fb hint';fb.innerHTML='💡 '+cur.hint;form.querySelector('.ans').focus()};
+   form.querySelector('.ans').focus({preventScroll:true})}
+  t0=Date.now();
+ }
+ function record(ok,ms){S.ans++;if(ok){S.cor++;streak++;run++;S.best=Math.max(S.best,streak)}else{streak=0;run=0}S.ms+=Math.min(ms,30000);
+  if(cur.fact){const [a,b]=cur.fact;if(a>=2&&b>=2&&a<=10&&b<=10){const k=fk(a,b),x=S.facts[k]||(S.facts[k]={n:0,w:0,t:0});x.n++;if(!ok)x.w++;x.t+=Math.min(ms,15000)}}
+  save();refresh()}
+ function check(vals){
+  const ins=[...form.querySelectorAll('.ans')];if(!vals){vals=ins.map(x=>parse(x.value));if(vals.some(isNaN)){fb.className='fb hint';fb.innerHTML='Type a number first. / Ketik angka dulu.';return}}
+  const ok=vals.every((v,j)=>v===cur.a[j]);const ms=Date.now()-t0;
+  const ansTxt=cur.mc?cur.mc[cur.a[0]]:cur.a.map((v,j)=>(cur.labels?cur.labels[j].split(' /')[0]+' ':'')+f(v)).join(', ');
+  if(ok){if(tries===0){cor++;tsum+=ms;record(true,ms)}state='done';i++;head();ins.forEach(x=>x.classList.add('okk'));
+   fb.className='fb ok';fb.innerHTML=`<strong>✓ Correct! / Benar!</strong> ${(ms/1000).toFixed(1)} s ${o.fast?'':`<details style="margin-top:4px"><summary>How? / Caranya?</summary><div class="ex">${cur.ex}</div></details><div style="font-size:13px;margin-top:4px">Press Enter for the next question / Tekan Enter untuk soal berikutnya</div>`}`;
+   if(o.fast)setTimeout(()=>{if(state==='done')next()},250)}
+  else if(tries===0&&!o.fast&&!cur.mc){tries=1;record(false,ms);wrong.push(cur.q.replace(/<span class="tr">.*<\/span>/,'')+' = '+ansTxt);ins.forEach(x=>{x.classList.add('no');x.select()});
+   fb.className='fb hint';fb.innerHTML=`<strong>Not yet — try again! / Belum tepat, coba lagi!</strong><div>💡 ${cur.hint}</div>`}
+  else{if(tries===0){record(false,ms);wrong.push(cur.q.replace(/<span class="tr">.*<\/span>/,'')+' = '+ansTxt)}state='done';i++;head();
+   fb.className='fb no';fb.innerHTML=`<strong>Answer / Jawaban: ${ansTxt}</strong><div class="ex">${cur.ex}</div>${o.fast?'':'<div style="font-size:13px">Press Enter to continue / Tekan Enter untuk lanjut</div>'}`;
+   if(o.fast)setTimeout(()=>{if(state==='done')next()},1400)}
+ }
+ form.onsubmit=e=>{e.preventDefault();if(state==='ask')check();else if(state==='done')next()};
+ host.querySelector('.drill').addEventListener('keydown',e=>{if(e.key==='Enter'&&state==='done'&&cur.mc){e.preventDefault();next()}});
+ function finish(){if(state==='end')return;stop();state='end';
+  if(o.sprint){S.sprint.push({d:new Date().toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),n:cor,k:o.label});save();refresh()}
+  const acc=i?Math.round(cor/i*100):0;
+  host.querySelector('.drill').innerHTML=`<h3>${o.sprint?'Time! / Waktu habis!':'Set finished! / Set selesai!'}</h3>
+  <div class="sum"><div><b>${cor}</b>correct / benar</div><div><b>${acc}%</b>accuracy / ketepatan</div><div><b>${cor?(tsum/cor/1000).toFixed(1):'–'} s</b>per question / per soal</div></div>
+  ${o.sprint?`<p>${cor>=30?'Excellent speed! / Kecepatan luar biasa!':cor>=20?'Good — aim for 30. / Bagus — targetkan 30.':'Keep practising the red facts in the grid. / Terus latih fakta yang merah di tabel.'}</p>`:''}
+  ${wrong.length?`<p style="margin-bottom:0"><b>Review these / Pelajari lagi:</b></p><div class="wl">${wrong.slice(0,30).map(w=>`<div>${w}</div>`).join('')}</div>`:'<p>No mistakes — great work! / Tanpa salah — hebat!</p>'}
+  <div class="row"><button type="button" class="btn red again">Again (new questions) / Lagi</button><button type="button" class="btn alt cls">Close / Tutup</button></div>`;
+  host.querySelector('.again').onclick=()=>Drill(host,o);host.querySelector('.cls').onclick=()=>{host.innerHTML=''};host.querySelector('.again').focus({preventScroll:true})}
+ next();host.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+/* ---------- times grid ---------- */
+let sel=null;
+function grid(){const tt=$('#tt'),hide=$('#hide').checked;let h='<span>×</span>';for(let c=1;c<=10;c++)h+=`<span>${c}</span>`;
+ for(let r=1;r<=10;r++){h+=`<span>${r}</span>`;for(let c=1;c<=10;c++){const x=S.facts[fk(r,c)];let cl='';if(x&&x.n){cl=x.w/x.n>.25?'r':x.t/x.n>4000?'y':'g'}
+  if(sel&&(sel[0]===r||sel[1]===c))cl+=' hl';if(sel&&sel[0]===r&&sel[1]===c)cl+=' sel';
+  h+=`<button type="button" class="${cl}" data-r="${r}" data-c="${c}" aria-label="${r} times ${c}">${hide&&!(sel&&sel[0]===r&&sel[1]===c)?'':r*c}</button>`}}
+ tt.innerHTML=h}
+$('#tt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r,c=+b.dataset.c;sel=[r,c];grid();
+ const x=S.facts[fk(r,c)];$('#info').innerHTML=`<b style="font-size:20px">${r} × ${c} = ${r*c}</b> · ${c} × ${r} = ${r*c} · ${r*c} ÷ ${r} = ${c}<div>${tip(r,c)}</div>${x&&x.n?`<div style="font-size:13px;margin-top:4px">Practised ${x.n}× · wrong ${x.w}× · avg ${(x.t/x.n/1000).toFixed(1)} s</div>`:''}`});
+$('#hide').onchange=grid;
+
+/* ---------- tricks ---------- */
+const TR=[
+ ['×5','Multiply by 10, then halve','Kalikan 10, lalu bagi dua','48 × 5 → 480 → <b>240</b>','x5'],
+ ['×4 and ×8','Double, double (and double again)','Gandakan, gandakan (dan gandakan lagi)','35 × 4 → 70 → <b>140</b><br>23 × 8 → 46 → 92 → <b>184</b>','x4,x8'],
+ ['×9','Multiply by 10, then subtract the number once','Kalikan 10, lalu kurangi bilangannya sekali','47 × 9 = 470 − 47 = <b>423</b>','x9'],
+ ['×11','Split the digits and put their sum in the middle','Pisahkan angkanya, taruh jumlahnya di tengah','53 × 11 → 5|8|3 = <b>583</b><br>78 × 11 → 7|15|8 → carry 1 / simpan 1 → <b>858</b>','x11'],
+ ['×25','Multiply by 100, then divide by 4 (because 25 = 100 ÷ 4)','Kalikan 100, lalu bagi 4 (karena 25 = 100 ÷ 4)','36 × 25 → 3600 ÷ 4 = <b>900</b>','x25'],
+ ['Split the number','Break the big number into tens and ones','Pecah bilangan besar menjadi puluhan dan satuan','7 × 46 = 7×40 + 7×6 = 280 + 42 = <b>322</b>','split'],
+ ['Near a round number','Use the round number, then fix the difference','Pakai bilangan bulat terdekat, lalu koreksi selisihnya','6 × 29 = 6×30 − 6 = 180 − 6 = <b>174</b><br>24 × 99 = 2400 − 24 = <b>2376</b>','near'],
+ ['Squares ending in 5','Tens digit × the next number, then write 25','Angka puluhan × bilangan berikutnya, lalu tulis 25','65 × 65 → 6×7 = 42 → <b>4225</b>','sq5']];
+$('#trickGrid').innerHTML=TR.map(t=>`<div class="card"><h3>${t[0]}</h3><p>${t[1]}${tr(t[2])}</p><div class="ex">${t[3]}</div><button class="btn sm" data-drill="${t[4]}" data-n="10">Practise 10 / Latih 10</button><div class="host"></div></div>`).join('');
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-drill]');if(!b)return;const host=b.closest('.card').querySelector('.host');Drill(host,{keys:b.dataset.drill.split(','),count:+b.dataset.n})});
+$$('[data-sprint]').forEach(b=>b.onclick=()=>Drill($('#sprintHost'),{keys:b.dataset.sprint.split(','),seconds:60,fast:true,sprint:true,label:b.textContent.split(' /')[0]}));
+
+/* ---------- area model tool ---------- */
+const am=()=>{const a=Math.abs(parseInt($('#amA').value)||0),b=Math.abs(parseInt($('#amB').value)||0);$('#amOut').innerHTML=a&&b&&a<100000&&b<10000?areaHTML(a,b):'<p>Type two whole numbers. / Ketik dua bilangan bulat.</p>'};
+$('#amA').oninput=am;$('#amB').oninput=am;am();
+
+/* ---------- long division animator ---------- */
+let LB,LR=0;
+function ldLoad(){const n=parseInt($('#ldN').value),d=parseInt($('#ldD').value);
+ if(!(n>0&&d>0&&n<1e8&&d<1000)){$('#ldOut').innerHTML='';$('#ldStep').innerHTML='Use a whole number up to 8 digits and a divisor from 1 to 999. / Gunakan bilangan bulat maksimal 8 angka dan pembagi 1–999.';$('#ldLad').innerHTML='';LB=null;return}
+ LB=ldBuild(n,d);LR=0;$('#ldLad').innerHTML=d>9?`Multiples of / kelipatan ${d}: `+[1,2,3,4,5,6,7,8,9].map(i=>`<span>${i}× = <b>${d*i}</b></span>`).join(''):'';ldShow()}
+function ldShow(){if(!LB)return;$('#ldOut').innerHTML=ldHTML(LB,LR);$('#ldStep').innerHTML=`<div style="font-size:13px;color:var(--mut)">Step / Langkah ${LR} of ${LB.k}</div>`+LB.tx[LR]}
+$('#ldNext').onclick=()=>{if(LB&&LR<LB.k){LR++;ldShow()}};$('#ldPrev').onclick=()=>{if(LB&&LR>0){LR--;ldShow()}};$('#ldAll').onclick=()=>{if(LB){LR=LB.k;ldShow()}};
+$('#ldRnd').onclick=()=>{const d=Math.random()<.7?R(3,9):R(11,24);$('#ldD').value=d;$('#ldN').value=d*R(Math.ceil(100/d),Math.floor(9999/d))+(Math.random()<.3?R(1,d-1):0);ldLoad()};
+$('#ldN').oninput=ldLoad;$('#ldD').oninput=ldLoad;ldLoad();
+
+/* ---------- arena ---------- */
+const LV=[['Level 1 · Facts / Fakta','tbl,divf,miss'],['Level 2 · Tricks / Trik','x5,x4,x8,x9,x11,x25,split,near,sq5,d5,d25,half'],['Level 3 · Column / Bersusun','mul31,mul22,div31,divr'],['Level 4 · Advanced / Lanjut','mul32,div41,div42,neg,ord'],['Level 5 · Word problems / Soal cerita','word'],['Mix all / Campur semua',Object.keys(G).filter(k=>k!=='weak').join(',')]];
+const on=new Set(LV[0][1].split(','));
+const chips=()=>{$('#chips').innerHTML=Object.keys(G).map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${on.has(k)}">${G[k].l}</button>`).join('')};
+$('#levels').innerHTML=LV.map((l,j)=>`<button type="button" class="btn ${j===4?'red':'alt'} sm" data-lv="${j}">${l[0]}</button>`).join('');
+$('#levels').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;on.clear();LV[+b.dataset.lv][1].split(',').forEach(k=>on.add(k));chips();Drill($('#arHost'),{keys:[...on],count:+$('#arN').value})};
+$('#chips').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k))};
+$('#arGo').onclick=()=>{if(!on.size){$('#arHost').innerHTML='<p>Choose at least one topic. / Pilih minimal satu topik.</p>';return}Drill($('#arHost'),{keys:[...on],count:+$('#arN').value})};
+chips();
+
+/* ---------- report ---------- */
+function refresh(){
+ $('#stat').textContent=`${S.ans} answered · ${S.ans?Math.round(S.cor/S.ans*100):0}% · 🔥 ${streak}`;
+ $('#repSum').innerHTML=`<div><b>${S.ans}</b>answered / dijawab</div><div><b>${S.ans?Math.round(S.cor/S.ans*100):0}%</b>correct / benar</div><div><b>${S.ans?(S.ms/S.ans/1000).toFixed(1):'–'} s</b>avg time / rata-rata</div><div><b>${S.best}</b>best streak / beruntun</div>`;
+ const sp=S.sprint.slice(-8),mx=Math.max(30,...sp.map(x=>x.n));
+ $('#repHist').innerHTML=sp.length?sp.map((x,j)=>`<div><span>${j===0&&S.sprint.length===sp.length?'#1 ':''}${x.d}<span class="tr" style="font-size:12px">${x.k||''}</span></span><i style="width:${Math.max(3,x.n/mx*100)}%"></i><span>${x.n}</span></div>`).join(''):'<p>No speed test yet. Start with one! / Belum ada tes kecepatan.</p>';
+ const sl=Object.entries(S.facts).filter(([,x])=>x.n).map(([k,x])=>({k,a:x.t/x.n,w:x.w,n:x.n})).sort((u,v)=>(v.w/v.n*3+v.a/3000)-(u.w/u.n*3+u.a/3000)).slice(0,8);
+ $('#repSlow').innerHTML=sl.length?`<table class="rules">${sl.map(x=>{const [a,b]=x.k.split('x');return `<tr><td><b>${a} × ${b} = ${a*b}</b></td><td>${(x.a/1000).toFixed(1)} s</td><td>${x.w}/${x.n} wrong</td></tr>`}).join('')}</table>`:'<p>Practise some facts first. / Latih fakta dulu.</p>';
+ grid()}
+let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Click again to confirm / Klik lagi';setTimeout(()=>{armed=false;e.target.textContent='Reset all progress'},4000);return}
+ S={ans:0,cor:0,best:0,ms:0,facts:{},sprint:[]};streak=0;save();refresh();armed=false;e.target.textContent='Reset all progress'};
+refresh();
+}
+</script>
+</body>
+</html>
