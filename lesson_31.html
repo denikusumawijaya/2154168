@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Pembagian Kelas 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: patient, encouraging, clear
+   IDEA a squared exercise book (buku tulis kotak) where porogapit is written by hand
+   PICTURE the live porogapit on grid paper, revealed step by step with a highlighter
+   COLOUR white paper with blue grid, navy ink, red margin line, yellow highlighter, pencil blue
+   TYPE Lexend for text + Kalam for handwritten digits
+   LAYOUT title across the top, simulator paper left + step notes right; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1629);--ink:light-dark(#16213d,#e6ebf6);--mut:light-dark(#56617b,#a4aec5);--grid:light-dark(#dbe6f5,#1d2a47);--red:light-dark(#d1343a,#ff7376);--blue:light-dark(#1f5fd6,#86adff);--hl:light-dark(#ffe47a,#5f5214);--card:light-dark(#f4f7fc,#152039);--edge:light-dark(#cdd8ea,#2a3a5e);--ok:light-dark(#11804a,#5ee08f);--okbg:light-dark(#e4f6ec,#123526)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;margin-top:1.2em}
+p{margin:.4em 0 .8em;max-width:70ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+.scroll{overflow-x:auto}
+button,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{background:var(--card)}button.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input{min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--edge);background:var(--bg);color:var(--ink)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.15;margin:0 .12em}.fr i{font-style:normal;padding:0 .2em}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.ck{color:var(--ok);font-weight:600}.warn{border-left:4px solid var(--red);padding:4px 0 4px 12px}
+.pg{border-collapse:collapse;font:700 28px/1 Kalam,cursive;margin:6px 0}
+.pg td{width:1.05em;height:1.3em;text-align:center;padding:0}
+.pg td.dv{width:auto;padding-right:2px;text-align:right;color:var(--blue)}
+.pg td.br{font-size:1.25em;width:.5em;color:var(--ink)}
+.pg td.t{border-top:3px solid var(--ink)}.pg td.u{border-bottom:3px solid var(--ink)}
+.pg tr.q td{color:var(--red)}.pg td.dn{color:var(--blue)}.pg td.m{color:var(--mut);font-size:.8em}
+.pg tr.now td:not(.dv):not(.br){background:var(--hl)}
+.pg td.rem{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-left:6px solid var(--red)}
+.top h1{font-size:clamp(32px,5vw,52px);margin-bottom:.25em}
+.lead{font-size:18px;color:var(--mut);margin:0 0 1.2em}
+.sim{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.sheet{background:transparent;border:2px solid var(--edge);border-radius:14px;padding:18px;min-height:360px;display:flex;flex-direction:column;gap:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.ctl label{display:grid;font-size:14px;color:var(--mut);gap:2px}
+.ctl input{width:9em}.ctl input#sb{width:6em}
+.ops{font:700 30px Kalam,cursive;align-self:center;padding:0 4px}
+.notes{background:var(--card);border-radius:14px;padding:18px 18px 10px;border:2px solid var(--edge)}
+.notes ol{padding-left:1.3em;margin:0}.notes li{margin-bottom:10px;color:var(--mut)}.notes li.now{color:var(--ink);background:var(--hl);border-radius:6px;padding:4px 8px;margin-left:-8px}
+.res{font-weight:700;font-size:20px;margin:6px 0}
+.mn{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.mn span{background:var(--ink);color:var(--bg);border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band paper top" id="atas">
+ <div class="wrap">
+  <h1>Pembagian: kuasai langkah demi langkah</h1>
+  <p class="lead">Materi penguatan untuk siswa kelas 9. Coba simulator porogapit ini dengan angkamu sendiri, lalu pelajari materinya dan kerjakan 100 soal latihan di bawah.</p>
+  <div class="sim">
+   <div class="sheet">
+    <div class="ctl">
+     <label for="sa">Yang dibagi<input id="sa" inputmode="numeric" value="1856"></label>
+     <span class="ops">÷</span>
+     <label for="sb">Pembagi<input id="sb" inputmode="numeric" value="8"></label>
+     <button class="pri" id="snext">Langkah berikutnya</button>
+     <button id="sall">Semua</button>
+     <button id="sreset">Ulangi</button>
+    </div>
+    <div class="scroll" id="simpg"></div>
+    <div class="res" id="simres" aria-live="polite"></div>
+   </div>
+   <div class="notes">
+    <div class="mn"><span>1 Bagi</span><span>2 Kali</span><span>3 Kurang</span><span>4 Turunkan</span></div>
+    <ol id="simsteps"></ol>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px max(5vw,16px)}
+nav.toc .scroll{display:flex;gap:6px;max-width:1180px;margin:0 auto}
+nav.toc a{flex:none;color:var(--bg);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500}
+nav.toc a:hover{background:color-mix(in srgb,var(--bg) 18%,transparent)}
+@media(max-width:900px){nav.toc{position:static}}
+</style>
+<nav class="toc"><div class="scroll">
+ <a href="#konsep">Konsep</a><a href="#tabel">Tabel perkalian</a><a href="#aturan">Aturan khusus</a><a href="#porogapit">Porogapit</a><a href="#dua">Pembagi 2 angka</a><a href="#bulat">Bilangan negatif</a><a href="#desimal">Desimal</a><a href="#pecahan">Pecahan</a><a href="#salah">Kesalahan umum</a><a href="#latihan">100 Soal</a>
+</div></nav>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:2px solid var(--edge);border-radius:14px;padding:18px}
+.terms{font:700 30px Kalam,cursive;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:flex-start;margin:10px 0}
+.terms div{display:grid;text-align:center}.terms small{font:500 13px Lexend,sans-serif;color:var(--mut)}
+.rng{display:grid;gap:4px;margin-bottom:10px;font-size:15px}
+input[type=range]{accent-color:var(--red);min-height:32px;padding:0;border:0}
+.groups{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.grp{border:2px dashed var(--blue);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:4px;width:92px;min-height:52px;align-content:flex-start}
+.grp.sisa{border-color:var(--red)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--blue)}.sisa .dot{background:var(--red)}
+.grp b{width:100%;font-size:12px;color:var(--mut);font-weight:500}
+.eq{font-weight:700;font-size:20px;margin-top:10px}
+</style>
+<section class="band" id="konsep"><div class="wrap two">
+ <div>
+  <h2>Pembagian adalah membagi rata ke dalam kelompok</h2>
+  <p>Pembagian menjawab dua pertanyaan: <b>"jika dibagi rata, setiap kelompok dapat berapa?"</b> atau <b>"ada berapa kelompok?"</b>. Pembagian adalah <b>kebalikan perkalian</b>: karena 4 × 6 = 24, maka 24 ÷ 4 = 6 dan 24 ÷ 6 = 4.</p>
+  <div class="terms">
+   <div>84<small>yang dibagi</small></div><div>÷</div><div>7<small>pembagi</small></div><div>=</div><div>12<small>hasil bagi</small></div>
+  </div>
+  <p>Pembagian juga bisa dilihat sebagai <b>pengurangan berulang</b>: 24 − 6 − 6 − 6 − 6 = 0. Ada 4 kali pengurangan, jadi 24 ÷ 6 = 4.</p>
+  <p>Jika tidak bisa dibagi rata, yang tertinggal disebut <b>sisa</b>. Sisa selalu <b>lebih kecil</b> dari pembagi. Rumus cek yang selalu berlaku:</p>
+  <p class="box"><b>hasil bagi × pembagi + sisa = yang dibagi</b></p>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">Coba: bagikan kelereng</h3>
+  <label class="rng" for="dn">Jumlah kelereng: <b id="dnv"></b><input type="range" id="dn" min="0" max="40" value="23"></label>
+  <label class="rng" for="dg">Dibagi ke berapa anak: <b id="dgv"></b><input type="range" id="dg" min="1" max="8" value="5"></label>
+  <div class="groups" id="dots"></div>
+  <div class="eq" id="deq"></div>
+ </div>
+</div></section>
+
+<style>
+.mt{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mt td,.mt th{width:42px;height:38px;text-align:center;border:1px solid var(--edge);font-size:15px}
+.mt th{background:var(--ink);color:var(--bg);font-weight:600}
+.mt td{cursor:pointer}.mt td.hr{background:var(--card)}.mt td.on{background:var(--hl);font-weight:700}
+.mtout{font-size:20px;font-weight:600;min-height:3em}
+</style>
+<section class="band paper" id="tabel"><div class="wrap two">
+ <div>
+  <h2>Pembagian cepat butuh perkalian yang hafal</h2>
+  <p>Hampir semua kesalahan pembagian berasal dari perkalian yang belum lancar. Hafalkan perkalian 1 sampai 10 (lebih baik sampai 12). Klik angka mana saja di tabel: kamu akan melihat dua pembagian yang "bersembunyi" di dalamnya.</p>
+  <div class="mtout box" id="mtout">Klik salah satu angka di tabel.</div>
+  <p>Tips menghafal: perkalian 9 → jumlah angka hasilnya selalu 9 (18, 27, 36, …). Perkalian 5 → selalu berakhir 0 atau 5.</p>
+ </div>
+ <div class="scroll"><table class="mt" id="mt"></table></div>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0 24px}
+.rules div{background:var(--card);border:2px solid var(--edge);border-radius:12px;padding:14px}
+.rules b{font:700 24px Kalam,cursive;display:block}
+.dv-tab{width:100%;border-collapse:collapse}.dv-tab td{padding:8px 6px;border-bottom:1px solid var(--edge);vertical-align:top}
+.dv-tab td:first-child{font-weight:700;white-space:nowrap}.y{color:var(--ok);font-weight:700}.n{color:var(--red);font-weight:700}
+</style>
+<section class="band" id="aturan"><div class="wrap">
+ <h2>Aturan khusus yang wajib diingat</h2>
+ <div class="rules">
+  <div><b>a ÷ 1 = a</b>Dibagi 1, hasilnya bilangan itu sendiri. 37 ÷ 1 = 37</div>
+  <div><b>a ÷ a = 1</b>Dibagi dirinya sendiri hasilnya 1. 15 ÷ 15 = 1</div>
+  <div><b>0 ÷ a = 0</b>Nol dibagi bilangan apa pun hasilnya 0. 0 ÷ 9 = 0</div>
+  <div><b>a ÷ 0 = ?</b><span class="n">Tidak terdefinisi.</span> Tidak ada bilangan yang jika dikali 0 menghasilkan a.</div>
+ </div>
+ <div class="two">
+  <div>
+   <h3>Ciri-ciri bilangan habis dibagi</h3>
+   <p>Gunakan untuk menyederhanakan pecahan dan menebak hasil bagi dengan cepat. Ketik bilangan di kanan untuk mengujinya.</p>
+   <table class="dv-tab"><tbody>
+    <tr><td>÷ 2</td><td>angka terakhir genap (0, 2, 4, 6, 8)</td></tr>
+    <tr><td>÷ 3</td><td>jumlah semua angkanya habis dibagi 3</td></tr>
+    <tr><td>÷ 4</td><td>dua angka terakhir habis dibagi 4</td></tr>
+    <tr><td>÷ 5</td><td>angka terakhir 0 atau 5</td></tr>
+    <tr><td>÷ 6</td><td>habis dibagi 2 <b>dan</b> 3</td></tr>
+    <tr><td>÷ 8</td><td>tiga angka terakhir habis dibagi 8</td></tr>
+    <tr><td>÷ 9</td><td>jumlah semua angkanya habis dibagi 9</td></tr>
+    <tr><td>÷ 10</td><td>angka terakhir 0</td></tr>
+   </tbody></table>
+  </div>
+  <div class="box">
+   <label class="rng" for="dvi">Uji bilangan<input id="dvi" inputmode="numeric" value="5112"></label>
+   <table class="dv-tab"><tbody id="dvo"></tbody></table>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.steps4 div{border-top:5px solid var(--red);background:var(--card);border-radius:0 0 12px 12px;padding:12px 14px}
+.steps4 b{font-size:18px;display:block}
+.ex{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:24px;align-items:start}
+.ex ol{padding-left:1.3em}.ex li{margin-bottom:8px}
+@media(max-width:760px){.ex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper" id="porogapit"><div class="wrap">
+ <h2>Porogapit: empat langkah yang diulang</h2>
+ <p>Porogapit (pembagian bersusun) selalu memakai empat langkah yang sama. Ulangi keempat langkah ini sampai tidak ada angka yang bisa diturunkan lagi.</p>
+ <div class="steps4">
+  <div><b>1. Bagi</b>Berapa kali pembagi "masuk" ke angka yang sedang dilihat? Tulis di atas.</div>
+  <div><b>2. Kali</b>Kalikan angka yang baru ditulis dengan pembagi. Tulis di bawah.</div>
+  <div><b>3. Kurang</b>Kurangkan. Hasilnya harus lebih kecil dari pembagi.</div>
+  <div><b>4. Turunkan</b>Turunkan angka berikutnya, lalu kembali ke langkah 1.</div>
+ </div>
+ <div class="ex box">
+  <div class="scroll" data-pg="3248,4"></div>
+  <div>
+   <h3 style="margin-top:0">Contoh: 3.248 ÷ 4</h3>
+   <ol data-st="3248,4"></ol>
+   <p class="ck">Cek: 812 × 4 = 3.248 ✓</p>
+  </div>
+ </div>
+ <h3>Tiga kebiasaan penting</h3>
+ <p><b>Jangan lewati angka nol.</b> Jika angka yang diturunkan masih lebih kecil dari pembagi, tulis 0 di hasil, lalu turunkan angka berikutnya. Contoh: 618 ÷ 3 = 2<b>0</b>6, bukan 26.</p>
+ <p><b>Sisa harus lebih kecil dari pembagi.</b> Jika hasil pengurangan ≥ pembagi, berarti tebakanmu di langkah "bagi" terlalu kecil. Naikkan satu.</p>
+ <p><b>Selalu cek dengan perkalian.</b> hasil × pembagi + sisa harus sama dengan yang dibagi.</p>
+</div></section>
+
+<style>
+.kel{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px 10px;font-size:15px;margin:8px 0;font-variant-numeric:tabular-nums}
+</style>
+<section class="band" id="dua"><div class="wrap">
+ <h2>Pembagi dua angka: buat daftar kelipatan dulu</h2>
+ <p>Untuk pembagi seperti 24, 36, atau 48, siswa sering menebak-nebak. Cara paling aman: <b>tulis dulu kelipatan pembagi dari 1 sampai 9</b>. Setelah itu, langkah "bagi" tinggal mencari baris yang paling dekat tanpa melebihi.</p>
+ <p>Cara cepat membuat daftar: tambahkan pembagi terus-menerus (24, 48, 72, 96, …). Untuk menebak, bulatkan dulu: 24 ≈ 20, jadi 86 ÷ 24 kira-kira 86 ÷ 20 ≈ 4, lalu cek di daftar: 4 × 24 = 96 terlalu besar, pilih 3.</p>
+ <div class="ex box">
+  <div class="scroll" data-pg="864,24"></div>
+  <div>
+   <h3 style="margin-top:0">Contoh: 864 ÷ 24</h3>
+   <div class="kel" id="kel24"></div>
+   <ol data-st="864,24"></ol>
+  </div>
+ </div>
+ <h3>Angka nol di belakang</h3>
+ <p>Coret nol di belakang <b>sama banyak</b> pada kedua bilangan: 4.500 ÷ 50 = 450 ÷ 5 = 90. Untuk ÷ 10, ÷ 100, ÷ 1.000, cukup coret nol atau geser koma ke kiri sebanyak nolnya: 3.600 ÷ 100 = 36; 45 ÷ 100 = 0,45.</p>
+</div></section>
+
+<style>
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.sg div{background:var(--card);border:2px solid var(--edge);border-radius:12px;padding:12px;font:700 22px Kalam,cursive;text-align:center}
+.sg small{display:block;font:500 14px Lexend,sans-serif;color:var(--mut)}
+</style>
+<section class="band paper" id="bulat"><div class="wrap">
+ <h2>Bilangan negatif: bagi angkanya, lalu tentukan tandanya</h2>
+ <p>Di kelas 7 sampai 9 kamu sering bertemu pembagian bilangan bulat. Langkahnya: (1) abaikan tanda dan bagi seperti biasa, (2) pasang tanda sesuai aturan. <b>Tanda sama → positif. Tanda beda → negatif.</b></p>
+ <div class="sg">
+  <div>(+) ÷ (+) = +<small>24 ÷ 6 = 4</small></div>
+  <div>(−) ÷ (−) = +<small>(−24) ÷ (−6) = 4</small></div>
+  <div>(+) ÷ (−) = −<small>24 ÷ (−6) = −4</small></div>
+  <div>(−) ÷ (+) = −<small>(−24) ÷ 6 = −4</small></div>
+ </div>
+ <p>Jika ada operasi campuran, kerjakan <b>kurung dulu</b>, lalu <b>kali dan bagi dari kiri</b>, baru <b>tambah dan kurang</b>.</p>
+</div></section>
+
+<section class="band" id="desimal"><div class="wrap two">
+ <div>
+  <h2>Desimal: geser koma sampai pembagi jadi bulat</h2>
+  <p>Kalikan yang dibagi dan pembagi dengan 10, 100, atau 1.000 yang sama. Nilai pembagian tidak berubah, tetapi pembaginya menjadi bilangan bulat.</p>
+  <p class="box">4,8 ÷ 0,6 → geser 1 langkah → <b>48 ÷ 6 = 8</b><br>2,56 ÷ 0,16 → geser 2 langkah → <b>256 ÷ 16 = 16</b></p>
+ </div>
+ <div>
+  <h3>Jika hasilnya tidak bulat</h3>
+  <p>Tambahkan nol di belakang koma pada yang dibagi, lalu lanjutkan porogapit. Contoh 7 ÷ 4: tulis 7,00 → hitung 700 ÷ 4 = 175 → karena menambah 2 angka di belakang koma, hasilnya <b>1,75</b>.</p>
+  <p>Jika yang dibagi desimal dan pembagi bulat (7,5 ÷ 3), bagi saja tanpa koma (75 ÷ 3 = 25), lalu kembalikan koma: <b>2,5</b>.</p>
+ </div>
+</div></section>
+
+<section class="band paper" id="pecahan"><div class="wrap two">
+ <div>
+  <h2>Pecahan: balik, lalu kalikan</h2>
+  <p>Membagi dengan pecahan sama dengan <b>mengalikan dengan kebalikannya</b>. Kebalikan <span class="fr"><i>2</i><i>3</i></span> adalah <span class="fr"><i>3</i><i>2</i></span>; kebalikan 4 adalah <span class="fr"><i>1</i><i>4</i></span>.</p>
+  <p class="box"><span class="fr"><i>3</i><i>4</i></span> ÷ <span class="fr"><i>1</i><i>2</i></span> = <span class="fr"><i>3</i><i>4</i></span> × <span class="fr"><i>2</i><i>1</i></span> = <span class="fr"><i>6</i><i>4</i></span> = 1<span class="fr"><i>1</i><i>2</i></span></p>
+ </div>
+ <div>
+  <h3>Langkah</h3>
+  <p>1. Ubah pecahan campuran ke pecahan biasa (2<span class="fr"><i>1</i><i>2</i></span> = <span class="fr"><i>5</i><i>2</i></span>).<br>2. Pecahan pertama tetap, tanda ÷ menjadi ×, pecahan kedua dibalik.<br>3. Kalikan pembilang dengan pembilang, penyebut dengan penyebut.<br>4. Sederhanakan.</p>
+  <p>Mengapa? Karena 6 ÷ <span class="fr"><i>1</i><i>2</i></span> bertanya "ada berapa setengah di dalam 6?" Jawabannya 12, sama dengan 6 × 2.</p>
+ </div>
+</div></section>
+
+<style>
+.mis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mis div{border:2px solid var(--edge);border-radius:12px;padding:14px}
+.mis s{color:var(--red)}.mis em{font-style:normal;color:var(--ok);font-weight:700}
+</style>
+<section class="band" id="salah"><div class="wrap">
+ <h2>Kesalahan yang paling sering terjadi</h2>
+ <div class="mis">
+  <div><b>Lupa angka nol di hasil</b><br><s>612 ÷ 6 = 12</s> → <em>102</em><br>Saat 1 tidak cukup dibagi 6, tulis 0.</div>
+  <div><b>Sisa lebih besar dari pembagi</b><br><s>50 ÷ 7 = 6 sisa 8</s> → <em>7 sisa 1</em><br>Jika sisa ≥ pembagi, hasil bagi masih bisa ditambah.</div>
+  <div><b>Urutan terbalik</b><br><s>3 ÷ 12 = 4</s> → <em>0,25</em><br>a ÷ b tidak sama dengan b ÷ a.</div>
+  <div><b>Hanya menggeser koma pembagi</b><br><s>4,8 ÷ 0,6 = 4,8 ÷ 6</s> → <em>48 ÷ 6</em><br>Kedua bilangan harus digeser sama banyak.</div>
+  <div><b>Salah tanda</b><br><s>(−36) ÷ (−4) = −9</s> → <em>9</em><br>Tanda sama menghasilkan positif.</div>
+  <div><b>Membalik pecahan yang salah</b><br><s><span class="fr"><i>3</i><i>4</i></span> ÷ <span class="fr"><i>1</i><i>2</i></span> = <span class="fr"><i>4</i><i>3</i></span> × <span class="fr"><i>1</i><i>2</i></span></s><br>Yang dibalik adalah <b>pembagi</b> (pecahan kedua).</div>
+ </div>
+</div></section>
+
+<style>
+#latihan{border-top:6px solid var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.prog{flex:1 1 260px}.prog div{height:12px;border-radius:6px;background:var(--grid);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chips button{min-height:40px;padding:0 12px;font-size:14px;border-width:2px;border-color:var(--edge)}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px}
+.card{border:2px solid var(--edge);border-radius:14px;padding:16px;background:var(--bg)}
+.card.done{border-color:var(--ok);background:var(--okbg)}
+.card header{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.card .no{font-weight:700;color:var(--red);font-size:15px}
+.card .qq{font-size:20px;font-weight:600;margin-bottom:10px}
+.ans{display:flex;flex-wrap:wrap;gap:8px}.ans input{flex:1 1 140px}
+.fb{min-height:1.4em;font-size:15px;font-weight:600;margin:6px 0}.fb.y{color:var(--ok)}.fb.n{color:var(--red)}
+details{border-top:1px dashed var(--edge);margin-top:6px;padding-top:6px}
+summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:36px;display:flex;align-items:center}
+.sol{padding-top:4px}.sol ol{padding-left:1.3em;font-size:15px}.sol li{margin-bottom:6px}
+.sol .fin{font-weight:700;font-size:18px}
+</style>
+<section class="band" id="latihan"><div class="wrap">
+ <h2>100 soal latihan pembagian</h2>
+ <p>Ketik jawabanmu lalu tekan <b>Cek</b>. Untuk soal bersisa, tulis seperti <b>9 sisa 2</b>. Pecahan boleh ditulis <b>3/2</b> atau <b>1 1/2</b>, desimal pakai koma: <b>1,75</b>. Buka <b>Lihat solusi</b> jika ingin melihat cara lengkapnya.</p>
+ <div class="bar">
+  <div class="prog"><span id="ptxt">0 dari 100 benar</span><div><i id="pbar"></i></div></div>
+  <button id="preset">Hapus progres</button>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div class="list" id="list"></div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+</style>
+<footer class="band"><div class="wrap">Math Tutoring by Deni · Materi pembagian untuk penguatan kelas 9</div></footer>
+
+<script>
+{
+const P=[{"lv": 1, "q": "56 ÷ 7 = …", "a": "8", "v": 8, "r": null, "s": "<p>Tanyakan pada dirimu: <b>7 dikali berapa hasilnya 56?</b></p><p>Dari perkalian: 7 × 8 = 56. Jadi <b>56 ÷ 7 = 8</b>.</p><p class=\"ck\">Cek: 8 × 7 = 56 ✓</p>", "s2": "", "pg": null, "n": 1}, {"lv": 1, "q": "54 ÷ 6 = …", "a": "9", "v": 9, "r": null, "s": "<p>Tanyakan pada dirimu: <b>6 dikali berapa hasilnya 54?</b></p><p>Dari perkalian: 6 × 9 = 54. Jadi <b>54 ÷ 6 = 9</b>.</p><p class=\"ck\">Cek: 9 × 6 = 54 ✓</p>", "s2": "", "pg": null, "n": 2}, {"lv": 1, "q": "96 ÷ 8 = …", "a": "12", "v": 12, "r": null, "s": "<p>Tanyakan pada dirimu: <b>8 dikali berapa hasilnya 96?</b></p><p>Dari perkalian: 8 × 12 = 96. Jadi <b>96 ÷ 8 = 12</b>.</p><p class=\"ck\">Cek: 12 × 8 = 96 ✓</p>", "s2": "", "pg": null, "n": 3}, {"lv": 1, "q": "63 ÷ 9 = …", "a": "7", "v": 7, "r": null, "s": "<p>Tanyakan pada dirimu: <b>9 dikali berapa hasilnya 63?</b></p><p>Dari perkalian: 9 × 7 = 63. Jadi <b>63 ÷ 9 = 7</b>.</p><p class=\"ck\">Cek: 7 × 9 = 63 ✓</p>", "s2": "", "pg": null, "n": 4}, {"lv": 1, "q": "132 ÷ 12 = …", "a": "11", "v": 11, "r": null, "s": "<p>Tanyakan pada dirimu: <b>12 dikali berapa hasilnya 132?</b></p><p>Dari perkalian: 12 × 11 = 132. Jadi <b>132 ÷ 12 = 11</b>.</p><p class=\"ck\">Cek: 11 × 12 = 132 ✓</p>", "s2": "", "pg": null, "n": 5}, {"lv": 1, "q": "72 ÷ 8 = …", "a": "9", "v": 9, "r": null, "s": "<p>Tanyakan pada dirimu: <b>8 dikali berapa hasilnya 72?</b></p><p>Dari perkalian: 8 × 9 = 72. Jadi <b>72 ÷ 8 = 9</b>.</p><p class=\"ck\">Cek: 9 × 8 = 72 ✓</p>", "s2": "", "pg": null, "n": 6}, {"lv": 1, "q": "81 ÷ 9 = …", "a": "9", "v": 9, "r": null, "s": "<p>Tanyakan pada dirimu: <b>9 dikali berapa hasilnya 81?</b></p><p>Dari perkalian: 9 × 9 = 81. Jadi <b>81 ÷ 9 = 9</b>.</p><p class=\"ck\">Cek: 9 × 9 = 81 ✓</p>", "s2": "", "pg": null, "n": 7}, {"lv": 1, "q": "48 ÷ 6 = …", "a": "8", "v": 8, "r": null, "s": "<p>Tanyakan pada dirimu: <b>6 dikali berapa hasilnya 48?</b></p><p>Dari perkalian: 6 × 8 = 48. Jadi <b>48 ÷ 6 = 8</b>.</p><p class=\"ck\">Cek: 8 × 6 = 48 ✓</p>", "s2": "", "pg": null, "n": 8}, {"lv": 1, "q": "84 ÷ 7 = …", "a": "12", "v": 12, "r": null, "s": "<p>Tanyakan pada dirimu: <b>7 dikali berapa hasilnya 84?</b></p><p>Dari perkalian: 7 × 12 = 84. Jadi <b>84 ÷ 7 = 12</b>.</p><p class=\"ck\">Cek: 12 × 7 = 84 ✓</p>", "s2": "", "pg": null, "n": 9}, {"lv": 1, "q": "121 ÷ 11 = …", "a": "11", "v": 11, "r": null, "s": "<p>Tanyakan pada dirimu: <b>11 dikali berapa hasilnya 121?</b></p><p>Dari perkalian: 11 × 11 = 121. Jadi <b>121 ÷ 11 = 11</b>.</p><p class=\"ck\">Cek: 11 × 11 = 121 ✓</p>", "s2": "", "pg": null, "n": 10}, {"lv": 1, "q": "108 ÷ 9 = …", "a": "12", "v": 12, "r": null, "s": "<p>Tanyakan pada dirimu: <b>9 dikali berapa hasilnya 108?</b></p><p>Dari perkalian: 9 × 12 = 108. Jadi <b>108 ÷ 9 = 12</b>.</p><p class=\"ck\">Cek: 12 × 9 = 108 ✓</p>", "s2": "", "pg": null, "n": 11}, {"lv": 1, "q": "144 ÷ 12 = …", "a": "12", "v": 12, "r": null, "s": "<p>Tanyakan pada dirimu: <b>12 dikali berapa hasilnya 144?</b></p><p>Dari perkalian: 12 × 12 = 144. Jadi <b>144 ÷ 12 = 12</b>.</p><p class=\"ck\">Cek: 12 × 12 = 144 ✓</p>", "s2": "", "pg": null, "n": 12}, {"lv": 1, "q": "0 ÷ 9 = …", "a": "0", "v": 0, "r": null, "s": "<p>0 dibagi bilangan apa pun (selain 0) hasilnya <b>0</b>.</p><p>Bayangkan 0 permen dibagi ke 9 anak: setiap anak dapat 0.</p><p class=\"ck\">Cek: 0 × 9 = 0 ✓</p>", "s2": "", "pg": null, "n": 13}, {"lv": 1, "q": "15 ÷ 15 = …", "a": "1", "v": 1, "r": null, "s": "<p>Bilangan yang dibagi dengan <b>dirinya sendiri</b> hasilnya selalu <b>1</b>.</p><p class=\"ck\">Cek: 1 × 15 = 15 ✓</p>", "s2": "", "pg": null, "n": 14}, {"lv": 1, "q": "37 ÷ 1 = …", "a": "37", "v": 37, "r": null, "s": "<p>Bilangan yang dibagi <b>1</b> hasilnya <b>bilangan itu sendiri</b>.</p><p class=\"ck\">Cek: 37 × 1 = 37 ✓</p>", "s2": "", "pg": null, "n": 15}, {"lv": 2, "q": "96 ÷ 4 = …", "a": "24", "v": 24, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p>", "s2": "", "pg": [96, 4], "n": 16}, {"lv": 2, "q": "135 ÷ 5 = …", "a": "27", "v": 27, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p>", "s2": "", "pg": [135, 5], "n": 17}, {"lv": 2, "q": "252 ÷ 7 = …", "a": "36", "v": 36, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p>", "s2": "", "pg": [252, 7], "n": 18}, {"lv": 2, "q": "618 ÷ 3 = …", "a": "206", "v": 206, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p><p class=\"warn\">Hati-hati: hasil baginya punya angka <b>0</b>. Saat angka yang sedang dibagi lebih kecil dari pembagi, tulis <b>0</b> di hasil, jangan dilewati.</p>", "s2": "", "pg": [618, 3], "n": 19}, {"lv": 2, "q": "824 ÷ 8 = …", "a": "103", "v": 103, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p><p class=\"warn\">Hati-hati: hasil baginya punya angka <b>0</b>. Saat angka yang sedang dibagi lebih kecil dari pembagi, tulis <b>0</b> di hasil, jangan dilewati.</p>", "s2": "", "pg": [824, 8], "n": 20}, {"lv": 2, "q": "1.296 ÷ 6 = …", "a": "216", "v": 216, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p>", "s2": "", "pg": [1296, 6], "n": 21}, {"lv": 2, "q": "2.745 ÷ 9 = …", "a": "305", "v": 305, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p><p class=\"warn\">Hati-hati: hasil baginya punya angka <b>0</b>. Saat angka yang sedang dibagi lebih kecil dari pembagi, tulis <b>0</b> di hasil, jangan dilewati.</p>", "s2": "", "pg": [2745, 9], "n": 22}, {"lv": 2, "q": "3.248 ÷ 4 = …", "a": "812", "v": 812, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p>", "s2": "", "pg": [3248, 4], "n": 23}, {"lv": 2, "q": "4.515 ÷ 5 = …", "a": "903", "v": 903, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p><p class=\"warn\">Hati-hati: hasil baginya punya angka <b>0</b>. Saat angka yang sedang dibagi lebih kecil dari pembagi, tulis <b>0</b> di hasil, jangan dilewati.</p>", "s2": "", "pg": [4515, 5], "n": 24}, {"lv": 2, "q": "6.384 ÷ 7 = …", "a": "912", "v": 912, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p>", "s2": "", "pg": [6384, 7], "n": 25}, {"lv": 2, "q": "7.236 ÷ 9 = …", "a": "804", "v": 804, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p><p class=\"warn\">Hati-hati: hasil baginya punya angka <b>0</b>. Saat angka yang sedang dibagi lebih kecil dari pembagi, tulis <b>0</b> di hasil, jangan dilewati.</p>", "s2": "", "pg": [7236, 9], "n": 26}, {"lv": 2, "q": "1.856 ÷ 8 = …", "a": "232", "v": 232, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p>", "s2": "", "pg": [1856, 8], "n": 27}, {"lv": 2, "q": "2.408 ÷ 4 = …", "a": "602", "v": 602, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p><p class=\"warn\">Hati-hati: hasil baginya punya angka <b>0</b>. Saat angka yang sedang dibagi lebih kecil dari pembagi, tulis <b>0</b> di hasil, jangan dilewati.</p>", "s2": "", "pg": [2408, 4], "n": 28}, {"lv": 2, "q": "5.112 ÷ 6 = …", "a": "852", "v": 852, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p>", "s2": "", "pg": [5112, 6], "n": 29}, {"lv": 2, "q": "9.072 ÷ 3 = …", "a": "3.024", "v": 3024, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p><p class=\"warn\">Hati-hati: hasil baginya punya angka <b>0</b>. Saat angka yang sedang dibagi lebih kecil dari pembagi, tulis <b>0</b> di hasil, jangan dilewati.</p>", "s2": "", "pg": [9072, 3], "n": 30}, {"lv": 2, "q": "4.326 ÷ 7 = …", "a": "618", "v": 618, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p>", "s2": "", "pg": [4326, 7], "n": 31}, {"lv": 2, "q": "12.348 ÷ 6 = …", "a": "2.058", "v": 2058, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p><p class=\"warn\">Hati-hati: hasil baginya punya angka <b>0</b>. Saat angka yang sedang dibagi lebih kecil dari pembagi, tulis <b>0</b> di hasil, jangan dilewati.</p>", "s2": "", "pg": [12348, 6], "n": 32}, {"lv": 2, "q": "25.632 ÷ 8 = …", "a": "3.204", "v": 3204, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p><p class=\"warn\">Hati-hati: hasil baginya punya angka <b>0</b>. Saat angka yang sedang dibagi lebih kecil dari pembagi, tulis <b>0</b> di hasil, jangan dilewati.</p>", "s2": "", "pg": [25632, 8], "n": 33}, {"lv": 2, "q": "40.815 ÷ 5 = …", "a": "8.163", "v": 8163, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p>", "s2": "", "pg": [40815, 5], "n": 34}, {"lv": 2, "q": "63.072 ÷ 9 = …", "a": "7.008", "v": 7008, "r": null, "s": "<p>Gunakan porogapit dengan urutan <b>Bagi → Kali → Kurang → Turunkan</b>, ulangi sampai semua angka habis.</p><p class=\"warn\">Hati-hati: hasil baginya punya angka <b>0</b>. Saat angka yang sedang dibagi lebih kecil dari pembagi, tulis <b>0</b> di hasil, jangan dilewati.</p>", "s2": "", "pg": [63072, 9], "n": 35}, {"lv": 3, "q": "47 ÷ 5 = … sisa …", "a": "9 sisa 2", "v": 9, "r": 2, "s": "<p>Kerjakan porogapit seperti biasa. Angka yang tertinggal di paling bawah adalah <b>sisa</b>. Sisa harus <b>lebih kecil</b> dari pembagi.</p>", "s2": "<p class=\"ck\">Cek dengan rumus: hasil × pembagi + sisa = yang dibagi → 9 × 5 + 2 = 47 ✓</p>", "pg": [47, 5], "n": 36}, {"lv": 3, "q": "100 ÷ 7 = … sisa …", "a": "14 sisa 2", "v": 14, "r": 2, "s": "<p>Kerjakan porogapit seperti biasa. Angka yang tertinggal di paling bawah adalah <b>sisa</b>. Sisa harus <b>lebih kecil</b> dari pembagi.</p>", "s2": "<p class=\"ck\">Cek dengan rumus: hasil × pembagi + sisa = yang dibagi → 14 × 7 + 2 = 100 ✓</p>", "pg": [100, 7], "n": 37}, {"lv": 3, "q": "365 ÷ 7 = … sisa …", "a": "52 sisa 1", "v": 52, "r": 1, "s": "<p>Kerjakan porogapit seperti biasa. Angka yang tertinggal di paling bawah adalah <b>sisa</b>. Sisa harus <b>lebih kecil</b> dari pembagi.</p>", "s2": "<p class=\"ck\">Cek dengan rumus: hasil × pembagi + sisa = yang dibagi → 52 × 7 + 1 = 365 ✓</p>", "pg": [365, 7], "n": 38}, {"lv": 3, "q": "500 ÷ 6 = … sisa …", "a": "83 sisa 2", "v": 83, "r": 2, "s": "<p>Kerjakan porogapit seperti biasa. Angka yang tertinggal di paling bawah adalah <b>sisa</b>. Sisa harus <b>lebih kecil</b> dari pembagi.</p>", "s2": "<p class=\"ck\">Cek dengan rumus: hasil × pembagi + sisa = yang dibagi → 83 × 6 + 2 = 500 ✓</p>", "pg": [500, 6], "n": 39}, {"lv": 3, "q": "1.000 ÷ 9 = … sisa …", "a": "111 sisa 1", "v": 111, "r": 1, "s": "<p>Kerjakan porogapit seperti biasa. Angka yang tertinggal di paling bawah adalah <b>sisa</b>. Sisa harus <b>lebih kecil</b> dari pembagi.</p>", "s2": "<p class=\"ck\">Cek dengan rumus: hasil × pembagi + sisa = yang dibagi → 111 × 9 + 1 = 1.000 ✓</p>", "pg": [1000, 9], "n": 40}, {"lv": 3, "q": "2.023 ÷ 4 = … sisa …", "a": "505 sisa 3", "v": 505, "r": 3, "s": "<p>Kerjakan porogapit seperti biasa. Angka yang tertinggal di paling bawah adalah <b>sisa</b>. Sisa harus <b>lebih kecil</b> dari pembagi.</p>", "s2": "<p class=\"ck\">Cek dengan rumus: hasil × pembagi + sisa = yang dibagi → 505 × 4 + 3 = 2.023 ✓</p>", "pg": [2023, 4], "n": 41}, {"lv": 3, "q": "758 ÷ 8 = … sisa …", "a": "94 sisa 6", "v": 94, "r": 6, "s": "<p>Kerjakan porogapit seperti biasa. Angka yang tertinggal di paling bawah adalah <b>sisa</b>. Sisa harus <b>lebih kecil</b> dari pembagi.</p>", "s2": "<p class=\"ck\">Cek dengan rumus: hasil × pembagi + sisa = yang dibagi → 94 × 8 + 6 = 758 ✓</p>", "pg": [758, 8], "n": 42}, {"lv": 3, "q": "1.234 ÷ 5 = … sisa …", "a": "246 sisa 4", "v": 246, "r": 4, "s": "<p>Kerjakan porogapit seperti biasa. Angka yang tertinggal di paling bawah adalah <b>sisa</b>. Sisa harus <b>lebih kecil</b> dari pembagi.</p>", "s2": "<p class=\"ck\">Cek dengan rumus: hasil × pembagi + sisa = yang dibagi → 246 × 5 + 4 = 1.234 ✓</p>", "pg": [1234, 5], "n": 43}, {"lv": 3, "q": "3.001 ÷ 3 = … sisa …", "a": "1.000 sisa 1", "v": 1000, "r": 1, "s": "<p>Kerjakan porogapit seperti biasa. Angka yang tertinggal di paling bawah adalah <b>sisa</b>. Sisa harus <b>lebih kecil</b> dari pembagi.</p>", "s2": "<p class=\"ck\">Cek dengan rumus: hasil × pembagi + sisa = yang dibagi → 1.000 × 3 + 1 = 3.001 ✓</p>", "pg": [3001, 3], "n": 44}, {"lv": 3, "q": "9.999 ÷ 8 = … sisa …", "a": "1.249 sisa 7", "v": 1249, "r": 7, "s": "<p>Kerjakan porogapit seperti biasa. Angka yang tertinggal di paling bawah adalah <b>sisa</b>. Sisa harus <b>lebih kecil</b> dari pembagi.</p>", "s2": "<p class=\"ck\">Cek dengan rumus: hasil × pembagi + sisa = yang dibagi → 1.249 × 8 + 7 = 9.999 ✓</p>", "pg": [9999, 8], "n": 45}, {"lv": 4, "q": "168 ÷ 12 = …", "a": "14", "v": 14, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 12. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 12 = <b>12</b></span><span>2 × 12 = <b>24</b></span><span>3 × 12 = <b>36</b></span><span>4 × 12 = <b>48</b></span><span>5 × 12 = <b>60</b></span><span>6 × 12 = <b>72</b></span><span>7 × 12 = <b>84</b></span><span>8 × 12 = <b>96</b></span><span>9 × 12 = <b>108</b></span></div>", "s2": "", "pg": [168, 12], "n": 46}, {"lv": 4, "q": "345 ÷ 15 = …", "a": "23", "v": 23, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 15. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 15 = <b>15</b></span><span>2 × 15 = <b>30</b></span><span>3 × 15 = <b>45</b></span><span>4 × 15 = <b>60</b></span><span>5 × 15 = <b>75</b></span><span>6 × 15 = <b>90</b></span><span>7 × 15 = <b>105</b></span><span>8 × 15 = <b>120</b></span><span>9 × 15 = <b>135</b></span></div>", "s2": "", "pg": [345, 15], "n": 47}, {"lv": 4, "q": "744 ÷ 24 = …", "a": "31", "v": 31, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 24. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 24 = <b>24</b></span><span>2 × 24 = <b>48</b></span><span>3 × 24 = <b>72</b></span><span>4 × 24 = <b>96</b></span><span>5 × 24 = <b>120</b></span><span>6 × 24 = <b>144</b></span><span>7 × 24 = <b>168</b></span><span>8 × 24 = <b>192</b></span><span>9 × 24 = <b>216</b></span></div>", "s2": "", "pg": [744, 24], "n": 48}, {"lv": 4, "q": "351 ÷ 13 = …", "a": "27", "v": 27, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 13. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 13 = <b>13</b></span><span>2 × 13 = <b>26</b></span><span>3 × 13 = <b>39</b></span><span>4 × 13 = <b>52</b></span><span>5 × 13 = <b>65</b></span><span>6 × 13 = <b>78</b></span><span>7 × 13 = <b>91</b></span><span>8 × 13 = <b>104</b></span><span>9 × 13 = <b>117</b></span></div>", "s2": "", "pg": [351, 13], "n": 49}, {"lv": 4, "q": "1.200 ÷ 25 = …", "a": "48", "v": 48, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 25. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 25 = <b>25</b></span><span>2 × 25 = <b>50</b></span><span>3 × 25 = <b>75</b></span><span>4 × 25 = <b>100</b></span><span>5 × 25 = <b>125</b></span><span>6 × 25 = <b>150</b></span><span>7 × 25 = <b>175</b></span><span>8 × 25 = <b>200</b></span><span>9 × 25 = <b>225</b></span></div>", "s2": "", "pg": [1200, 25], "n": 50}, {"lv": 4, "q": "832 ÷ 32 = …", "a": "26", "v": 26, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 32. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 32 = <b>32</b></span><span>2 × 32 = <b>64</b></span><span>3 × 32 = <b>96</b></span><span>4 × 32 = <b>128</b></span><span>5 × 32 = <b>160</b></span><span>6 × 32 = <b>192</b></span><span>7 × 32 = <b>224</b></span><span>8 × 32 = <b>256</b></span><span>9 × 32 = <b>288</b></span></div>", "s2": "", "pg": [832, 32], "n": 51}, {"lv": 4, "q": "810 ÷ 18 = …", "a": "45", "v": 45, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 18. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 18 = <b>18</b></span><span>2 × 18 = <b>36</b></span><span>3 × 18 = <b>54</b></span><span>4 × 18 = <b>72</b></span><span>5 × 18 = <b>90</b></span><span>6 × 18 = <b>108</b></span><span>7 × 18 = <b>126</b></span><span>8 × 18 = <b>144</b></span><span>9 × 18 = <b>162</b></span></div>", "s2": "", "pg": [810, 18], "n": 52}, {"lv": 4, "q": "2.163 ÷ 21 = …", "a": "103", "v": 103, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 21. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 21 = <b>21</b></span><span>2 × 21 = <b>42</b></span><span>3 × 21 = <b>63</b></span><span>4 × 21 = <b>84</b></span><span>5 × 21 = <b>105</b></span><span>6 × 21 = <b>126</b></span><span>7 × 21 = <b>147</b></span><span>8 × 21 = <b>168</b></span><span>9 × 21 = <b>189</b></span></div>", "s2": "", "pg": [2163, 21], "n": 53}, {"lv": 4, "q": "2.052 ÷ 36 = …", "a": "57", "v": 57, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 36. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 36 = <b>36</b></span><span>2 × 36 = <b>72</b></span><span>3 × 36 = <b>108</b></span><span>4 × 36 = <b>144</b></span><span>5 × 36 = <b>180</b></span><span>6 × 36 = <b>216</b></span><span>7 × 36 = <b>252</b></span><span>8 × 36 = <b>288</b></span><span>9 × 36 = <b>324</b></span></div>", "s2": "", "pg": [2052, 36], "n": 54}, {"lv": 4, "q": "3.612 ÷ 42 = …", "a": "86", "v": 86, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 42. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 42 = <b>42</b></span><span>2 × 42 = <b>84</b></span><span>3 × 42 = <b>126</b></span><span>4 × 42 = <b>168</b></span><span>5 × 42 = <b>210</b></span><span>6 × 42 = <b>252</b></span><span>7 × 42 = <b>294</b></span><span>8 × 42 = <b>336</b></span><span>9 × 42 = <b>378</b></span></div>", "s2": "", "pg": [3612, 42], "n": 55}, {"lv": 4, "q": "3.553 ÷ 17 = …", "a": "209", "v": 209, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 17. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 17 = <b>17</b></span><span>2 × 17 = <b>34</b></span><span>3 × 17 = <b>51</b></span><span>4 × 17 = <b>68</b></span><span>5 × 17 = <b>85</b></span><span>6 × 17 = <b>102</b></span><span>7 × 17 = <b>119</b></span><span>8 × 17 = <b>136</b></span><span>9 × 17 = <b>153</b></span></div>", "s2": "", "pg": [3553, 17], "n": 56}, {"lv": 4, "q": "6.000 ÷ 48 = …", "a": "125", "v": 125, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 48. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 48 = <b>48</b></span><span>2 × 48 = <b>96</b></span><span>3 × 48 = <b>144</b></span><span>4 × 48 = <b>192</b></span><span>5 × 48 = <b>240</b></span><span>6 × 48 = <b>288</b></span><span>7 × 48 = <b>336</b></span><span>8 × 48 = <b>384</b></span><span>9 × 48 = <b>432</b></span></div>", "s2": "", "pg": [6000, 48], "n": 57}, {"lv": 4, "q": "8.208 ÷ 27 = …", "a": "304", "v": 304, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 27. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 27 = <b>27</b></span><span>2 × 27 = <b>54</b></span><span>3 × 27 = <b>81</b></span><span>4 × 27 = <b>108</b></span><span>5 × 27 = <b>135</b></span><span>6 × 27 = <b>162</b></span><span>7 × 27 = <b>189</b></span><span>8 × 27 = <b>216</b></span><span>9 × 27 = <b>243</b></span></div>", "s2": "", "pg": [8208, 27], "n": 58}, {"lv": 4, "q": "4.992 ÷ 64 = …", "a": "78", "v": 78, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 64. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 64 = <b>64</b></span><span>2 × 64 = <b>128</b></span><span>3 × 64 = <b>192</b></span><span>4 × 64 = <b>256</b></span><span>5 × 64 = <b>320</b></span><span>6 × 64 = <b>384</b></span><span>7 × 64 = <b>448</b></span><span>8 × 64 = <b>512</b></span><span>9 × 64 = <b>576</b></span></div>", "s2": "", "pg": [4992, 64], "n": 59}, {"lv": 4, "q": "7.560 ÷ 35 = …", "a": "216", "v": 216, "r": null, "s": "<p><b>Trik:</b> tulis dulu daftar kelipatan 35. Dengan daftar ini kamu tidak perlu menebak-nebak.</p><div class=\"kel\"><span>1 × 35 = <b>35</b></span><span>2 × 35 = <b>70</b></span><span>3 × 35 = <b>105</b></span><span>4 × 35 = <b>140</b></span><span>5 × 35 = <b>175</b></span><span>6 × 35 = <b>210</b></span><span>7 × 35 = <b>245</b></span><span>8 × 35 = <b>280</b></span><span>9 × 35 = <b>315</b></span></div>", "s2": "", "pg": [7560, 35], "n": 60}, {"lv": 5, "q": "4.500 ÷ 50 = …", "a": "90", "v": 90, "r": null, "s": "<p>Coret angka nol di belakang <b>sama banyak</b> pada kedua bilangan (di sini 1 nol). Hasilnya tidak berubah.</p><p>4.500 ÷ 50 = <b>450 ÷ 5</b> = <b>90</b></p><p class=\"ck\">Cek: 90 × 50 = 4.500 ✓</p>", "s2": "", "pg": null, "n": 61}, {"lv": 5, "q": "72.000 ÷ 800 = …", "a": "90", "v": 90, "r": null, "s": "<p>Coret angka nol di belakang <b>sama banyak</b> pada kedua bilangan (di sini 2 nol). Hasilnya tidak berubah.</p><p>72.000 ÷ 800 = <b>720 ÷ 8</b> = <b>90</b></p><p class=\"ck\">Cek: 90 × 800 = 72.000 ✓</p>", "s2": "", "pg": null, "n": 62}, {"lv": 5, "q": "36.000 ÷ 1.000 = …", "a": "36", "v": 36, "r": null, "s": "<p>Coret angka nol di belakang <b>sama banyak</b> pada kedua bilangan (di sini 3 nol). Hasilnya tidak berubah.</p><p>36.000 ÷ 1.000 = <b>36 ÷ 1</b> = <b>36</b></p><p class=\"ck\">Cek: 36 × 1.000 = 36.000 ✓</p>", "s2": "", "pg": null, "n": 63}, {"lv": 5, "q": "8.400 ÷ 120 = …", "a": "70", "v": 70, "r": null, "s": "<p>Coret angka nol di belakang <b>sama banyak</b> pada kedua bilangan (di sini 1 nol). Hasilnya tidak berubah.</p><p>8.400 ÷ 120 = <b>840 ÷ 12</b> = <b>70</b></p><p class=\"ck\">Cek: 70 × 120 = 8.400 ✓</p>", "s2": "", "pg": null, "n": 64}, {"lv": 5, "q": "960.000 ÷ 3.200 = …", "a": "300", "v": 300, "r": null, "s": "<p>Coret angka nol di belakang <b>sama banyak</b> pada kedua bilangan (di sini 2 nol). Hasilnya tidak berubah.</p><p>960.000 ÷ 3.200 = <b>9.600 ÷ 32</b> = <b>300</b></p><p class=\"ck\">Cek: 300 × 3.200 = 960.000 ✓</p>", "s2": "", "pg": null, "n": 65}, {"lv": 6, "q": "(−84) ÷ 7 = …", "a": "−12", "v": -12, "r": null, "s": "<p>Aturan tanda: <b>sama</b> tanda → hasil <b>positif</b>; <b>beda</b> tanda → hasil <b>negatif</b>. Bagi angkanya dulu tanpa tanda, lalu pasang tandanya.</p><p>84 ÷ 7 = 12. Tandanya beda (− dan +) → negatif. Jadi <b>−12</b>.</p>", "s2": "", "pg": null, "n": 66}, {"lv": 6, "q": "(−144) ÷ (−12) = …", "a": "12", "v": 12, "r": null, "s": "<p>Aturan tanda: <b>sama</b> tanda → hasil <b>positif</b>; <b>beda</b> tanda → hasil <b>negatif</b>. Bagi angkanya dulu tanpa tanda, lalu pasang tandanya.</p><p>144 ÷ 12 = 12. Tandanya sama (− dan −) → positif. Jadi <b>12</b>.</p>", "s2": "", "pg": null, "n": 67}, {"lv": 6, "q": "96 ÷ (−8) = …", "a": "−12", "v": -12, "r": null, "s": "<p>Aturan tanda: <b>sama</b> tanda → hasil <b>positif</b>; <b>beda</b> tanda → hasil <b>negatif</b>. Bagi angkanya dulu tanpa tanda, lalu pasang tandanya.</p><p>96 ÷ 8 = 12. Tandanya beda → negatif. Jadi <b>−12</b>.</p>", "s2": "", "pg": null, "n": 68}, {"lv": 6, "q": "(−225) ÷ 15 = …", "a": "−15", "v": -15, "r": null, "s": "<p>Aturan tanda: <b>sama</b> tanda → hasil <b>positif</b>; <b>beda</b> tanda → hasil <b>negatif</b>. Bagi angkanya dulu tanpa tanda, lalu pasang tandanya.</p><p>225 ÷ 15 = 15 (karena 15 × 15 = 225). Tandanya beda → <b>−15</b>.</p>", "s2": "", "pg": null, "n": 69}, {"lv": 6, "q": "0 ÷ (−5) = …", "a": "0", "v": 0, "r": null, "s": "<p>Aturan tanda: <b>sama</b> tanda → hasil <b>positif</b>; <b>beda</b> tanda → hasil <b>negatif</b>. Bagi angkanya dulu tanpa tanda, lalu pasang tandanya.</p><p>0 dibagi bilangan apa pun (selain 0) hasilnya <b>0</b>. Nol tidak punya tanda.</p>", "s2": "", "pg": null, "n": 70}, {"lv": 6, "q": "(−1.000) ÷ (−25) = …", "a": "40", "v": 40, "r": null, "s": "<p>Aturan tanda: <b>sama</b> tanda → hasil <b>positif</b>; <b>beda</b> tanda → hasil <b>negatif</b>. Bagi angkanya dulu tanpa tanda, lalu pasang tandanya.</p><p>1.000 ÷ 25 = 40 (karena 4 × 25 = 100, maka 40 × 25 = 1.000). Tanda sama → <b>40</b>.</p>", "s2": "", "pg": null, "n": 71}, {"lv": 6, "q": "343 ÷ (−7) = …", "a": "−49", "v": -49, "r": null, "s": "<p>Aturan tanda: <b>sama</b> tanda → hasil <b>positif</b>; <b>beda</b> tanda → hasil <b>negatif</b>. Bagi angkanya dulu tanpa tanda, lalu pasang tandanya.</p><p>343 ÷ 7 = 49 (7 × 49 = 343). Tanda beda → <b>−49</b>.</p>", "s2": "", "pg": null, "n": 72}, {"lv": 6, "q": "(−48) ÷ (−6) ÷ (−2) = …", "a": "−4", "v": -4, "r": null, "s": "<p>Aturan tanda: <b>sama</b> tanda → hasil <b>positif</b>; <b>beda</b> tanda → hasil <b>negatif</b>. Bagi angkanya dulu tanpa tanda, lalu pasang tandanya.</p><p>Kerjakan dari kiri: (−48) ÷ (−6) = 8 (tanda sama). Lalu 8 ÷ (−2) = <b>−4</b> (tanda beda).</p>", "s2": "", "pg": null, "n": 73}, {"lv": 6, "q": "(−72) ÷ 9 + (−30) ÷ (−6) = …", "a": "−3", "v": -3, "r": null, "s": "<p>Aturan tanda: <b>sama</b> tanda → hasil <b>positif</b>; <b>beda</b> tanda → hasil <b>negatif</b>. Bagi angkanya dulu tanpa tanda, lalu pasang tandanya.</p><p>Bagi dulu, baru tambah. (−72) ÷ 9 = −8 dan (−30) ÷ (−6) = 5. Lalu −8 + 5 = <b>−3</b>.</p>", "s2": "", "pg": null, "n": 74}, {"lv": 6, "q": "[(−60) ÷ (−4)] ÷ (−3) = …", "a": "−5", "v": -5, "r": null, "s": "<p>Aturan tanda: <b>sama</b> tanda → hasil <b>positif</b>; <b>beda</b> tanda → hasil <b>negatif</b>. Bagi angkanya dulu tanpa tanda, lalu pasang tandanya.</p><p>Kurung dulu: (−60) ÷ (−4) = 15. Lalu 15 ÷ (−3) = <b>−5</b>.</p>", "s2": "", "pg": null, "n": 75}, {"lv": 7, "q": "7,5 ÷ 3 = …", "a": "2,5", "v": 2.5, "r": null, "s": "<p>Abaikan koma dulu: 75 ÷ 3 = 25. Karena 7,5 punya 1 angka di belakang koma, hasilnya juga digeser 1 angka: <b>2,5</b>.</p>", "s2": "<p class=\"ck\">Cek: 2,5 × 3 = 7,5 ✓</p>", "pg": [75, 3], "n": 76}, {"lv": 7, "q": "4,8 ÷ 0,6 = …", "a": "8", "v": 8, "r": null, "s": "<p><b>Prinsip:</b> kalikan yang dibagi dan pembagi dengan bilangan yang sama (10, 100, …) supaya pembagi menjadi bilangan bulat. Hasilnya tidak berubah.</p><p>Kalikan keduanya dengan 10: 4,8 ÷ 0,6 = <b>48 ÷ 6 = 8</b>.</p><p class=\"ck\">Cek: 8 × 0,6 = 4,8 ✓</p>", "s2": "", "pg": null, "n": 77}, {"lv": 7, "q": "12,6 ÷ 0,3 = …", "a": "42", "v": 42, "r": null, "s": "<p><b>Prinsip:</b> kalikan yang dibagi dan pembagi dengan bilangan yang sama (10, 100, …) supaya pembagi menjadi bilangan bulat. Hasilnya tidak berubah.</p><p>Kalikan keduanya dengan 10: 12,6 ÷ 0,3 = <b>126 ÷ 3</b>.</p>", "s2": "<p class=\"ck\">Cek: 42 × 0,3 = 12,6 ✓</p>", "pg": [126, 3], "n": 78}, {"lv": 7, "q": "7 ÷ 4 = … (dalam desimal)", "a": "1,75", "v": 1.75, "r": null, "s": "<p>7 tidak habis dibagi 4. Tulis 7 sebagai 7,00 lalu hitung tanpa koma: 700 ÷ 4 = 175. Karena kita menambah 2 angka di belakang koma, hasilnya <b>1,75</b>.</p>", "s2": "<p class=\"ck\">Cek: 1,75 × 4 = 7 ✓</p>", "pg": [700, 4], "n": 79}, {"lv": 7, "q": "9 ÷ 8 = … (dalam desimal)", "a": "1,125", "v": 1.125, "r": null, "s": "<p>Tulis 9 sebagai 9,000 lalu hitung tanpa koma: 9.000 ÷ 8 = 1.125. Karena menambah 3 angka di belakang koma, hasilnya <b>1,125</b>.</p>", "s2": "<p class=\"ck\">Cek: 1,125 × 8 = 9 ✓</p>", "pg": [9000, 8], "n": 80}, {"lv": 7, "q": "2,56 ÷ 0,16 = …", "a": "16", "v": 16, "r": null, "s": "<p><b>Prinsip:</b> kalikan yang dibagi dan pembagi dengan bilangan yang sama (10, 100, …) supaya pembagi menjadi bilangan bulat. Hasilnya tidak berubah.</p><p>Kalikan keduanya dengan 100: 2,56 ÷ 0,16 = <b>256 ÷ 16</b>.</p>", "s2": "<p class=\"ck\">Cek: 16 × 0,16 = 2,56 ✓</p>", "pg": [256, 16], "n": 81}, {"lv": 7, "q": "15 ÷ 0,5 = …", "a": "30", "v": 30, "r": null, "s": "<p><b>Prinsip:</b> kalikan yang dibagi dan pembagi dengan bilangan yang sama (10, 100, …) supaya pembagi menjadi bilangan bulat. Hasilnya tidak berubah.</p><p>Kalikan keduanya dengan 10: 15 ÷ 0,5 = <b>150 ÷ 5 = 30</b>.</p><p>Cara cepat: membagi dengan 0,5 sama dengan mengalikan dengan 2 → 15 × 2 = 30.</p><p class=\"ck\">Cek: 30 × 0,5 = 15 ✓</p>", "s2": "", "pg": null, "n": 82}, {"lv": 7, "q": "0,72 ÷ 0,09 = …", "a": "8", "v": 8, "r": null, "s": "<p><b>Prinsip:</b> kalikan yang dibagi dan pembagi dengan bilangan yang sama (10, 100, …) supaya pembagi menjadi bilangan bulat. Hasilnya tidak berubah.</p><p>Kalikan keduanya dengan 100: 0,72 ÷ 0,09 = <b>72 ÷ 9 = 8</b>.</p><p class=\"ck\">Cek: 8 × 0,09 = 0,72 ✓</p>", "s2": "", "pg": null, "n": 83}, {"lv": 7, "q": "31,2 ÷ 2,4 = …", "a": "13", "v": 13, "r": null, "s": "<p><b>Prinsip:</b> kalikan yang dibagi dan pembagi dengan bilangan yang sama (10, 100, …) supaya pembagi menjadi bilangan bulat. Hasilnya tidak berubah.</p><p>Kalikan keduanya dengan 10: 31,2 ÷ 2,4 = <b>312 ÷ 24</b>.</p>", "s2": "<p class=\"ck\">Cek: 13 × 2,4 = 31,2 ✓</p>", "pg": [312, 24], "n": 84}, {"lv": 7, "q": "13,5 ÷ 4,5 = …", "a": "3", "v": 3, "r": null, "s": "<p><b>Prinsip:</b> kalikan yang dibagi dan pembagi dengan bilangan yang sama (10, 100, …) supaya pembagi menjadi bilangan bulat. Hasilnya tidak berubah.</p><p>Kalikan keduanya dengan 10: 13,5 ÷ 4,5 = <b>135 ÷ 45 = 3</b> (karena 45 × 3 = 135).</p><p class=\"ck\">Cek: 3 × 4,5 = 13,5 ✓</p>", "s2": "", "pg": null, "n": 85}, {"lv": 8, "q": "<span class=\"fr\"><i>3</i><i>4</i></span> ÷ <span class=\"fr\"><i>1</i><i>2</i></span> = …", "a": "3/2 = 1 1/2", "v": 1.5, "r": null, "s": "<p><b>Aturan:</b> membagi dengan pecahan = <b>mengalikan dengan kebalikannya</b> (pembilang dan penyebut ditukar).</p><p><span class=\"fr\"><i>3</i><i>4</i></span> ÷ <span class=\"fr\"><i>1</i><i>2</i></span> = <span class=\"fr\"><i>3</i><i>4</i></span> × <span class=\"fr\"><i>2</i><i>1</i></span> = <span class=\"fr\"><i>6</i><i>4</i></span> = <span class=\"fr\"><i>3</i><i>2</i></span> = <b>1<span class=\"fr\"><i>1</i><i>2</i></span></b></p>", "s2": "", "pg": null, "n": 86}, {"lv": 8, "q": "<span class=\"fr\"><i>2</i><i>3</i></span> ÷ 4 = …", "a": "1/6", "v": 0.16666666666666666, "r": null, "s": "<p><b>Aturan:</b> membagi dengan pecahan = <b>mengalikan dengan kebalikannya</b> (pembilang dan penyebut ditukar).</p><p>4 = <span class=\"fr\"><i>4</i><i>1</i></span>, kebalikannya <span class=\"fr\"><i>1</i><i>4</i></span>.</p><p><span class=\"fr\"><i>2</i><i>3</i></span> × <span class=\"fr\"><i>1</i><i>4</i></span> = <span class=\"fr\"><i>2</i><i>12</i></span> = <b><span class=\"fr\"><i>1</i><i>6</i></span></b></p>", "s2": "", "pg": null, "n": 87}, {"lv": 8, "q": "5 ÷ <span class=\"fr\"><i>2</i><i>3</i></span> = …", "a": "15/2 = 7 1/2", "v": 7.5, "r": null, "s": "<p><b>Aturan:</b> membagi dengan pecahan = <b>mengalikan dengan kebalikannya</b> (pembilang dan penyebut ditukar).</p><p>5 ÷ <span class=\"fr\"><i>2</i><i>3</i></span> = 5 × <span class=\"fr\"><i>3</i><i>2</i></span> = <span class=\"fr\"><i>15</i><i>2</i></span> = <b>7<span class=\"fr\"><i>1</i><i>2</i></span></b></p>", "s2": "", "pg": null, "n": 88}, {"lv": 8, "q": "2<span class=\"fr\"><i>1</i><i>2</i></span> ÷ 1<span class=\"fr\"><i>1</i><i>4</i></span> = …", "a": "2", "v": 2, "r": null, "s": "<p><b>Aturan:</b> membagi dengan pecahan = <b>mengalikan dengan kebalikannya</b> (pembilang dan penyebut ditukar).</p><p>Ubah ke pecahan biasa dulu: 2<span class=\"fr\"><i>1</i><i>2</i></span> = <span class=\"fr\"><i>5</i><i>2</i></span> dan 1<span class=\"fr\"><i>1</i><i>4</i></span> = <span class=\"fr\"><i>5</i><i>4</i></span>.</p><p><span class=\"fr\"><i>5</i><i>2</i></span> × <span class=\"fr\"><i>4</i><i>5</i></span> = <span class=\"fr\"><i>20</i><i>10</i></span> = <b>2</b></p>", "s2": "", "pg": null, "n": 89}, {"lv": 8, "q": "<span class=\"fr\"><i>7</i><i>8</i></span> ÷ <span class=\"fr\"><i>7</i><i>16</i></span> = …", "a": "2", "v": 2, "r": null, "s": "<p><b>Aturan:</b> membagi dengan pecahan = <b>mengalikan dengan kebalikannya</b> (pembilang dan penyebut ditukar).</p><p><span class=\"fr\"><i>7</i><i>8</i></span> × <span class=\"fr\"><i>16</i><i>7</i></span> = <span class=\"fr\"><i>112</i><i>56</i></span> = <b>2</b></p><p>Cara cepat: coret 7 dengan 7, lalu 16 ÷ 8 = 2.</p>", "s2": "", "pg": null, "n": 90}, {"lv": 8, "q": "<span class=\"fr\"><i>4</i><i>5</i></span> ÷ <span class=\"fr\"><i>2</i><i>15</i></span> = …", "a": "6", "v": 6, "r": null, "s": "<p><b>Aturan:</b> membagi dengan pecahan = <b>mengalikan dengan kebalikannya</b> (pembilang dan penyebut ditukar).</p><p><span class=\"fr\"><i>4</i><i>5</i></span> × <span class=\"fr\"><i>15</i><i>2</i></span> = <span class=\"fr\"><i>60</i><i>10</i></span> = <b>6</b></p>", "s2": "", "pg": null, "n": 91}, {"lv": 8, "q": "3<span class=\"fr\"><i>1</i><i>3</i></span> ÷ <span class=\"fr\"><i>5</i><i>6</i></span> = …", "a": "4", "v": 4, "r": null, "s": "<p><b>Aturan:</b> membagi dengan pecahan = <b>mengalikan dengan kebalikannya</b> (pembilang dan penyebut ditukar).</p><p>3<span class=\"fr\"><i>1</i><i>3</i></span> = <span class=\"fr\"><i>10</i><i>3</i></span>.</p><p><span class=\"fr\"><i>10</i><i>3</i></span> × <span class=\"fr\"><i>6</i><i>5</i></span> = <span class=\"fr\"><i>60</i><i>15</i></span> = <b>4</b></p>", "s2": "", "pg": null, "n": 92}, {"lv": 9, "q": "Sebanyak 1.248 siswa ikut study tour. Satu bus memuat 48 siswa. Berapa bus yang dibutuhkan?", "a": "26 bus", "v": 26, "r": null, "s": "<p>Kata kunci \"satu bus memuat\" → bagi jumlah siswa dengan kapasitas bus: <b>1.248 ÷ 48</b>.</p>", "s2": "<p>Jawaban: <b>26 bus</b> (pas, tanpa sisa).</p>", "pg": [1248, 48], "n": 93}, {"lv": 9, "q": "Bu Rina membuat 1.000 kue. Satu kotak berisi 24 kue. Berapa kotak paling sedikit yang dibutuhkan agar semua kue masuk?", "a": "42 kotak", "v": 42, "r": null, "s": "<p>Hitung 1.000 ÷ 24.</p>", "s2": "<p>Hasilnya 41 sisa 16. Artinya 41 kotak penuh, tetapi masih ada 16 kue. Kue itu butuh 1 kotak lagi → <b>42 kotak</b>.</p><p class=\"warn\">Dalam soal cerita, perhatikan arti sisa: kadang dibulatkan ke atas, kadang diabaikan.</p>", "pg": [1000, 24], "n": 94}, {"lv": 9, "q": "Harga 15 pulpen adalah Rp52.500. Berapa harga 1 pulpen?", "a": "Rp3.500", "v": 3500, "r": null, "s": "<p>Harga satu = harga total ÷ banyak barang = <b>52.500 ÷ 15</b>.</p>", "s2": "<p>Jawaban: <b>Rp3.500</b>.</p><p class=\"ck\">Cek: 3.500 × 15 = 52.500 ✓</p>", "pg": [52500, 15], "n": 95}, {"lv": 9, "q": "Sebuah mobil menempuh 360 km dalam 4,5 jam. Berapa kecepatan rata-ratanya (km/jam)?", "a": "80 km/jam", "v": 80, "r": null, "s": "<p>Kecepatan = jarak ÷ waktu = 360 ÷ 4,5. Kalikan keduanya dengan 10: <b>3.600 ÷ 45</b>.</p>", "s2": "<p>Jawaban: <b>80 km/jam</b>.</p>", "pg": [3600, 45], "n": 96}, {"lv": 9, "q": "Seutas tali panjangnya 7,5 m dipotong-potong, masing-masing 0,25 m. Berapa banyak potongan?", "a": "30 potong", "v": 30, "r": null, "s": "<p>7,5 ÷ 0,25. Kalikan keduanya dengan 100: <b>750 ÷ 25</b>.</p>", "s2": "<p>Jawaban: <b>30 potong</b>.</p>", "pg": [750, 25], "n": 97}, {"lv": 9, "q": "Gula <span class=\"fr\"><i>3</i><i>4</i></span> kg dibagi ke dalam kantong-kantong kecil yang masing-masing berisi <span class=\"fr\"><i>1</i><i>8</i></span> kg. Berapa kantong yang didapat?", "a": "6 kantong", "v": 6, "r": null, "s": "<p><span class=\"fr\"><i>3</i><i>4</i></span> ÷ <span class=\"fr\"><i>1</i><i>8</i></span> = <span class=\"fr\"><i>3</i><i>4</i></span> × <span class=\"fr\"><i>8</i><i>1</i></span> = <span class=\"fr\"><i>24</i><i>4</i></span> = <b>6 kantong</b>.</p>", "s2": "", "pg": null, "n": 98}, {"lv": 9, "q": "Suhu di puncak gunung turun 18 °C dalam 6 jam secara teratur. Berapa perubahan suhu setiap jam?", "a": "−3 °C", "v": -3, "r": null, "s": "<p>Turun berarti negatif: (−18) ÷ 6.</p><p>18 ÷ 6 = 3, tanda beda → <b>−3 °C per jam</b> (turun 3 °C setiap jam).</p>", "s2": "", "pg": null, "n": 99}, {"lv": 9, "q": "Uang kas kelas Rp2.340.000 dibagikan sama rata kepada 36 siswa. Berapa yang diterima setiap siswa?", "a": "Rp65.000", "v": 65000, "r": null, "s": "<p>Bagi rata → <b>2.340.000 ÷ 36</b>.</p>", "s2": "<p>Jawaban: <b>Rp65.000</b> per siswa.</p>", "pg": [2340000, 36], "n": 100}];
+const $=s=>document.querySelector(s);
+const LV=['','Fakta dasar','Porogapit 1 angka','Ada sisa','Pembagi 2 angka','Angka nol','Bilangan bulat','Desimal','Pecahan','Soal cerita'];
+const fmt=n=>(n<0?'−':'')+String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+
+function ld(a,b){const d=String(a).split('').map(Number);let cur=0,q='',st=[],go=false;
+ for(let i=0;i<d.length;i++){cur=cur*10+d[i];if(!go&&cur<b&&i<d.length-1)continue;go=true;const qd=Math.floor(cur/b),p=qd*b,r=cur-p;st.push({i,cur,qd,p,r});q+=qd;cur=r}
+ return{d,st,q:Number(q),r:cur}}
+
+function pgHTML(a,b,L,k){
+ const n=L.d.length,C=n+3,rows=[];
+ const row=cls=>{const r={c:Array.from({length:C},()=>({t:'',k:''})),cls};rows.push(r);return r};
+ const put=(r,s,e,k)=>{s=String(s);for(let j=0;j<s.length;j++){const c=r.c[e-s.length+1+j+2];c.t=s[j];if(k)c.k+=' '+k}};
+ const q=row('q');for(let j=0;j<k;j++)put(q,L.st[j].qd,L.st[j].i);
+ const dr=row('');dr.c[0]={t:String(b),k:'dv'};dr.c[1]={t:')',k:'br'};L.d.forEach((x,j)=>{dr.c[j+2]={t:String(x),k:'t'}});
+ for(let j=0;j<k;j++){const s=L.st[j],now=j===k-1?'now':'';
+  const pr=row(now);const w=Math.max(String(s.cur).length,String(s.p).length);
+  put(pr,s.p,s.i);for(let x=s.i-w+1;x<=s.i;x++)pr.c[x+2].k+=' u';pr.c[s.i+3]={t:'−',k:'m'};
+  if(s.i<n-1){const nx=row(now);put(nx,s.r*10+L.d[s.i+1],s.i+1);nx.c[s.i+3].k+=' dn'}
+  else{const rr=row(now);put(rr,s.r,s.i,'rem')}}
+ return '<table class="pg">'+rows.map(r=>`<tr class="${r.cls}">`+r.c.map(c=>`<td class="${c.k}">${c.t}</td>`).join('')+'</tr>').join('')+'</table>'}
+
+function stepText(L,j,b){const s=L.st[j],d=L.d;let t='';
+ if(j===0)t+=s.i>0?`${d.slice(0,s.i).join('')} lebih kecil dari ${b}, jadi ambil ${s.i+1} angka: <b>${d.slice(0,s.i+1).join('')}</b>. `:`Ambil angka pertama: <b>${d[0]}</b>. `;
+ else t+=`Sekarang angkanya <b>${s.cur}</b>. `;
+ if(s.qd===0)t+=`<b>Bagi:</b> ${s.cur} lebih kecil dari ${b}, jadi tulis <b>0</b> di atas. `;
+ else t+=`<b>Bagi:</b> ${s.cur} ÷ ${b} = <b>${s.qd}</b> (karena ${s.qd} × ${b} = ${s.p}${s.qd<9?`, sedangkan ${s.qd+1} × ${b} = ${(s.qd+1)*b} terlalu besar`:''}). `;
+ t+=`<b>Kali:</b> ${s.qd} × ${b} = ${s.p}. <b>Kurang:</b> ${s.cur} − ${s.p} = ${s.r}. `;
+ if(s.i<d.length-1)t+=`<b>Turunkan</b> ${d[s.i+1]} → menjadi <b>${s.r*10+d[s.i+1]}</b>.`;
+ else t+=s.r?`Tidak ada angka lagi, jadi <b>sisa ${s.r}</b>.`:'Tidak ada angka lagi dan sisanya 0. Selesai!';
+ return t}
+const result=(a,b,L)=>`${fmt(a)} ÷ ${fmt(b)} = ${fmt(L.q)}${L.r?` sisa ${L.r}`:''}`;
+const check=(a,b,L)=>`Cek: ${fmt(L.q)} × ${fmt(b)}${L.r?` + ${L.r}`:''} = ${fmt(a)} ✓`;
+
+// simulator
+let K=1;
+function sim(){const a=parseInt($('#sa').value.replace(/\D/g,''),10),b=parseInt($('#sb').value.replace(/\D/g,''),10);
+ if(!(a>=0)||!(b>0)||String(a).length>9||b>99999){$('#simpg').innerHTML='';$('#simsteps').innerHTML='';$('#simres').textContent='Masukkan bilangan bulat positif (maks. 9 angka) dan pembagi lebih dari 0.';return}
+ const L=ld(a,b);K=Math.max(1,Math.min(K,L.st.length));
+ $('#simpg').innerHTML=pgHTML(a,b,L,K);
+ $('#simsteps').innerHTML=L.st.slice(0,K).map((s,j)=>`<li class="${j===K-1?'now':''}">${stepText(L,j,b)}</li>`).join('');
+ const done=K>=L.st.length;$('#simres').innerHTML=done?`${result(a,b,L)}<br><span class="ck">${check(a,b,L)}</span>`:`Langkah ${K} dari ${L.st.length}`;
+ $('#snext').disabled=done}
+$('#snext').onclick=()=>{K++;sim()};$('#sall').onclick=()=>{K=99;sim()};$('#sreset').onclick=()=>{K=1;sim()};
+$('#sa').oninput=$('#sb').oninput=()=>{K=1;sim()};sim();
+
+// static examples
+document.querySelectorAll('[data-pg]').forEach(el=>{const[a,b]=el.dataset.pg.split(',').map(Number);const L=ld(a,b);el.innerHTML=pgHTML(a,b,L,L.st.length)});
+document.querySelectorAll('[data-st]').forEach(el=>{const[a,b]=el.dataset.st.split(',').map(Number);const L=ld(a,b);el.innerHTML=L.st.map((s,j)=>`<li>${stepText(L,j,b)}</li>`).join('')});
+$('#kel24').innerHTML=[1,2,3,4,5,6,7,8,9].map(k=>`<span>${k} × 24 = <b>${k*24}</b></span>`).join('');
+
+// dots
+function dots(){const n=+$('#dn').value,g=+$('#dg').value,q=Math.floor(n/g),r=n%g;$('#dnv').textContent=n;$('#dgv').textContent=g;
+ const dot='<span class="dot"></span>';
+ let h='';for(let i=0;i<g;i++)h+=`<div class="grp"><b>Anak ${i+1}</b>${dot.repeat(q)}</div>`;
+ if(r)h+=`<div class="grp sisa"><b>Sisa</b>${dot.repeat(r)}</div>`;
+ $('#dots').innerHTML=h;$('#deq').textContent=`${n} ÷ ${g} = ${q}${r?` sisa ${r}`:''}  (cek: ${q} × ${g}${r?` + ${r}`:''} = ${n})`}
+$('#dn').oninput=$('#dg').oninput=dots;dots();
+
+// multiplication table
+{let h='<tr><th>×</th>'+[...Array(10)].map((_,i)=>`<th>${i+1}</th>`).join('')+'</tr>';
+ for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++)h+=`<td data-r="${r}" data-c="${c}">${r*c}</td>`;h+='</tr>'}
+ $('#mt').innerHTML=h;
+ $('#mt').onclick=e=>{const td=e.target.closest('td');if(!td)return;const r=+td.dataset.r,c=+td.dataset.c,v=r*c;
+  document.querySelectorAll('#mt td').forEach(x=>{x.className=(+x.dataset.r===r&&+x.dataset.c<=c)||(+x.dataset.c===c&&+x.dataset.r<=r)?'hr':''});td.className='on';
+  $('#mtout').innerHTML=`${r} × ${c} = <b>${v}</b><br>maka ${v} ÷ ${r} = <b>${c}</b> dan ${v} ÷ ${c} = <b>${r}</b>`}}
+
+// divisibility
+function dv(){const s=$('#dvi').value.replace(/\D/g,'');if(!s){$('#dvo').innerHTML='';return}
+ const sum=s.split('').reduce((a,x)=>a+ +x,0),last=+s.slice(-1),l2=+s.slice(-2),l3=+s.slice(-3);
+ const R=[[2,last%2===0,`angka terakhir ${last}`],[3,sum%3===0,`jumlah angka ${sum}`],[4,l2%4===0,`dua angka terakhir ${String(l2).padStart(Math.min(2,s.length),'0')}`],[5,last%5===0,`angka terakhir ${last}`],[6,last%2===0&&sum%3===0,'cek ÷2 dan ÷3'],[8,l3%8===0,`tiga angka terakhir ${l3}`],[9,sum%9===0,`jumlah angka ${sum}`],[10,last===0,`angka terakhir ${last}`]];
+ $('#dvo').innerHTML=R.map(([k,y,w])=>`<tr><td>÷ ${k}</td><td class="${y?'y':'n'}">${y?'Habis':'Tidak'}</td><td>${w}</td></tr>`).join('')}
+$('#dvi').oninput=dv;dv();
+
+// practice
+let solved=new Set();try{solved=new Set(JSON.parse(localStorage.getItem('pembagian100')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('pembagian100',JSON.stringify([...solved]))}catch(e){}};
+function prog(){$('#ptxt').textContent=`${solved.size} dari 100 benar`;$('#pbar').style.width=solved.size+'%'}
+$('#chips').innerHTML=`<button class="on" data-l="0">Semua (100)</button>`+LV.slice(1).map((n,i)=>`<button data-l="${i+1}">${n} (${P.filter(p=>p.lv===i+1).length})</button>`).join('');
+$('#list').innerHTML=P.map(p=>`<article class="card${solved.has(p.n)?' done':''}" data-n="${p.n}" data-lv="${p.lv}">
+ <header><span class="no">Soal ${p.n}</span><span>${LV[p.lv]}</span></header>
+ <div class="qq">${p.q}</div>
+ <form class="ans"><input id="in${p.n}" aria-label="Jawaban soal ${p.n}" autocomplete="off"><button class="pri">Cek</button></form>
+ <div class="fb" aria-live="polite"></div>
+ <details><summary>Lihat solusi</summary><div class="sol"></div></details></article>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));const l=+b.dataset.l;document.querySelectorAll('.card').forEach(c=>{c.hidden=l&&+c.dataset.lv!==l})};
+
+function nums(t){const c=[];t=t.replace(/\s/g,'');
+ if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t))c.push(+t.replace(/\./g,'').replace(',','.'));
+ if(/^-?\d+([.,]\d+)?$/.test(t))c.push(+t.replace(',','.'));
+ if(/^-?\d+$/.test(t))c.push(+t);
+ return c}
+function parse(s){s=s.toLowerCase().replace(/[−–]/g,'-').replace(/rp\.?/g,'').replace(/°\s*c/g,'').replace(/km\/jam|bus|kotak|potong|kantong/g,'').trim();
+ let m=s.match(/^(-?[\d.]+)\s*(?:sisa|s|r)\s*([\d.]+)$/);if(m){const q=nums(m[1]),r=nums(m[2]);return{q,r}}
+ m=s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);if(m&&+m[4])return{v:[(m[1]?-1:1)*(+m[2]+m[3]/m[4])]};
+ m=s.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);if(m&&+m[2])return{v:[m[1]/m[2]]};
+ return{v:nums(s)}}
+const eq=(x,y)=>Math.abs(x-y)<1e-9;
+document.querySelectorAll('.ans').forEach(f=>f.onsubmit=e=>{e.preventDefault();const card=f.closest('.card'),p=P[+card.dataset.n-1],fb=card.querySelector('.fb'),s=f.querySelector('input').value;
+ if(!s.trim()){fb.className='fb n';fb.textContent='Tulis jawabanmu dulu.';return}
+ const x=parse(s);let ok=false;
+ if(p.r!==null){ok=x.q&&x.q.some(v=>eq(v,p.v))&&x.r.some(v=>eq(v,p.r))}
+ else ok=x.v&&x.v.some(v=>eq(v,p.v));
+ if(ok){fb.className='fb y';fb.textContent='Benar! Hebat.';card.classList.add('done');solved.add(p.n);save();prog()}
+ else{fb.className='fb n';fb.textContent=p.r!==null&&!x.q?'Belum tepat. Tulis dalam bentuk "hasil sisa angka", misalnya 9 sisa 2.':'Belum tepat. Coba lagi atau buka solusinya.'}});
+
+document.querySelectorAll('.card details').forEach(d=>d.addEventListener('toggle',()=>{const box=d.querySelector('.sol');if(!d.open||box.dataset.ok)return;box.dataset.ok=1;
+ const p=P[+d.closest('.card').dataset.n-1];let h=p.s;
+ if(p.pg){const[a,b]=p.pg,L=ld(a,b);h+=`<div class="scroll">${pgHTML(a,b,L,L.st.length)}</div><ol>${L.st.map((s,j)=>`<li>${stepText(L,j,b)}</li>`).join('')}</ol><p class="ck">${check(a,b,L)}</p>`}
+ h+=p.s2+`<p class="fin">Jawaban: ${p.a}</p>`;box.innerHTML=h}));
+$('#preset').onclick=()=>{solved.clear();save();prog();document.querySelectorAll('.card').forEach(c=>{c.classList.remove('done');c.querySelector('.fb').textContent='';c.querySelector('input').value=''})};
+prog();
+}
+</script>
+</body>
+</html>
