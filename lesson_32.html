@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faktor, KPK &amp; FPB</title>
+<meta name="claude:search" content="Interactive bilingual math lesson for junior high on factors, multiples, prime numbers, prime factorization, GCF (FPB) and LCM (KPK), in Indonesian with optional small italic English translations. It opens with a multiplication and division warm-up, short theory with a live factor tree, factor-pair finder and FPB/KPK calculator, then 100 practice questions with answer checking and collapsible worked solutions. Styled like a squared exercise book with blue and red pen, plus a class-rules pop-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly tutor, clear, encouraging
+   IDEA: a squared math exercise book, written in blue pen, corrected in red
+   PICTURE: a live factor tree, drawn by hand on grid paper
+   COLOUR and TYPE: pen blue field, red pen accent, highlighter yellow; Fredoka titles, Nunito text, Kalam for handwritten numbers
+   LAYOUT: blue band hero with tree; sticky bar; sections as notebook pages; 100 question cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161e);--grid:light-dark(#e4ecf7,#1a2430);--ink:light-dark(#18222f,#e6ecf3);--mut:light-dark(#566275,#9fadbf);--blue:light-dark(#2350c0,#7ea4ff);--band:light-dark(#2350c0,#18306e);--red:light-dark(#cf3527,#ff7f70);--hl:light-dark(#ffe46b,#5c4d0e);--card:light-dark(#ffffff,#16202b);--line:light-dark(#cfd9e6,#2a3747);--ok:light-dark(#1d7a46,#6fdc9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px);color:var(--blue)}h3{font-size:21px;margin-top:1.2em}
+p{margin:0 0 .8em}.en{display:block;font-size:.84em;font-style:italic;color:var(--mut);line-height:1.45;font-weight:400}
+body.noen .en{display:none}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line)}
+.bar .in{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px max(5vw,16px);max-width:1200px;margin:0 auto}
+.brand{font-family:Fredoka;font-weight:600;color:var(--blue);margin-right:auto}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font-weight:800}
+.btn.solid{background:var(--blue);color:#fff}
+.btn[aria-pressed=true]{background:var(--blue);color:#fff}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,16px) 8px;max-width:1200px;margin:0 auto}
+.nav a{flex:none;padding:6px 12px;border-radius:999px;background:var(--grid);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.nav a:hover{background:var(--hl)}
+</style>
+<div class="bar">
+  <div class="in">
+    <span class="brand">Math Tutoring by Deni</span>
+    <button class="btn" id="tgEn" aria-pressed="true">English: aktif</button>
+    <button class="btn solid" id="openRules">Aturan Kelas</button>
+  </div>
+  <nav class="nav" aria-label="Bagian">
+    <a href="#pemanasan">Pemanasan</a><a href="#faktor">Faktor</a><a href="#kelipatan">Kelipatan</a><a href="#prima">Bilangan Prima</a><a href="#faktorisasi">Faktorisasi Prima</a><a href="#fpb">FPB</a><a href="#kpk">KPK</a><a href="#cerita">Soal Cerita</a><a href="#latihan">100 Latihan</a>
+  </nav>
+</div>
+
+<style>
+.hero{background:var(--band);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);color:#fff}
+.hero .en{color:#cfdcff}
+.kick{font-weight:800;color:var(--hl);margin-bottom:.6em}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pills span{background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.treecard{background:#fff;color:#18222f;border-radius:18px;padding:16px;box-shadow:0 10px 0 rgba(0,0,0,.18);background-image:linear-gradient(#e4ecf7 1px,transparent 1px),linear-gradient(90deg,#e4ecf7 1px,transparent 1px);background-size:24px 24px}
+.treecard .en{color:#566275}
+.trow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.trow input{width:120px;min-height:44px;font-size:18px;padding:6px 10px;border:2px solid #2350c0;border-radius:10px;background:#fff;color:#18222f}
+.trow .btn{border-color:#2350c0;color:#2350c0;background:#fff;min-height:40px;padding:6px 12px}
+.treefig{height:clamp(240px,34vw,340px);margin-top:8px}
+.treefig svg{width:100%;height:100%}
+.tres{font-family:Kalam,cursive;font-size:clamp(22px,3vw,30px);color:#cf3527;text-align:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="kick">Matematika SMP Kelas 9 · Pertemuan Penguatan<span class="en">Grade 9 Math · Reinforcement session</span></p>
+      <h1>Faktor, Kelipatan, Faktorisasi Prima, KPK &amp; FPB</h1>
+      <p>Kita mulai dengan pemanasan perkalian dan pembagian, lalu belajar cara "membongkar" bilangan menjadi bilangan prima.<span class="en">We start with a multiplication and division warm-up, then learn how to "break down" numbers into prime numbers.</span></p>
+      <div class="pills"><span>10 soal pemanasan</span><span>7 bagian teori</span><span>100 latihan</span></div>
+    </div>
+    <div class="treecard">
+      <div class="trow">
+        <label for="treeN"><b>Pohon faktor dari</b></label>
+        <input id="treeN" type="number" min="2" max="100000" value="72" inputmode="numeric">
+        <button class="btn" data-t="72">72</button><button class="btn" data-t="360">360</button><button class="btn" data-t="1000">1000</button>
+      </div>
+      <span class="en">Factor tree of… type any number from 2 to 100000</span>
+      <div class="treefig" id="treeFig"></div>
+      <div class="tres" id="treeRes"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.lead{max-width:70ch}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:16px}
+.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.clock{font-family:Kalam;font-size:34px;color:var(--red);min-width:4ch}
+.score{font-weight:800;color:var(--blue)}
+</style>
+<section class="band paper" id="pemanasan">
+  <div class="wrap">
+    <h2>Pemanasan: Perkalian &amp; Pembagian</h2>
+    <p class="lead">Kerjakan 10 soal ini di kertas dulu, lalu ketik jawabanmu dan tekan "Cek". Coba selesaikan secepat dan seteliti mungkin.<span class="en">Work out these 10 questions on paper first, then type your answer and press "Cek" (Check). Try to be fast and careful.</span></p>
+    <div class="timer">
+      <button class="btn solid" id="wStart">Mulai stopwatch</button>
+      <span class="clock" id="wClock">0:00</span>
+      <span class="score" id="wScore">Benar: 0 / 10</span>
+    </div>
+    <div class="wgrid" id="warm"></div>
+  </div>
+</section>
+
+<style>
+.theory{max-width:900px}
+.ex{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:14px 16px;margin:14px 0}
+.ex b.r{color:var(--red)}
+.hand{font-family:Kalam;font-size:22px;color:var(--blue)}
+.mark{background:var(--hl);padding:0 4px;border-radius:4px}
+.tip{border-left-color:var(--red)}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:Fredoka;font-weight:500}
+.tool{background:var(--grid);border-radius:14px;padding:14px;margin:16px 0}
+.tool input{min-height:44px;font-size:16px;padding:6px 10px;border:2px solid var(--blue);border-radius:10px;background:var(--card);color:var(--ink);width:min(100%,220px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700}
+.chip.p{border-color:var(--red);color:var(--red)}
+.pgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:520px;margin:12px 0}
+.pgrid span{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;font-weight:700;font-size:15px;background:var(--card)}
+.pgrid span.p{background:var(--red);color:#fff;border-color:var(--red)}
+.ladder{width:auto;border-collapse:collapse;font-family:Kalam;font-size:22px;margin:6px 0}
+.ladder td{border:0;padding:2px 12px}
+.ladder td:first-child{border-right:2px solid var(--ink);color:var(--red);text-align:right}
+.ladder tr:not(:last-child) td:last-child{border-bottom:2px solid var(--ink)}
+.out{margin-top:10px}
+section.alt{background:var(--card)}
+</style>
+
+<section class="band" id="faktor">
+  <div class="wrap theory">
+    <h2>1. Faktor</h2>
+    <p>Faktor dari sebuah bilangan adalah bilangan yang bisa membagi habis bilangan itu. Membagi habis artinya sisanya 0.<span class="en">The factors of a number are the numbers that divide it exactly. Dividing exactly means the remainder is 0.</span></p>
+    <p>Cara paling mudah: cari <span class="mark">pasangan perkalian</span> yang hasilnya bilangan itu.<span class="en">The easiest way: look for pairs of numbers that multiply to give that number.</span></p>
+    <div class="ex">
+      <p><b>Contoh: faktor dari 36</b><span class="en">Example: the factors of 36</span></p>
+      <p class="hand">1 × 36 · 2 × 18 · 3 × 12 · 4 × 9 · 6 × 6</p>
+      <p>Jadi faktor dari 36 adalah <b class="r">1, 2, 3, 4, 6, 9, 12, 18, 36</b>.<span class="en">So the factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36.</span></p>
+      <p>Berhenti mencari ketika pasangannya mulai berulang (setelah 6 × 6, berikutnya akan muncul 9 × 4 yang sudah ada).<span class="en">Stop when the pairs start repeating (after 6 × 6, the next one would be 9 × 4, which we already have).</span></p>
+    </div>
+    <h3>Ciri-ciri habis dibagi</h3>
+    <p>Trik ini membuat kita cepat tahu sebuah bilangan habis dibagi atau tidak, tanpa menghitung panjang.<span class="en">These tricks tell us quickly whether a number can be divided exactly, without long calculation.</span></p>
+    <div class="card" style="padding:6px 10px">
+    <table>
+      <thead><tr><th>Habis dibagi<span class="en">Divisible by</span></th><th>Jika…<span class="en">If…</span></th><th>Contoh<span class="en">Example</span></th></tr></thead>
+      <tbody>
+        <tr><td><b>2</b></td><td>angka terakhirnya genap (0, 2, 4, 6, 8)<span class="en">the last digit is even</span></td><td>138</td></tr>
+        <tr><td><b>3</b></td><td>jumlah semua angkanya habis dibagi 3<span class="en">the sum of its digits is divisible by 3</span></td><td>123 → 1+2+3 = 6</td></tr>
+        <tr><td><b>4</b></td><td>dua angka terakhirnya habis dibagi 4<span class="en">the last two digits are divisible by 4</span></td><td>316 → 16</td></tr>
+        <tr><td><b>5</b></td><td>angka terakhirnya 0 atau 5<span class="en">the last digit is 0 or 5</span></td><td>245</td></tr>
+        <tr><td><b>9</b></td><td>jumlah semua angkanya habis dibagi 9<span class="en">the sum of its digits is divisible by 9</span></td><td>729 → 7+2+9 = 18</td></tr>
+        <tr><td><b>10</b></td><td>angka terakhirnya 0<span class="en">the last digit is 0</span></td><td>450</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="tool">
+      <label for="facN"><b>Coba sendiri: cari pasangan faktor dari</b><span class="en">Try it: find the factor pairs of</span></label>
+      <input id="facN" type="number" min="1" max="100000" value="48" inputmode="numeric">
+      <div class="out" id="facOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="kelipatan">
+  <div class="wrap theory">
+    <h2>2. Kelipatan</h2>
+    <p>Kelipatan sebuah bilangan adalah hasil kali bilangan itu dengan 1, 2, 3, 4, dan seterusnya.<span class="en">The multiples of a number are what you get when you multiply it by 1, 2, 3, 4, and so on.</span></p>
+    <div class="ex">
+      <p><b>Contoh: kelipatan 6</b><span class="en">Example: multiples of 6</span></p>
+      <p class="hand">6 × 1 = 6 · 6 × 2 = 12 · 6 × 3 = 18 · 6 × 4 = 24 · …</p>
+      <p>Kelipatan 6: <b class="r">6, 12, 18, 24, 30, 36, …</b> (tidak ada habisnya)<span class="en">Multiples of 6: 6, 12, 18, 24, 30, 36, … (they never end)</span></p>
+    </div>
+    <div class="ex tip">
+      <p><b>Jangan tertukar!</b><span class="en">Don't mix them up!</span></p>
+      <p>Faktor jumlahnya terbatas dan tidak lebih besar dari bilangannya. Kelipatan jumlahnya tak terhingga dan tidak lebih kecil dari bilangannya.<span class="en">A number has a limited number of factors, none bigger than the number. It has infinitely many multiples, none smaller than the number.</span></p>
+      <p>Keduanya berhubungan: 3 adalah faktor dari 12, berarti 12 adalah kelipatan dari 3.<span class="en">They are connected: 3 is a factor of 12, so 12 is a multiple of 3.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prima">
+  <div class="wrap theory">
+    <h2>3. Bilangan Prima</h2>
+    <p>Bilangan prima adalah bilangan yang punya <span class="mark">tepat dua faktor</span>: 1 dan bilangan itu sendiri.<span class="en">A prime number has exactly two factors: 1 and itself.</span></p>
+    <p>Contoh: 7 hanya punya faktor 1 dan 7, jadi 7 prima. Sedangkan 9 punya faktor 1, 3, dan 9, jadi 9 bukan prima. Bilangan seperti 9 disebut bilangan komposit.<span class="en">Example: 7 only has the factors 1 and 7, so 7 is prime. But 9 has the factors 1, 3 and 9, so 9 is not prime. Numbers like 9 are called composite numbers.</span></p>
+    <p>Ingat: <b>1 bukan bilangan prima</b> karena faktornya hanya satu. <b>2 adalah satu-satunya bilangan prima yang genap.</b><span class="en">Remember: 1 is not a prime number because it has only one factor. 2 is the only even prime number.</span></p>
+    <p>Bilangan prima dari 1 sampai 50 (kotak merah):<span class="en">Prime numbers from 1 to 50 (red boxes):</span></p>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="ex tip">
+      <p><b>Cara mengecek prima</b><span class="en">How to check for a prime</span></p>
+      <p>Coba bagi dengan bilangan prima 2, 3, 5, 7, … Cukup sampai bilangan prima yang kuadratnya tidak melebihi bilangan itu.<span class="en">Try dividing by the primes 2, 3, 5, 7, … You only need to go up to the prime whose square is not bigger than the number.</span></p>
+      <p>Contoh 91: cukup cek 2, 3, 5, 7 (karena 7 × 7 = 49 dan 11 × 11 = 121 sudah lebih dari 91). Ternyata 91 ÷ 7 = 13, jadi 91 bukan prima.<span class="en">Example 91: only check 2, 3, 5, 7 (because 7 × 7 = 49 and 11 × 11 = 121 is already more than 91). It turns out 91 ÷ 7 = 13, so 91 is not prime.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faktorisasi">
+  <div class="wrap theory">
+    <h2>4. Faktorisasi Prima</h2>
+    <p>Faktorisasi prima artinya menulis sebuah bilangan sebagai perkalian bilangan prima saja.<span class="en">Prime factorization means writing a number as a product of prime numbers only.</span></p>
+    <h3>Cara 1: Pohon faktor</h3>
+    <p>Pecah bilangan menjadi dua faktor, lalu pecah lagi sampai semua ujungnya bilangan prima. Lihat pohon faktor di bagian paling atas halaman ini.<span class="en">Method 1: Factor tree. Split the number into two factors, then keep splitting until every end is a prime number. See the factor tree at the very top of this page.</span></p>
+    <h3>Cara 2: Tangga (pembagian berulang)</h3>
+    <p>Bagi terus dengan bilangan prima terkecil yang bisa membagi habis, sampai hasilnya 1.<span class="en">Method 2: Ladder (repeated division). Keep dividing by the smallest prime that divides exactly, until the result is 1.</span></p>
+    <div class="ex">
+      <table class="ladder"><tr><td>2</td><td>72</td></tr><tr><td>2</td><td>36</td></tr><tr><td>2</td><td>18</td></tr><tr><td>3</td><td>9</td></tr><tr><td>3</td><td>3</td></tr><tr><td></td><td>1</td></tr></table>
+      <p class="hand">72 = 2 × 2 × 2 × 3 × 3 = <span style="color:var(--red)">2³ × 3²</span></p>
+      <p>Faktor yang sama ditulis dalam bentuk pangkat. Bentuk ini nanti dipakai lagi di bab bilangan berpangkat dan bentuk akar.<span class="en">Repeated factors are written as powers. This form will be used again in the chapters on exponents and surds.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fpb">
+  <div class="wrap theory">
+    <h2>5. FPB (Faktor Persekutuan Terbesar)</h2>
+    <p>FPB adalah faktor terbesar yang dimiliki bersama oleh dua bilangan atau lebih. "Persekutuan" artinya dimiliki bersama.<span class="en">FPB is the Greatest Common Factor (GCF): the biggest factor shared by two or more numbers. "Persekutuan" means shared.</span></p>
+    <div class="ex">
+      <p><b>Cara 1: daftar faktor (FPB dari 24 dan 36)</b><span class="en">Method 1: list the factors (GCF of 24 and 36)</span></p>
+      <p>Faktor 24: 1, 2, 3, 4, 6, 8, 12, 24<br>Faktor 36: 1, 2, 3, 4, 6, 9, 12, 18, 36</p>
+      <p>Faktor yang sama: 1, 2, 3, 4, 6, 12. Yang terbesar adalah <b class="r">12</b>.<span class="en">The common factors are 1, 2, 3, 4, 6, 12. The biggest is 12.</span></p>
+    </div>
+    <div class="ex">
+      <p><b>Cara 2: faktorisasi prima</b><span class="en">Method 2: prime factorization</span></p>
+      <p class="hand">24 = 2³ × 3 · 36 = 2² × 3²</p>
+      <p>Ambil faktor prima yang <b>sama</b>, pilih pangkat yang <b>terkecil</b>: 2² × 3 = <b class="r">12</b>.<span class="en">Take the common primes and choose the smallest power: 2² × 3 = 12.</span></p>
+    </div>
+    <p class="hand" style="color:var(--red)">FPB → yang sama, pangkat terkecil.<span class="en">GCF → common primes, smallest power.</span></p>
+  </div>
+</section>
+
+<section class="band alt" id="kpk">
+  <div class="wrap theory">
+    <h2>6. KPK (Kelipatan Persekutuan Terkecil)</h2>
+    <p>KPK adalah kelipatan terkecil yang dimiliki bersama oleh dua bilangan atau lebih.<span class="en">KPK is the Least Common Multiple (LCM): the smallest multiple shared by two or more numbers.</span></p>
+    <div class="ex">
+      <p><b>Cara 1: daftar kelipatan (KPK dari 6 dan 8)</b><span class="en">Method 1: list the multiples (LCM of 6 and 8)</span></p>
+      <p>Kelipatan 6: 6, 12, 18, <b class="r">24</b>, 30, …<br>Kelipatan 8: 8, 16, <b class="r">24</b>, 32, …</p>
+      <p>Kelipatan sama yang pertama muncul adalah <b class="r">24</b>.<span class="en">The first common multiple is 24.</span></p>
+    </div>
+    <div class="ex">
+      <p><b>Cara 2: faktorisasi prima (KPK dari 24 dan 36)</b><span class="en">Method 2: prime factorization (LCM of 24 and 36)</span></p>
+      <p class="hand">24 = 2³ × 3 · 36 = 2² × 3²</p>
+      <p>Ambil <b>semua</b> faktor prima. Kalau ada yang sama, pilih pangkat yang <b>terbesar</b>: 2³ × 3² = 8 × 9 = <b class="r">72</b>.<span class="en">Take all the primes. If a prime appears in both, choose the biggest power: 2³ × 3² = 8 × 9 = 72.</span></p>
+    </div>
+    <p class="hand" style="color:var(--red)">KPK → semua, pangkat terbesar.<span class="en">LCM → all primes, biggest power.</span></p>
+    <p>Fakta menarik: untuk dua bilangan, FPB × KPK = hasil kali kedua bilangan itu. Contoh: 12 × 72 = 864 = 24 × 36.<span class="en">Fun fact: for two numbers, GCF × LCM = the product of the two numbers. Example: 12 × 72 = 864 = 24 × 36.</span></p>
+    <div class="tool">
+      <label for="gkIn"><b>Kalkulator FPB &amp; KPK</b> (pisahkan dengan koma)<span class="en">GCF &amp; LCM calculator (separate with commas)</span></label><br>
+      <input id="gkIn" value="24, 36" style="width:min(100%,260px)">
+      <div class="out" id="gkOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cerita">
+  <div class="wrap theory">
+    <h2>7. Soal Cerita: FPB atau KPK?</h2>
+    <p>Bagian tersulit biasanya menentukan harus pakai FPB atau KPK. Perhatikan kata kuncinya.<span class="en">The hardest part is usually deciding whether to use GCF or LCM. Look at the key words.</span></p>
+    <div class="card" style="padding:6px 10px">
+    <table>
+      <thead><tr><th></th><th>FPB</th><th>KPK</th></tr></thead>
+      <tbody>
+        <tr><td><b>Kegiatan</b><span class="en">Action</span></td><td>membagi rata, memotong, mengelompokkan<span class="en">sharing equally, cutting, grouping</span></td><td>kejadian yang berulang, jadwal, lampu, bel<span class="en">repeating events, schedules, lights, bells</span></td></tr>
+        <tr><td><b>Kata kunci</b><span class="en">Key words</span></td><td>"sebanyak-banyaknya", "terpanjang", "terbesar"<span class="en">"as many as possible", "longest", "largest"</span></td><td>"bersamaan lagi", "paling sedikit", "secepatnya"<span class="en">"together again", "at least", "soonest"</span></td></tr>
+        <tr><td><b>Jawaban</b><span class="en">Answer</span></td><td>tidak lebih dari bilangan terkecil<span class="en">not more than the smallest number</span></td><td>tidak kurang dari bilangan terbesar<span class="en">not less than the biggest number</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="ex">
+      <p><b>Contoh FPB:</b> 18 cokelat dan 24 permen dibagikan ke anak-anak sebanyak-banyaknya, setiap anak dapat jumlah yang sama. FPB(18, 24) = 6, jadi ada <b class="r">6 anak</b>, masing-masing dapat 3 cokelat dan 4 permen.<span class="en">GCF example: 18 chocolates and 24 sweets are shared among as many children as possible, each getting the same amount. GCF(18, 24) = 6, so there are 6 children, each getting 3 chocolates and 4 sweets.</span></p>
+    </div>
+    <div class="ex">
+      <p><b>Contoh KPK:</b> Bel A berbunyi setiap 10 menit, bel B setiap 15 menit. Keduanya berbunyi bersama pukul 08.00. KPK(10, 15) = 30, jadi bersamaan lagi pukul <b class="r">08.30</b>.<span class="en">LCM example: Bell A rings every 10 minutes, bell B every 15 minutes. They ring together at 08.00. LCM(10, 15) = 30, so they ring together again at 08.30.</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.phead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pscore{font-family:Fredoka;font-size:24px;color:var(--blue)}
+.meter{height:12px;background:var(--grid);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.sec{margin-top:30px}.sec h3{color:var(--red);font-size:24px}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.q.ok{border-color:var(--ok)}
+.qh{display:flex;gap:10px}
+.qn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.q.ok .qn{background:var(--ok)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl input{flex:1 1 140px;min-height:44px;font-size:16px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ctl .btn{min-height:44px;padding:6px 14px}
+.hint{font-size:13px;color:var(--mut);width:100%}
+.fb{font-weight:800;width:100%}.fb.y{color:var(--ok)}.fb.n{color:var(--red)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:800;color:var(--blue);min-height:32px}
+summary .en{display:inline;margin-left:6px}
+.sol{margin-top:8px;font-size:16px}
+.sol p{margin:0 0 .5em}
+.sol .m{font-family:Kalam;font-size:20px;color:var(--blue)}
+.sol .fin{background:var(--hl);border-radius:6px;padding:4px 8px;display:inline-block;font-weight:800}
+</style>
+<section class="band paper" id="latihan">
+  <div class="wrap">
+    <div class="phead">
+      <h2 style="margin:0">100 Latihan Soal</h2>
+      <div><span class="pscore" id="pScore">0 / 100 benar</span> <button class="btn" id="pReset">Ulang dari awal</button></div>
+    </div>
+    <div class="meter"><i id="pBar"></i></div>
+    <p class="lead">Kerjakan di kertas, ketik jawaban, tekan "Cek". Kalau bingung, buka "Lihat solusi". Untuk daftar bilangan, pisahkan dengan koma. Untuk faktorisasi prima, tulis seperti <b>2^3 x 3</b>.<span class="en">Work on paper, type your answer, press "Cek" (Check). If you are stuck, open "Lihat solusi" (Show solution). For lists of numbers, separate them with commas. For prime factorization, write it like 2^3 x 3.</span></p>
+    <div id="practice"></div>
+  </div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,18,30,.6);display:none;place-items:center;padding:16px;z-index:50}
+.ov.on{display:grid}
+.modal{background:var(--card);color:var(--ink);border-radius:20px;max-width:520px;width:100%;padding:24px;border-top:10px solid var(--red);max-height:90vh;overflow:auto}
+.rules{list-style:none;padding:0;margin:16px 0;display:grid;gap:14px}
+.rules li{display:flex;gap:12px;align-items:flex-start;font-weight:700}
+.rules li b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Fredoka}
+footer{padding:24px max(5vw,16px);text-align:center;color:var(--mut);font-size:14px}
+</style>
+<div class="ov" id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesT">
+  <div class="modal">
+    <h2 id="rulesT" style="margin:0">Aturan Kelas<span class="en" style="font-size:.5em">Class Rules</span></h2>
+    <ol class="rules">
+      <li><b>1</b><span>Berbicara secara bergantian.<span class="en">Take turns when speaking.</span></span></li>
+      <li><b>2</b><span>Meminta izin jika ingin meninggalkan kelas.<span class="en">Ask permission if you want to leave the class.</span></span></li>
+      <li><b>3</b><span>Menyalakan kamera dan mikrofon jika diperlukan.<span class="en">Turn on your camera and microphone when needed.</span></span></li>
+    </ol>
+    <button class="btn solid" id="closeRules" style="width:100%">Saya mengerti, ayo mulai!</button>
+  </div>
+</div>
+
+<footer>Math Tutoring by Deni · Faktor, Kelipatan, Faktorisasi Prima, KPK &amp; FPB</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup=n=>String(n).split('').map(d=>SUP[+d]).join('');
+const nf=n=>n.toLocaleString('id-ID');
+const L=(id,en)=>`<p>${id}${en?`<span class="en">${en}</span>`:''}</p>`;
+const M=s=>`<p class="m">${s}</p>`;
+const listId=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' dan '+a[a.length-1];
+const listEn=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const primesTo=n=>{const r=[];for(let i=2;i<=n;i++)if(isP(i))r.push(i);return r};
+const factorize=n=>{const m={};let p=2;while(n>1){while(n%p===0){m[p]=(m[p]||0)+1;n/=p}p++;if(p*p>n&&n>1){m[n]=(m[n]||0)+1;break}}return m};
+const fmt=m=>Object.keys(m).map(Number).sort((a,b)=>a-b).map(p=>p+(m[p]>1?sup(m[p]):'')).join(' × ');
+const factors=n=>{const a=[];for(let i=1;i<=n;i++)if(n%i===0)a.push(i);return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a;const lcm=(a,b)=>a/gcd(a,b)*b;
+const G=ns=>ns.reduce(gcd),K=ns=>ns.reduce(lcm);
+let store={};try{store=JSON.parse(localStorage.getItem('deni-fkfp-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('deni-fkfp-v1',JSON.stringify(store))}catch(e){}};
+
+/* translation toggle */
+const tg=$('#tgEn');
+const setEn=on=>{document.body.classList.toggle('noen',!on);tg.setAttribute('aria-pressed',on);tg.textContent='English: '+(on?'aktif':'mati');store.en=on;save()};
+setEn(store.en!==false);
+tg.onclick=()=>setEn(document.body.classList.contains('noen'));
+
+/* rules modal */
+const ov=$('#rules');
+const openR=()=>{ov.classList.add('on');$('#closeRules').focus()};
+$('#openRules').onclick=openR;$('#closeRules').onclick=()=>ov.classList.remove('on');
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ov.classList.remove('on')});
+openR();
+
+/* factor tree */
+function tree(n){
+  const steps=[];let c=n;
+  while(!isP(c)&&c>1){let p=2;while(c%p)p++;steps.push([c,p]);c/=p}
+  const d=steps.length, W=Math.max(300,160+d*56), H=Math.max(200,80+d*70);
+  const x0=W/2-d*28; let s='';const node=(x,y,v,leaf)=>`<circle cx="${x}" cy="${y}" r="22" fill="${leaf?'#cf3527':'#fff'}" stroke="${leaf?'#cf3527':'#2350c0'}" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="${String(v).length>4?14:20}" fill="${leaf?'#fff':'#2350c0'}">${v}</text>`;
+  let x=x0,y=34,nodes='';
+  steps.forEach(([v,p])=>{const lx=x-46,rx=x+56,ny=y+70;
+    s+=`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ny}" stroke="#18222f" stroke-width="2.5"/><line x1="${x}" y1="${y}" x2="${rx}" y2="${ny}" stroke="#18222f" stroke-width="2.5"/>`;
+    nodes+=node(x,y,v,false)+node(lx,ny,p,true);x=rx;y=ny});
+  nodes+=node(x,y,c,true);
+  $('#treeFig').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pohon faktor ${n}">${s}${nodes}</svg>`;
+  $('#treeRes').textContent=n<2?'':isP(n)?`${n} adalah bilangan prima`:`${nf(n)} = ${fmt(factorize(n))}`;
+}
+const tIn=$('#treeN');
+const drawT=()=>{let v=Math.floor(+tIn.value);if(v>=2&&v<=100000)tree(v)};
+tIn.addEventListener('input',drawT);
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tIn.value=b.dataset.t;drawT()});
+tree(72);
+
+/* factor pair tool */
+const fIn=$('#facN');
+const facTool=()=>{const n=Math.floor(+fIn.value);if(!(n>=1&&n<=100000)){$('#facOut').innerHTML='';return}
+  const pr=[];for(let i=1;i*i<=n;i++)if(n%i===0)pr.push(`${i} × ${n/i}`);
+  const f=factors(n);
+  $('#facOut').innerHTML=`<div class="chips">${pr.map(p=>`<span class="chip">${p}</span>`).join('')}</div>`+L(`Faktor dari ${n}: <b>${f.join(', ')}</b> (${f.length} faktor)${f.length===2?' → <b style="color:var(--red)">bilangan prima</b>':''}`,`Factors of ${n}: ${f.join(', ')} (${f.length} factors)${f.length===2?' → a prime number':''}`)};
+fIn.addEventListener('input',facTool);facTool();
+
+/* prime grid */
+$('#pgrid').innerHTML=Array.from({length:50},(_,i)=>`<span class="${isP(i+1)?'p':''}">${i+1}</span>`).join('');
+
+/* solution builders */
+function ladder(n){let r='',c=n;while(c>1){let p=2;while(c%p)p++;r+=`<tr><td>${p}</td><td>${nf(c)}</td></tr>`;c/=p}return `<table class="ladder">${r}<tr><td></td><td>1</td></tr></table>`}
+function gk(ns,kind){
+  const ms=ns.map(factorize);let h=L('Faktorkan setiap bilangan menjadi faktor prima:','Write each number as a product of prime factors:');
+  ns.forEach((n,i)=>h+=M(`${nf(n)} = ${fmt(ms[i])}`));
+  const all=[...new Set(ms.flatMap(m=>Object.keys(m).map(Number)))].sort((a,b)=>a-b);
+  const pick={};
+  if(kind==='fpb'){all.forEach(p=>{if(ms.every(m=>m[p]))pick[p]=Math.min(...ms.map(m=>m[p]))});
+    h+=L('Ambil faktor prima yang <b>sama</b> (ada di semua bilangan), pilih pangkat <b>terkecil</b>.','Take the primes that appear in every number and choose the smallest power.');
+    const v=G(ns);h+=M(Object.keys(pick).length?`FPB = ${fmt(pick)} = ${nf(v)}`:'Tidak ada faktor prima yang sama, jadi FPB = 1');return{h,v}}
+  all.forEach(p=>pick[p]=Math.max(...ms.map(m=>m[p]||0)));
+  h+=L('Ambil <b>semua</b> faktor prima, pilih pangkat <b>terbesar</b>.','Take all the primes and choose the biggest power.');
+  const v=K(ns);h+=M(`KPK = ${fmt(pick)} = ${nf(v)}`);return{h,v}}
+
+/* FPB KPK calculator */
+const gIn=$('#gkIn');
+const gkTool=()=>{const ns=(gIn.value.match(/\d+/g)||[]).map(Number).filter(n=>n>=2&&n<=100000).slice(0,5);
+  if(ns.length<2){$('#gkOut').innerHTML=L('Masukkan minimal dua bilangan (2 sampai 100000).','Enter at least two numbers (2 to 100000).');return}
+  const a=gk(ns,'fpb'),b=gk(ns,'kpk');
+  $('#gkOut').innerHTML=`<div class="card sol">${a.h}<hr style="border:0;border-top:1px dashed var(--line)">${b.h.split('</p>').slice(ns.length+1).join('</p>')}</div>`};
+gIn.addEventListener('input',gkTool);gkTool();
+
+/* warm-up */
+const W=[['x',47,6],['x',38,24],['x',125,8],['x',206,15],['x',64,37],[':',852,6],[':',945,15],[':',1728,12],[':',2400,16],[':',3276,28]];
+const parts=n=>{const s=String(n);return s.split('').map((d,i)=>+d*10**(s.length-1-i)).filter(x=>x)};
+function mulSol(a,b){let h=L('Pecah salah satu bilangan menurut nilai tempatnya, kalikan satu per satu, lalu jumlahkan.','Split one number by place value, multiply each part, then add them up.');
+  if(b<10){const p=parts(a);h+=M(`${a} × ${b} = ${p.map(x=>x+' × '+b).join(' + ')}`)+M(`= ${p.map(x=>nf(x*b)).join(' + ')}`)}
+  else{const p=parts(b);h+=M(`${a} × ${b} = ${p.map(x=>a+' × '+x).join(' + ')}`)+M(`= ${p.map(x=>nf(a*x)).join(' + ')}`)}
+  return h+`<p class="fin">= ${nf(a*b)}</p>`}
+function divSol(a,b){let h=L('Bagi bersusun (porogapit): ambil angka dari kiri. Kalau terlalu kecil untuk dibagi, gabungkan dengan angka berikutnya.','Long division: take digits from the left. If the number is too small to divide, join it with the next digit.');
+  const ds=String(a).split('').map(Number);let cur=0,q='';
+  ds.forEach((d,i)=>{cur=cur*10+d;if(q===''&&cur<b&&i<ds.length-1)return;const qd=Math.floor(cur/b),r=cur-qd*b;
+    h+=L(`${nf(cur)} ÷ ${b} = <b>${qd}</b>, karena ${qd} × ${b} = ${nf(qd*b)}, sisa ${r}${i<ds.length-1?' → turunkan angka berikutnya':''}`,`${nf(cur)} ÷ ${b} = ${qd}, because ${qd} × ${b} = ${nf(qd*b)}, remainder ${r}${i<ds.length-1?' → bring down the next digit':''}`);q+=qd;cur=r});
+  return h+`<p class="fin">Hasil: ${nf(+q)}</p>`+L(`Cek: ${nf(+q)} × ${b} = ${nf(a)} ✓`,`Check: ${nf(+q)} × ${b} = ${nf(a)} ✓`)}
+
+/* practice data */
+const SEC={A:['A. Faktor','Factors'],B:['B. Kelipatan','Multiples'],C:['C. Bilangan Prima','Prime numbers'],D:['D. Faktorisasi Prima','Prime factorization'],E:['E. FPB','Greatest Common Factor'],F:['F. KPK','Least Common Multiple'],G:['G. Soal Cerita','Word problems']};
+const P=[];
+[12,18,20,24,30,36,40,45,48,60,72,100].forEach(n=>P.push({s:'A',t:'fac',n}));
+[4,6,7,9,12].forEach(n=>P.push({s:'B',t:'mul5',n}));
+[[84,7],[125,15],[96,8],[250,6],[144,12]].forEach(([a,b])=>P.push({s:'B',t:'isMul',a,b}));
+[17,21,29,39,51,53,57,91].forEach(n=>P.push({s:'C',t:'isP',n}));
+[[10,30],[30,50]].forEach(([a,b])=>P.push({s:'C',t:'btw',a,b}));
+P.push({s:'C',t:'num',q:'Ada berapa banyak bilangan prima yang kurang dari 20?',qe:'How many prime numbers are less than 20?',v:8,sol:L('Bilangan prima kurang dari 20: 2, 3, 5, 7, 11, 13, 17, 19.','Prime numbers less than 20: 2, 3, 5, 7, 11, 13, 17, 19.')+L('Ingat, 1 bukan prima.','Remember, 1 is not prime.')+'<p class="fin">Banyaknya: 8</p>'});
+P.push({s:'C',t:'num',q:'Berapa jumlah semua bilangan prima di antara 1 dan 15?',qe:'What is the sum of all prime numbers between 1 and 15?',v:41,sol:L('Bilangan prima di antara 1 dan 15: 2, 3, 5, 7, 11, 13.','Prime numbers between 1 and 15: 2, 3, 5, 7, 11, 13.')+M('2 + 3 + 5 + 7 + 11 + 13')+'<p class="fin">= 41</p>'});
+[24,36,40,48,54,60,72,84,90,96,100,108,120,126,144,150,180,196,225,360].forEach(n=>P.push({s:'D',t:'pf',n}));
+[[12,18],[16,24],[20,30],[24,36],[28,42],[36,48],[45,60],[54,72],[60,84],[72,108],[84,126],[90,150],[12,18,30],[24,36,60],[32,48,80],[42,70,98]].forEach(ns=>P.push({s:'E',t:'fpb',ns}));
+[[4,6],[6,8],[8,12],[9,12],[10,15],[12,18],[14,21],[15,20],[16,24],[18,24],[20,30],[24,36],[4,6,10],[6,8,12],[9,12,15],[12,15,20]].forEach(ns=>P.push({s:'F',t:'kpk',ns}));
+const FK='Kata kunci: dibagi sama rata / dipotong "sebanyak-banyaknya" atau "terpanjang" → pakai <b>FPB</b>.',FKe='Key words: shared equally / cut "as many as possible" or "longest" → use the GCF.';
+const KK='Kata kunci: kejadian berulang yang "bersamaan lagi" atau "paling sedikit" → pakai <b>KPK</b>.',KKe='Key words: repeating events "together again" or "at least" → use the LCM.';
+[
+ ['fpb',[24,36],'Bu Rina punya 24 apel dan 36 jeruk. Buah itu dimasukkan ke kantong sebanyak-banyaknya, dengan isi apel dan isi jeruk sama di setiap kantong. Berapa banyak kantong yang dibutuhkan?','Mrs Rina has 24 apples and 36 oranges. She puts them into as many bags as possible, with the same number of apples and of oranges in each bag. How many bags does she need?','Ada 12 kantong. Setiap kantong berisi 24 ÷ 12 = 2 apel dan 36 ÷ 12 = 3 jeruk.','There are 12 bags. Each bag has 2 apples and 3 oranges.'],
+ ['fpb',[48,72],'Sekolah punya 48 pensil dan 72 buku tulis untuk dibagikan sama rata kepada siswa sebanyak-banyaknya. Berapa siswa yang bisa menerima?','A school has 48 pencils and 72 notebooks to share equally among as many students as possible. How many students can receive them?','Ada 24 siswa. Setiap siswa mendapat 2 pensil dan 3 buku tulis.','There are 24 students. Each gets 2 pencils and 3 notebooks.'],
+ ['fpb',[60,84],'Dua pita panjangnya 60 cm dan 84 cm. Keduanya dipotong menjadi potongan yang sama panjang, sepanjang-panjangnya, tanpa sisa. Berapa cm panjang setiap potongan?','Two ribbons are 60 cm and 84 cm long. Both are cut into pieces of equal length, as long as possible, with nothing left over. How long is each piece in cm?','Setiap potongan 12 cm. Banyaknya potongan: 5 + 7 = 12 potong.','Each piece is 12 cm. Number of pieces: 5 + 7 = 12.'],
+ ['fpb',[45,60],'Ada 45 anggota pramuka putra dan 60 putri. Mereka dibagi menjadi kelompok sebanyak-banyaknya, dengan jumlah putra dan jumlah putri sama di setiap kelompok. Berapa banyak kelompok?','There are 45 boy scouts and 60 girl scouts. They are split into as many groups as possible, with the same number of boys and of girls in each group. How many groups are there?','Ada 15 kelompok. Setiap kelompok berisi 3 putra dan 4 putri.','There are 15 groups. Each group has 3 boys and 4 girls.'],
+ ['fpb',[180,240],'Lantai berukuran 180 cm × 240 cm akan ditutup ubin persegi yang sama besar, sebesar mungkin, tanpa memotong ubin. Berapa cm sisi ubin itu?','A floor measuring 180 cm × 240 cm is covered with equal square tiles, as large as possible, without cutting any tile. What is the side length of each tile in cm?','Sisi ubin 60 cm. Ubin yang dibutuhkan: 3 × 4 = 12 ubin.','The tile side is 60 cm. Tiles needed: 3 × 4 = 12.'],
+ ['fpb',[30,42,54],'Toko kue punya 30 donat cokelat, 42 donat keju, dan 54 donat stroberi. Donat dimasukkan ke kotak sebanyak-banyaknya, dengan isi setiap jenis sama di setiap kotak. Berapa kotak yang dibutuhkan?','A bakery has 30 chocolate, 42 cheese and 54 strawberry doughnuts. They are packed into as many boxes as possible, with the same number of each flavour in every box. How many boxes are needed?','Ada 6 kotak. Setiap kotak berisi 5 cokelat, 7 keju, dan 9 stroberi.','There are 6 boxes. Each has 5 chocolate, 7 cheese and 9 strawberry doughnuts.'],
+ ['fpb',[96,120,144],'Tiga batang kayu panjangnya 96 cm, 120 cm, dan 144 cm. Semuanya dipotong sama panjang, sepanjang mungkin, tanpa sisa. Berapa cm panjang setiap potongan?','Three wooden rods are 96 cm, 120 cm and 144 cm long. All are cut into equal pieces, as long as possible, with nothing left over. How long is each piece in cm?','Setiap potongan 24 cm.','Each piece is 24 cm.'],
+ ['kpk',[6,8],'Lampu merah berkedip setiap 6 detik dan lampu biru setiap 8 detik. Keduanya baru saja berkedip bersamaan. Setelah berapa detik keduanya berkedip bersamaan lagi?','A red light flashes every 6 seconds and a blue light every 8 seconds. They have just flashed together. After how many seconds will they flash together again?','Keduanya berkedip bersamaan lagi setelah 24 detik.','They flash together again after 24 seconds.'],
+ ['kpk',[4,6],'Andi berenang setiap 4 hari dan Budi setiap 6 hari. Mereka berenang bersama pada tanggal 1 Desember. Pada tanggal berapa di bulan Desember mereka berenang bersama lagi?','Andi swims every 4 days and Budi every 6 days. They swim together on 1 December. On what date in December will they swim together again?','Mereka bersama lagi 12 hari kemudian: 1 + 12 = tanggal 13 Desember.','They meet again 12 days later: 1 + 12 = 13 December.',13],
+ ['kpk',[15,20],'Bus A berangkat setiap 15 menit dan bus B setiap 20 menit. Keduanya berangkat bersama pukul 07.00. Setelah berapa menit keduanya berangkat bersama lagi?','Bus A leaves every 15 minutes and bus B every 20 minutes. They leave together at 07.00. After how many minutes will they leave together again?','Setelah 60 menit, yaitu pukul 08.00.','After 60 minutes, which is at 08.00.'],
+ ['kpk',[8,12],'Roti dijual per bungkus isi 8 dan sosis per bungkus isi 12. Rani ingin jumlah roti dan sosis yang dibeli sama banyak. Paling sedikit berapa roti yang harus dibeli?','Bread rolls are sold in packs of 8 and sausages in packs of 12. Rani wants the same number of rolls and sausages. What is the least number of rolls she must buy?','Paling sedikit 24 roti, yaitu 3 bungkus roti dan 2 bungkus sosis.','At least 24 rolls: 3 packs of rolls and 2 packs of sausages.'],
+ ['kpk',[3,4,5],'Tiga lonceng berbunyi setiap 3 menit, 4 menit, dan 5 menit. Ketiganya baru saja berbunyi bersamaan. Setelah berapa menit ketiganya berbunyi bersamaan lagi?','Three bells ring every 3, 4 and 5 minutes. They have just rung together. After how many minutes will all three ring together again?','Ketiganya berbunyi bersamaan lagi setelah 60 menit.','They ring together again after 60 minutes.'],
+ ['kpk',[3,5,6],'Dina les setiap 3 hari, Eka setiap 5 hari, dan Fani setiap 6 hari. Hari ini mereka les bersama. Setelah berapa hari mereka les bersama lagi?','Dina has lessons every 3 days, Eka every 5 days and Fani every 6 days. Today they have a lesson together. After how many days will they have one together again?','Mereka les bersama lagi setelah 30 hari.','They have a lesson together again after 30 days.'],
+ ['kpk',[12,18,30],'Berapa bilangan terkecil (selain 0) yang habis dibagi 12, 18, dan 30?','What is the smallest number (other than 0) that is divisible by 12, 18 and 30?','Bilangan terkecil itu adalah 180.','The smallest such number is 180.']
+].forEach(([k,ns,q,qe,f,fe,v])=>P.push({s:'G',t:'word',k,ns,q,qe,f,fe,v}));
+
+/* question rendering */
+function qInfo(o){
+  switch(o.t){
+  case 'fac':return{q:L(`Tentukan semua faktor dari ${o.n}.`,`Find all the factors of ${o.n}.`),a:'list',v:factors(o.n),
+    sol:L('Cari pasangan perkalian:','Look for multiplication pairs:')+M((()=>{const r=[];for(let i=1;i*i<=o.n;i++)if(o.n%i===0)r.push(`${i} × ${o.n/i}`);return r.join(' · ')})())+`<p class="fin">Faktor ${o.n}: ${factors(o.n).join(', ')}</p>`};
+  case 'mul5':{const m=[1,2,3,4,5].map(i=>o.n*i);return{q:L(`Tuliskan 5 kelipatan pertama dari ${o.n}.`,`Write the first 5 multiples of ${o.n}.`),a:'list',v:m,
+    sol:L(`Kalikan ${o.n} dengan 1, 2, 3, 4, 5:`,`Multiply ${o.n} by 1, 2, 3, 4, 5:`)+M([1,2,3,4,5].map(i=>`${o.n} × ${i} = ${o.n*i}`).join(' · '))+`<p class="fin">${m.join(', ')}</p>`}}
+  case 'isMul':{const q=Math.floor(o.a/o.b),r=o.a%o.b;return{q:L(`Apakah ${o.a} kelipatan dari ${o.b}?`,`Is ${o.a} a multiple of ${o.b}?`),a:'yn',v:r===0,
+    sol:L(`${o.a} ÷ ${o.b} = ${q} sisa ${r}`,`${o.a} ÷ ${o.b} = ${q} remainder ${r}`)+(r===0?L(`Sisanya 0, jadi ${o.a} = ${o.b} × ${q}.`,`The remainder is 0, so ${o.a} = ${o.b} × ${q}.`)+`<p class="fin">Ya, ${o.a} kelipatan ${o.b}.</p>`:L('Ada sisa, jadi tidak membagi habis.','There is a remainder, so it does not divide exactly.')+`<p class="fin">Bukan, ${o.a} bukan kelipatan ${o.b}.</p>`)}}
+  case 'isP':{const n=o.n,ps=primesTo(Math.floor(Math.sqrt(n)));const p=ps.find(x=>n%x===0);
+    let sol=L(`${ps[ps.length-1]} × ${ps[ps.length-1]} = ${ps[ps.length-1]**2} masih ≤ ${n}, jadi cukup cek pembagi prima: ${ps.join(', ')}.`,`${ps[ps.length-1]} × ${ps[ps.length-1]} = ${ps[ps.length-1]**2} is still ≤ ${n}, so we only test the primes ${ps.join(', ')}.`);
+    sol+=p?L(`${n} ÷ ${p} = ${n/p} (habis dibagi), jadi ${n} = ${p} × ${n/p}.`,`${n} ÷ ${p} = ${n/p} (no remainder), so ${n} = ${p} × ${n/p}.`)+`<p class="fin">${n} BUKAN bilangan prima.</p>`:L(`Tidak ada yang membagi habis ${n}.`,`None of them divide ${n} exactly.`)+`<p class="fin">${n} adalah bilangan prima.</p>`;
+    return{q:L(`Apakah ${n} bilangan prima?`,`Is ${n} a prime number?`),a:'yn',v:!p,sol}}
+  case 'btw':{const ps=[],cs=[];for(let i=o.a+1;i<o.b;i++){if(isP(i))ps.push(i);else if(i%2)cs.push(i)}
+    const sm=i=>{let p=3;while(i%p)p+=2;return p};
+    return{q:L(`Tuliskan semua bilangan prima di antara ${o.a} dan ${o.b}.`,`List all the prime numbers between ${o.a} and ${o.b}.`),a:'list',v:ps,
+    sol:L('Bilangan genap pasti bukan prima (habis dibagi 2). Cek bilangan ganjilnya:','Even numbers are never prime here (divisible by 2). Check the odd numbers:')+L('Bukan prima: '+cs.map(i=>`${i} = ${sm(i)} × ${i/sm(i)}`).join(', '),'Not prime: '+cs.map(i=>`${i} = ${sm(i)} × ${i/sm(i)}`).join(', '))+`<p class="fin">Prima: ${ps.join(', ')}</p>`}}
+  case 'num':return{q:L(o.q,o.qe),a:'num',v:o.v,sol:o.sol};
+  case 'pf':{const m=factorize(o.n);return{q:L(`Tentukan faktorisasi prima dari ${o.n}. Tulis dalam bentuk pangkat.`,`Find the prime factorization of ${o.n}. Write it using powers.`),a:'pf',v:m,
+    sol:L('Pakai cara tangga: bagi terus dengan bilangan prima terkecil.','Use the ladder: keep dividing by the smallest prime.')+ladder(o.n)+`<p class="fin">${o.n} = ${fmt(m)}</p>`}}
+  case 'fpb':case 'kpk':{const r=gk(o.ns,o.t),up=o.t.toUpperCase(),en=o.t==='fpb'?'GCF (FPB)':'LCM (KPK)';
+    return{q:L(`Tentukan ${up} dari ${listId(o.ns)}.`,`Find the ${en} of ${listEn(o.ns)}.`),a:'num',v:r.v,sol:r.h.replace(/<p class="m">(FPB|KPK)([^<]*)<\/p>$/,'<p class="fin">$1$2</p>')}}
+  case 'word':{const r=gk(o.ns,o.k);return{q:L(o.q,o.qe),a:'num',v:o.v??r.v,sol:L(o.k==='fpb'?FK:KK,o.k==='fpb'?FKe:KKe)+r.h+`<p class="fin">${o.f}</p><span class="en">${o.fe}</span>`}}
+  }}
+const HINT={list:['Pisahkan dengan koma, contoh: 1, 2, 3','Separate with commas'],pf:['Contoh penulisan: 2^3 x 3','Example: 2^3 x 3'],num:['',''],yn:['','']};
+function card(id,num,info){
+  const ctl=info.a==='yn'?`<button class="btn" data-yn="1">Ya</button><button class="btn" data-yn="0">Tidak</button>`:
+    `<input aria-label="Jawaban soal ${num}" ${info.a==='num'?'inputmode="numeric"':''}><button class="btn solid chk">Cek</button>`;
+  const h=HINT[info.a];
+  return `<article class="q${store[id]?' ok':''}" id="${id}"><div class="qh"><span class="qn">${num}</span><div>${info.q}</div></div><div class="ctl">${ctl}${h[0]?`<span class="hint">${h[0]}<span class="en">${h[1]}</span></span>`:''}<span class="fb" aria-live="polite"></span></div><details><summary>Lihat solusi<span class="en">Show solution</span></summary><div class="sol">${info.sol}</div></details></article>`}
+
+/* checking */
+const parseNum=s=>{s=s.replace(/[\s.]/g,'').replace(',','.');return s===''?NaN:Number(s)};
+const parseList=s=>[...new Set((s.match(/\d+/g)||[]).map(Number))].sort((a,b)=>a-b);
+function parsePF(s){s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>SUP.indexOf(c)).join('')).replace(/\s/g,'');
+  if(!s)return null;const m={};for(const t of s.split(/[x×*·.]/i)){const r=t.match(/^(\d+)(?:\^(\d+))?$/);if(!r)return null;const b=+r[1];if(!isP(b))return null;m[b]=(m[b]||0)+(r[2]?+r[2]:1)}return m}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function check(info,val){
+  if(info.a==='num')return parseNum(val)===info.v;
+  if(info.a==='list')return same(parseList(val),info.v);
+  if(info.a==='pf'){const m=parsePF(val);if(!m)return false;const k=o=>Object.keys(o).sort().map(x=>x+':'+o[x]).join();return k(m)===k(info.v)}
+  return val===info.v}
+function wire(box,infos,onOk){
+  box.addEventListener('click',e=>{const b=e.target.closest('.chk,[data-yn]');if(!b)return;const c=b.closest('.q'),info=infos[c.id];
+    const val=b.dataset.yn?b.dataset.yn==='1':c.querySelector('input').value;
+    if(!b.dataset.yn&&!String(val).trim())return;
+    const ok=check(info,val),fb=c.querySelector('.fb');
+    fb.className='fb '+(ok?'y':'n');fb.innerHTML=ok?'Benar! Hebat.<span class="en">Correct! Great job.</span>':'Belum tepat, coba lagi.<span class="en">Not quite, try again.</span>';
+    if(ok){c.classList.add('ok');onOk(c.id)}});
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.parentNode.querySelector('.chk').click()})}
+
+/* warm-up render */
+const wInfo={};let wOk=new Set(),t0=0,tick=null;
+$('#warm').innerHTML=W.map(([op,a,b],i)=>{const id='w'+(i+1);wInfo[id]={q:`<p style="font-size:22px;font-weight:800">${nf(a)} ${op==='x'?'×':'÷'} ${b} = …</p>`,a:'num',v:op==='x'?a*b:a/b,sol:op==='x'?mulSol(a,b):divSol(a,b)};return card(id,i+1,wInfo[id]).replace(' ok"','"')}).join('');
+const clk=()=>{const s=Math.floor((Date.now()-t0)/1000);$('#wClock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+$('#wStart').onclick=()=>{t0=Date.now();clearInterval(tick);tick=setInterval(clk,500);clk();$('#wStart').textContent='Ulang stopwatch'};
+wire($('#warm'),wInfo,id=>{wOk.add(id);$('#wScore').textContent=`Benar: ${wOk.size} / 10`;if(wOk.size===10&&tick){clearInterval(tick);tick=null;$('#wScore').textContent+=' · Selesai!'}});
+
+/* practice render */
+const pInfo={};let html='',cur='';
+P.forEach((o,i)=>{if(o.s!==cur){if(cur)html+='</div></div>';cur=o.s;html+=`<div class="sec"><h3>${SEC[o.s][0]}<span class="en">${SEC[o.s][1]}</span></h3><div class="qs">`}
+  const id='p'+(i+1);pInfo[id]=qInfo(o);html+=card(id,i+1,pInfo[id])});
+$('#practice').innerHTML=html+'</div></div>';
+const upd=()=>{const n=Object.keys(store).filter(k=>k[0]==='p'&&store[k]).length;$('#pScore').textContent=`${n} / ${P.length} benar`;$('#pBar').style.width=n/P.length*100+'%'};
+wire($('#practice'),pInfo,id=>{store[id]=1;save();upd()});upd();
+$('#pReset').onclick=()=>{Object.keys(store).forEach(k=>{if(k[0]==='p')delete store[k]});save();
+  document.querySelectorAll('#practice .q').forEach(c=>{c.classList.remove('ok');const f=c.querySelector('.fb');f.textContent='';f.className='fb';const i=c.querySelector('input');if(i)i.value=''});upd()};
+}
+</script>
+</body>
+</html>
