@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pecahan: menyederhanakan, campuran, jumlah, kurang</title>
+<meta name="claude:search" content="Materi matematika interaktif tentang pecahan dalam bahasa Indonesia dengan terjemahan bahasa Inggris yang bisa disembunyikan. Siswa membaca teori singkat bergambar pizza dan batang pecahan, mencoba alat visual, mempelajari contoh soal, lalu mengerjakan 50 latihan berpola sama dengan solusi yang bisa dibuka. Mirip lembar kerja digital atau modul belajar mandiri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16141f);--ink:light-dark(#1d1a33,#f3f0fb);--mut:light-dark(#5d5a72,#b3aec8);--sun:light-dark(#ffc93c,#3a2f10);--tom:#e8413c;--tea:light-dark(#137b7b,#4fd1c5);--card:light-dark(#f6f4fb,#221f2e);--line:light-dark(#e2deee,#3a3650);--sh:light-dark(#fff2c9,#2c2615)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(30px,5vw,44px)}h3{font-size:22px;margin-top:1.4em}
+p{margin:.5em 0}.en{display:block;font-size:.8em;font-style:italic;color:var(--mut);font-weight:400;line-height:1.4}
+body.noen .en{display:none}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-weight:800;line-height:1.1;margin:0 .12em;font-size:.95em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.mx{font-weight:800}
+button,input,select{font:inherit;font-size:16px}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+.bar .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-block:8px}
+.bar nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+.bar a{color:inherit;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap;font-weight:700;font-size:15px}
+.bar a:hover{background:#ffffff22}
+.tg{border:0;border-radius:999px;padding:10px 14px;min-height:44px;font-weight:800;background:var(--sun);color:var(--ink)}
+.tg.r{background:var(--tom);color:#fff}
+@media(max-width:600px){.bar nav{order:3;flex-basis:100%}}
+</style>
+<div class="bar"><div class="wrap">
+<nav>
+<a href="#sederhana">1 · Menyederhanakan</a><a href="#campuran">2 · Pecahan campuran</a><a href="#jumlah">3 · Menjumlahkan</a><a href="#kurang">4 · Mengurangi</a>
+</nav>
+<button class="tg" id="tgEn" aria-pressed="true">EN: aktif</button>
+<button class="tg r" id="openRules">Aturan kelas</button>
+</div></div>
+
+<style>
+.hero{background:var(--sun)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:40px}
+.hero h1{font-size:clamp(34px,6vw,54px)}
+.hero p{font-size:18px;max-width:34em}
+.hero svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;margin-bottom:12px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<span class="tag">Math Tutoring by Deni</span>
+<h1>Pecahan: sederhanakan, ubah, jumlahkan, kurangkan</h1>
+<p>Pecahan ada di mana-mana: potongan pizza, sisa bensin, hingga waktu belajarmu. Hari ini kita belajar empat keterampilan penting tentang pecahan.<span class="en">Fractions are everywhere: pizza slices, fuel left in a tank, even your study time. Today we learn four key fraction skills.</span></p>
+<p><b>Cara belajar:</b> baca teori → coba alat visual → pelajari contoh → kerjakan latihan di tiap subbab (total 50 soal). Kerjakan pelan-pelan, satu per satu.<span class="en">How to learn: read the theory → try the visual tool → study the examples → do the practice questions in each subtopic (50 questions in total). Work slowly, one at a time.</span></p>
+</div>
+<svg viewBox="0 0 440 340" role="img" aria-label="Pizza dibagi 8 dengan 3 potong diarsir, dan batang pecahan yang menunjukkan 1/2 = 2/4 = 4/8">
+<circle cx="150" cy="160" r="130" fill="#f4b860"/><circle cx="150" cy="160" r="114" fill="#ffe08a"/>
+<g fill="#e8413c" stroke="#fff" stroke-width="3">
+<path d="M150 160 L150 46 A114 114 0 0 1 230.6 79.4 Z"/><path d="M150 160 L230.6 79.4 A114 114 0 0 1 264 160 Z"/><path d="M150 160 L264 160 A114 114 0 0 1 230.6 240.6 Z"/></g>
+<g stroke="#c98a2a" stroke-width="3"><line x1="150" y1="46" x2="150" y2="274"/><line x1="36" y1="160" x2="264" y2="160"/><line x1="69.4" y1="79.4" x2="230.6" y2="240.6"/><line x1="69.4" y1="240.6" x2="230.6" y2="79.4"/></g>
+<g fill="#7a2b12"><circle cx="110" cy="110" r="8"/><circle cx="95" cy="190" r="8"/><circle cx="140" cy="225" r="8"/><circle cx="195" cy="110" r="7"/><circle cx="225" cy="185" r="7"/></g>
+<g font-family="Fredoka,sans-serif" font-weight="700" fill="#1d1a33"><text x="305" y="70" font-size="40">3</text><rect x="300" y="80" width="34" height="4"/><text x="305" y="122" font-size="40">8</text></g>
+<g transform="translate(290 160)" font-family="Fredoka,sans-serif" font-size="16" font-weight="600" fill="#1d1a33">
+<rect width="140" height="26" fill="#fff" stroke="#1d1a33" stroke-width="2"/><rect width="70" height="26" fill="#137b7b"/><text x="148" y="19">½</text>
+<g transform="translate(0 40)"><rect width="140" height="26" fill="#fff" stroke="#1d1a33" stroke-width="2"/><rect width="70" height="26" fill="#137b7b"/><line x1="35" y1="0" x2="35" y2="26" stroke="#fff" stroke-width="2"/><line x1="105" y1="0" x2="105" y2="26" stroke="#1d1a33" stroke-width="2"/><text x="148" y="19">2/4</text></g>
+<g transform="translate(0 80)"><rect width="140" height="26" fill="#fff" stroke="#1d1a33" stroke-width="2"/><rect width="70" height="26" fill="#137b7b"/><g stroke="#fff" stroke-width="2"><line x1="17.5" y1="0" x2="17.5" y2="26"/><line x1="35" y1="0" x2="35" y2="26"/><line x1="52.5" y1="0" x2="52.5" y2="26"/></g><g stroke="#1d1a33" stroke-width="2"><line x1="87.5" y1="0" x2="87.5" y2="26"/><line x1="105" y1="0" x2="105" y2="26"/><line x1="122.5" y1="0" x2="122.5" y2="26"/></g><text x="148" y="19">4/8</text></g>
+</g>
+</svg>
+</div></header>
+
+<style>
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+.num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--tom);color:#fff;font:700 22px Fredoka,sans-serif;margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.box{background:var(--card);border-radius:18px;padding:18px 20px}
+.key{background:var(--sh);border-left:6px solid var(--tom);border-radius:12px;padding:12px 16px;margin:14px 0}
+ol.st{padding-left:1.3em}ol.st li{margin:.4em 0}
+.fig{background:var(--card);border-radius:18px;padding:16px;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.cap{font-size:14px;color:var(--mut)}
+.tool{border:3px solid var(--tea);border-radius:18px;padding:16px 18px;margin-top:18px}
+.tool h4{margin:0 0 8px;font:600 19px Fredoka,sans-serif;color:var(--tea)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row input[type=number],.row select{width:84px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.row input[type=range]{flex:1;min-width:160px;accent-color:var(--tom)}
+.out{margin-top:10px;font-weight:700}
+.out svg{display:block;margin:6px 0;max-width:100%;height:auto}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.exc{background:var(--card);border-radius:18px;padding:16px 18px;border-top:6px solid var(--tea)}
+.exc ol{padding-left:1.2em;margin:.4em 0}.exc li{margin:.35em 0}
+.ans{display:inline-block;background:var(--tea);color:var(--bg);border-radius:10px;padding:4px 12px;font-weight:800;margin-top:6px}
+.ans .fr>span:first-child{border-color:var(--bg)}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:12px}
+.q{border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.qh{display:flex;gap:8px;align-items:center}
+.qn{background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 9px;font-weight:800;font-size:14px}
+.ty{font-size:13px;font-weight:700;color:var(--tom)}
+.q details{margin-top:auto}
+.q summary{cursor:pointer;font-weight:800;color:var(--tea);padding:8px 0;min-height:44px;list-style-position:inside}
+.q summary .en{display:inline;margin-left:6px}
+body.noen .q summary .en{display:none}
+.q details ol{padding-left:1.2em;margin:.3em 0;background:var(--card);border-radius:12px;padding:10px 10px 10px 2em}
+.q svg{max-width:100%;height:auto;display:block;margin:4px 0}
+.allb{border:2px solid var(--tea);background:transparent;color:var(--tea);border-radius:999px;padding:8px 16px;font-weight:800;min-height:44px}
+</style>
+
+<!-- ============ 1 MENYEDERHANAKAN ============ -->
+<section id="sederhana"><div class="wrap">
+<span class="num">1</span>
+<h2>Menyederhanakan pecahan</h2>
+<p class="en" style="font-size:18px">Simplifying fractions</p>
+<div class="two">
+<div>
+<p>Pecahan <b>senilai</b> adalah pecahan yang nilainya sama, walaupun angkanya berbeda. Contohnya, <span class="m">{1/2}</span>, <span class="m">{2/4}</span>, dan <span class="m">{4/8}</span> menunjukkan bagian yang sama besar.<span class="en">Equivalent fractions have the same value even though the numbers are different. For example, 1/2, 2/4 and 4/8 show the same amount.</span></p>
+<p>Menyederhanakan berarti mengubah pecahan menjadi bentuk senilai dengan angka <b>sekecil mungkin</b>.<span class="en">Simplifying means changing a fraction into an equivalent form with the smallest possible numbers.</span></p>
+<div class="key"><b>Kunci:</b> bagi pembilang dan penyebut dengan <b>FPB</b> (Faktor Persekutuan Terbesar) keduanya.<span class="en">Key idea: divide the numerator and denominator by their GCF (Greatest Common Factor).</span></div>
+<h3>Langkah-langkah</h3>
+<p class="en" style="margin-top:-.6em">Steps</p>
+<ol class="st">
+<li>Cari FPB dari pembilang dan penyebut.<span class="en">Find the GCF of the numerator and denominator.</span></li>
+<li>Bagi pembilang dan penyebut dengan FPB tersebut.<span class="en">Divide both the numerator and denominator by the GCF.</span></li>
+<li>Pecahan sudah paling sederhana jika FPB pembilang dan penyebut adalah 1.<span class="en">A fraction is in simplest form when the GCF of its numerator and denominator is 1.</span></li>
+</ol>
+<p>Tidak tahu FPB-nya? Tidak apa-apa. Bagi terus dengan bilangan kecil (2, 3, 5, 7, …) sampai tidak bisa dibagi lagi.<span class="en">Don't know the GCF? That's fine. Keep dividing by small numbers (2, 3, 5, 7, …) until you can't divide any more.</span></p>
+</div>
+<div>
+<div class="fig"><div id="fig1"></div>
+<p class="cap">Bagian yang diarsir sama panjang: {6/8} = {3/4}. Garis putih hanya membagi potongan menjadi lebih kecil.<span class="en">The shaded parts are equally long: 6/8 = 3/4. The white lines only cut the pieces smaller.</span></p></div>
+<div class="tool"><h4>Coba sendiri: mesin penyederhana</h4><p class="en" style="margin-top:-6px">Try it: the simplifying machine</p>
+<div class="row"><input type="number" id="s1a" value="18" min="1" max="99" aria-label="pembilang"> / <input type="number" id="s1b" value="24" min="1" max="99" aria-label="penyebut"></div>
+<div class="out" id="s1o"></div></div>
+</div>
+</div>
+<h3>Contoh soal</h3><p class="en" style="margin-top:-.6em">Worked examples</p>
+<div class="ex" data-ex="0"></div>
+<div class="ph"><div><h3 style="margin:0">Latihan soal 1–25</h3><span class="en">Practice questions 1–25</span></div><button class="allb" data-all="0">Buka semua solusi</button></div>
+<div class="pl" data-p="0"></div>
+</div></section>
+
+<!-- ============ 2 CAMPURAN ============ -->
+<section id="campuran"><div class="wrap">
+<span class="num">2</span>
+<h2>Pecahan campuran</h2>
+<p class="en" style="font-size:18px">Mixed numbers</p>
+<div class="two">
+<div>
+<p>Jika pembilang <b>lebih besar</b> dari penyebut, misalnya <span class="m">{7/3}</span>, nilainya lebih dari 1. Ini disebut <b>pecahan biasa tak wajar</b>.<span class="en">If the numerator is greater than the denominator, like 7/3, its value is more than 1. This is called an improper fraction.</span></p>
+<p>Pecahan seperti ini bisa ditulis sebagai <b>pecahan campuran</b>: bilangan bulat + pecahan. Jadi <span class="m">{7/3} = 2{1/3}</span>, artinya 2 utuh dan <span class="m">{1/3}</span>.<span class="en">It can be written as a mixed number: a whole number + a fraction. So 7/3 = 2 1/3, meaning 2 wholes and 1/3.</span></p>
+<h3>Biasa → campuran</h3><p class="en" style="margin-top:-.6em">Improper → mixed</p>
+<div class="key">Bagi pembilang dengan penyebut. <b>Hasil bagi</b> = bilangan bulat, <b>sisa</b> = pembilang baru, penyebut tetap.<span class="en">Divide the numerator by the denominator. The quotient is the whole number, the remainder is the new numerator, and the denominator stays the same.</span>
+<p style="margin-bottom:0">{17/5} → 17 ÷ 5 = 3 sisa 2 → 3{2/5}</p></div>
+<h3>Campuran → biasa</h3><p class="en" style="margin-top:-.6em">Mixed → improper</p>
+<div class="key">Kalikan bilangan bulat dengan penyebut, lalu tambahkan pembilang. Penyebut tetap.<span class="en">Multiply the whole number by the denominator, then add the numerator. The denominator stays the same.</span>
+<p style="margin-bottom:0">3{2/5} → {3 × 5 + 2/5} = {17/5}</p></div>
+</div>
+<div>
+<div class="fig"><div id="fig2"></div>
+<p class="cap">Tujuh potong pizza berukuran sepertiga = 2 pizza utuh + {1/3} pizza.<span class="en">Seven one-third slices = 2 whole pizzas + 1/3 of a pizza.</span></p></div>
+<div class="tool"><h4>Coba sendiri: pabrik pizza</h4><p class="en" style="margin-top:-6px">Try it: the pizza factory</p>
+<div class="row"><label for="s2d">Dipotong:<span class="en">Cut into:</span></label><select id="s2d"><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option></select></div>
+<div class="row"><label for="s2n">Jumlah potong:<span class="en">Number of slices:</span></label><input type="range" id="s2n" min="1" max="30" value="11"></div>
+<div class="out" id="s2o"></div></div>
+</div>
+</div>
+<h3>Contoh soal</h3><p class="en" style="margin-top:-.6em">Worked examples</p>
+<div class="ex" data-ex="1"></div>
+<div class="ph"><div><h3 style="margin:0">Latihan soal 26–50</h3><span class="en">Practice questions 26–50</span></div><button class="allb" data-all="1">Buka semua solusi</button></div>
+<div class="pl" data-p="1"></div>
+</div></section>
+
+<!-- ============ 3 MENJUMLAHKAN ============ -->
+<section id="jumlah"><div class="wrap">
+<span class="num">3</span>
+<h2>Menjumlahkan pecahan</h2>
+<p class="en" style="font-size:18px">Adding fractions</p>
+<div class="two">
+<div>
+<p>Kita hanya bisa menjumlahkan potongan yang <b>ukurannya sama</b>. Karena itu, penyebutnya harus sama dulu.<span class="en">We can only add pieces of the same size. That's why the denominators must be the same first.</span></p>
+<h3>Penyebut sama</h3><p class="en" style="margin-top:-.6em">Same denominators</p>
+<div class="key">Jumlahkan pembilangnya saja, penyebut tetap.<span class="en">Add only the numerators; the denominator stays the same.</span>
+<p style="margin-bottom:0">{2/7} + {3/7} = {5/7}</p></div>
+<h3>Penyebut berbeda</h3><p class="en" style="margin-top:-.6em">Different denominators</p>
+<ol class="st">
+<li>Cari KPK (Kelipatan Persekutuan Terkecil) dari penyebut-penyebutnya.<span class="en">Find the LCM (Least Common Multiple) of the denominators.</span></li>
+<li>Ubah setiap pecahan menjadi pecahan senilai dengan penyebut KPK.<span class="en">Change each fraction into an equivalent fraction with the LCM as denominator.</span></li>
+<li>Jumlahkan pembilangnya, lalu sederhanakan.<span class="en">Add the numerators, then simplify.</span></li>
+</ol>
+<h3>Pecahan campuran</h3><p class="en" style="margin-top:-.6em">Mixed numbers</p>
+<p>Jumlahkan bilangan bulat dengan bilangan bulat, pecahan dengan pecahan. Jika bagian pecahan lebih dari 1, ubah menjadi campuran dan tambahkan ke bilangan bulat.<span class="en">Add whole numbers with whole numbers, and fractions with fractions. If the fraction part is more than 1, turn it into a mixed number and add it to the whole number.</span></p>
+<div class="key" style="border-color:var(--tea)"><b>Hati-hati!</b> {1/2} + {1/3} <b>bukan</b> {2/5}. Jangan menjumlahkan penyebut.<span class="en">Careful! 1/2 + 1/3 is not 2/5. Never add the denominators.</span></div>
+</div>
+<div>
+<div class="fig"><div id="fig3"></div>
+<p class="cap">{1/2} dan {1/3} dipotong ulang menjadi perenam: {3/6} + {2/6} = {5/6}.<span class="en">1/2 and 1/3 are re-cut into sixths: 3/6 + 2/6 = 5/6.</span></p></div>
+<div class="tool"><h4>Coba sendiri: penjumlah visual</h4><p class="en" style="margin-top:-6px">Try it: the visual adder</p>
+<div class="row"><input type="number" id="s3a" value="1" min="0" max="12" aria-label="pembilang 1"> / <input type="number" id="s3b" value="4" min="1" max="12" aria-label="penyebut 1"> <b>+</b> <input type="number" id="s3c" value="2" min="0" max="12" aria-label="pembilang 2"> / <input type="number" id="s3d" value="3" min="1" max="12" aria-label="penyebut 2"></div>
+<div class="out" id="s3o"></div></div>
+</div>
+</div>
+<h3>Contoh soal</h3><p class="en" style="margin-top:-.6em">Worked examples</p>
+<div class="ex" data-ex="2"></div>
+<div class="ph"><div><h3 style="margin:0">Latihan soal 51–75</h3><span class="en">Practice questions 51–75</span></div><button class="allb" data-all="2">Buka semua solusi</button></div>
+<div class="pl" data-p="2"></div>
+</div></section>
+
+<!-- ============ 4 MENGURANGI ============ -->
+<section id="kurang"><div class="wrap">
+<span class="num">4</span>
+<h2>Mengurangi pecahan</h2>
+<p class="en" style="font-size:18px">Subtracting fractions</p>
+<div class="two">
+<div>
+<p>Pengurangan pecahan memakai aturan yang sama dengan penjumlahan: <b>samakan penyebut dulu</b>, lalu kurangkan pembilangnya.<span class="en">Subtracting fractions uses the same rule as adding: make the denominators the same first, then subtract the numerators.</span></p>
+<div class="key">{5/6} − {1/4} = {10/12} − {3/12} = {7/12}<span class="en">KPK(6, 4) = 12, so both fractions become twelfths.</span></div>
+<h3>Pecahan campuran dan "meminjam"</h3><p class="en" style="margin-top:-.6em">Mixed numbers and "borrowing"</p>
+<p>Jika pecahan yang dikurangi lebih kecil, <b>pinjam 1</b> dari bilangan bulat. Ingat, 1 = {4/4} = {5/5} = …<span class="en">If the first fraction is smaller, borrow 1 from the whole number. Remember, 1 = 4/4 = 5/5 = …</span></p>
+<div class="key">3{1/4} − 1{3/4} → 2{5/4} − 1{3/4} = 1{2/4} = 1{1/2}<span class="en">3 1/4 becomes 2 5/4 by borrowing 1 = 4/4.</span></div>
+<p><b>Cara lain:</b> ubah semua menjadi pecahan biasa, lalu kurangkan. Cara ini selalu berhasil.<span class="en">Another way: change everything into improper fractions, then subtract. This method always works.</span></p>
+<p>3{1/4} − 1{3/4} = {13/4} − {7/4} = {6/4} = 1{1/2}</p>
+</div>
+<div>
+<div class="fig"><div id="fig4"></div>
+<p class="cap">Cokelat {3/4} batang, dimakan {1/3} batang. Potong ulang menjadi perduabelas: {9/12} − {4/12} = {5/12}.<span class="en">3/4 of a chocolate bar, 1/3 of a bar eaten. Re-cut into twelfths: 9/12 − 4/12 = 5/12.</span></p></div>
+<div class="tool"><h4>Coba sendiri: pengurang visual</h4><p class="en" style="margin-top:-6px">Try it: the visual subtractor</p>
+<div class="row"><input type="number" id="s4a" value="5" min="0" max="12" aria-label="pembilang 1"> / <input type="number" id="s4b" value="6" min="1" max="12" aria-label="penyebut 1"> <b>−</b> <input type="number" id="s4c" value="1" min="0" max="12" aria-label="pembilang 2"> / <input type="number" id="s4d" value="4" min="1" max="12" aria-label="penyebut 2"></div>
+<div class="out" id="s4o"></div></div>
+</div>
+</div>
+<h3>Contoh soal</h3><p class="en" style="margin-top:-.6em">Worked examples</p>
+<div class="ex" data-ex="3"></div>
+<div class="ph"><div><h3 style="margin:0">Latihan soal 76–100</h3><span class="en">Practice questions 76–100</span></div><button class="allb" data-all="3">Buka semua solusi</button></div>
+<div class="pl" data-p="3"></div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding:28px 0;text-align:center;font-weight:700}
+footer .en{color:inherit;opacity:.75}
+</style>
+<footer><div class="wrap">Kerja bagus! Ingat: samakan penyebut, lalu sederhanakan.<span class="en">Great work! Remember: make the denominators equal, then simplify.</span><p style="margin-top:10px;font-size:14px">Math Tutoring by Deni</p></div></footer>
+
+<style>
+.md{position:fixed;inset:0;z-index:20;background:#0d0b18cc;display:grid;place-items:center;padding:16px}
+.md[hidden]{display:none}
+.mc{background:var(--bg);color:var(--ink);border-radius:24px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:26px 24px;border-top:10px solid var(--sun)}
+.mc h2{font-size:32px}
+.rl{list-style:none;padding:0;margin:16px 0;display:grid;gap:12px}
+.rl li{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px}
+.rl svg{flex:none;width:48px;height:48px}
+.go{width:100%;border:0;border-radius:14px;background:var(--tom);color:#fff;font-weight:800;padding:14px;min-height:48px}
+</style>
+<div class="md" id="rules" role="dialog" aria-modal="true" aria-labelledby="rt">
+<div class="mc">
+<h2 id="rt">Aturan kelas</h2>
+<span class="en" style="margin-top:-8px">Class rules</span>
+<p>Sebelum mulai, mari sepakati tiga aturan ini agar kelas berjalan nyaman.<span class="en">Before we start, let's agree on these three rules so the class runs smoothly.</span></p>
+<ol class="rl">
+<li><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#ffc93c"/><path d="M12 16h18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-6 5v-5h-3a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" fill="#1d1a33"/><path d="M24 22h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v4l-4-4h-5z" fill="#e8413c"/></svg><div><b>1. Berbicara secara bergantian.</b><span class="en">1. Take turns when speaking.</span></div></li>
+<li><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#4fd1c5"/><rect x="14" y="11" width="16" height="27" rx="2" fill="#1d1a33"/><circle cx="26" cy="25" r="1.8" fill="#ffc93c"/><path d="M30 24h8m-3-3 3 3-3 3" stroke="#1d1a33" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><b>2. Meminta izin jika ingin meninggalkan kelas.</b><span class="en">2. Ask for permission if you want to leave the class.</span></div></li>
+<li><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#e8413c"/><rect x="9" y="17" width="20" height="15" rx="3" fill="#fff"/><path d="M29 22l7-4v13l-7-4z" fill="#fff"/><rect x="33" y="8" width="6" height="10" rx="3" fill="#ffc93c"/></svg><div><b>3. Menyalakan kamera dan mikrofon jika diperlukan.</b><span class="en">3. Turn on your camera and microphone when needed.</span></div></li>
+</ol>
+<button class="go" id="closeRules">Saya mengerti, ayo mulai! <span class="en" style="color:#fff;display:inline">I understand, let's start!</span></button>
+</div></div>
+
+<script>
+{
+// ---------- helpers ----------
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const C={a:'#137b7b',b:'#e8413c',c:'#ffc93c',k:'#1d1a33'};
+function bar(n,d,col=C.a,w=300,h=30,cut=0){
+  // cut: optional finer divisions (lines)
+  let s=`<svg viewBox="0 0 ${w+4} ${h+4}" width="${w+4}" height="${h+4}"><g transform="translate(2 2)"><rect width="${w}" height="${h}" fill="#fff" stroke="${C.k}" stroke-width="2"/>`;
+  const cw=w/d;
+  s+=`<rect width="${cw*Math.min(n,d)}" height="${h}" fill="${col}"/>`;
+  if(cut&&cut>d){for(let i=1;i<cut;i++)s+=`<line x1="${w/cut*i}" y1="0" x2="${w/cut*i}" y2="${h}" stroke="#ffffffaa" stroke-width="1.5"/>`}
+  for(let i=1;i<d;i++)s+=`<line x1="${cw*i}" y1="0" x2="${cw*i}" y2="${h}" stroke="${C.k}" stroke-width="2"/>`;
+  return s+'</g></svg>';
+}
+function multiBar(parts,d,w=300,h=30){ // parts:[[count,color],...]
+  let s=`<svg viewBox="0 0 ${w+4} ${h+4}" width="${w+4}" height="${h+4}"><g transform="translate(2 2)"><rect width="${w}" height="${h}" fill="#fff" stroke="${C.k}" stroke-width="2"/>`;
+  const cw=w/d;let x=0;
+  for(const [c,col] of parts){s+=`<rect x="${x}" width="${cw*c}" height="${h}" fill="${col}"/>`;x+=cw*c}
+  for(let i=1;i<d;i++)s+=`<line x1="${cw*i}" y1="0" x2="${cw*i}" y2="${h}" stroke="${C.k}" stroke-width="${d>24?1:2}"/>`;
+  return s+'</g></svg>';
+}
+function pies(n,d,r=34){
+  const k=Math.max(1,Math.ceil(n/d)),g=8,W=k*(2*r+g);
+  let s=`<svg viewBox="0 0 ${W} ${2*r+4}" width="${W}" height="${2*r+4}">`;
+  for(let p=0;p<k;p++){
+    const cx=p*(2*r+g)+r,cy=r+2;
+    s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff3cf" stroke="#c98a2a" stroke-width="2"/>`;
+    for(let i=0;i<d;i++){
+      const idx=p*d+i,a1=-Math.PI/2+2*Math.PI*i/d,a2=a1+2*Math.PI/d;
+      const x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+      if(idx<n){ if(d===1)s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.b}"/>`; else s+=`<path d="M${cx} ${cy}L${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${C.b}" stroke="#fff" stroke-width="2"/>`;}
+      if(d>1)s+=`<line x1="${cx}" y1="${cy}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#c98a2a" stroke-width="1.5"/>`;
+    }
+  }
+  return s+'</svg>';
+}
+// fraction markup: 2{1/3} or {a/b}; @bar(n,d) ; @pies(n,d)
+function M(t){
+  return String(t)
+   .replace(/@bar\((\d+),(\d+)\)/g,(m,n,d)=>bar(+n,+d,C.a,260,28))
+   .replace(/@pies\((\d+),(\d+)\)/g,(m,n,d)=>pies(+n,+d,28))
+   .replace(/([\d□]+)?\{([^{}\/]+)\/([^{}\/]+)\}/g,(m,w,a,b)=>(w?`<span class="mx">${w}</span>`:'')+`<span class="fr"><span>${a.trim()}</span><span>${b.trim()}</span></span>`);
+}
+const bi=(x)=>Array.isArray(x)?`${M(x[0])}<span class="en">${M(x[1])}</span>`:M(x);
+const fr=(a,b)=>`{${a}/${b}}`;
+function mixed(n,d){const g=gcd(n,d);n/=g;d/=g;if(d===1)return ''+n;if(n<d)return fr(n,d);return Math.floor(n/d)+fr(n%d,d)}
+
+// ---------- static figures ----------
+document.querySelectorAll('.m, .key, .cap, .hero p, ol.st li, section p').forEach(e=>{if(!e.closest('.tool'))e.innerHTML=M(e.innerHTML)});
+document.getElementById('fig1').innerHTML=bar(6,8,C.a,300,34)+'<div style="height:8px"></div>'+bar(3,4,C.a,300,34,8);
+document.getElementById('fig2').innerHTML=pies(7,3,46)+'<p style="font-weight:800;margin:6px 0 0">'+M('{7/3} = 2{1/3}')+'</p>';
+document.getElementById('fig3').innerHTML=bar(1,2,C.a,300,30,6)+'<div style="height:6px"></div>'+bar(1,3,C.b,300,30,6)+'<div style="height:10px"></div>'+multiBar([[3,C.a],[2,C.b]],6);
+document.getElementById('fig4').innerHTML=multiBar([[5,'#8a4b2a'],[4,'#d9b8a0']],12)+'<p class="cap" style="margin:4px 0 0">'+M('Cokelat tua = sisa {5/12}, cokelat muda = dimakan {4/12}')+'<span class="en">Dark = 5/12 left, light = 4/12 eaten</span></p>';
+
+// ---------- tools ----------
+const $=id=>document.getElementById(id);
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(+v||0)));
+function t1(){const a=clamp($('s1a').value,1,99),b=clamp($('s1b').value,1,99),g=gcd(a,b);
+  let h=bar(Math.min(a,b),b,C.a,300,28)+`<p>FPB(${a}, ${b}) = ${g}<span class="en">GCF(${a}, ${b}) = ${g}</span></p>`;
+  if(a>b)h=`<p>${M(fr(a,b))}</p><p>FPB(${a}, ${b}) = ${g}<span class="en">GCF(${a}, ${b}) = ${g}</span></p>`;
+  h+=g===1?`<p>${M(fr(a,b))} sudah paling sederhana.<span class="en">It is already in simplest form.</span></p>`
+          :`<p>${M(`{${a} ÷ ${g}/${b} ÷ ${g}} = `+fr(a/g,b/g))}</p>`+(a<=b?bar(a/g,b/g,C.b,300,28):'');
+  $('s1o').innerHTML=h}
+function t2(){const d=+$('s2d').value,n=+$('s2n').value,w=Math.floor(n/d),r=n%d;
+  let f=r?(w?w+fr(r,d):fr(r,d)):''+w;
+  let h=pies(n,d,26)+`<p>${n} potong berukuran ${M(fr(1,d))} = ${M(fr(n,d))} = ${M(f)}<span class="en">${n} slices of size 1/${d}</span></p>`;
+  if(r&&gcd(r,d)>1)h+=`<p>Disederhanakan: ${M(mixed(n,d))}<span class="en">Simplified</span></p>`;
+  $('s2o').innerHTML=h}
+function t34(o,sign){const a=clamp($(o+'a').value,0,12),b=clamp($(o+'b').value,1,12),c=clamp($(o+'c').value,0,12),d=clamp($(o+'d').value,1,12);
+  const L=lcm(b,d),A=a*L/b,B=c*L/d,R=sign>0?A+B:A-B;
+  let h=`<p>KPK(${b}, ${d}) = ${L}<span class="en">LCM(${b}, ${d}) = ${L}</span></p>`;
+  h+=`<p>${M(fr(a,b)+(sign>0?' + ':' − ')+fr(c,d)+' = '+fr(A,L)+(sign>0?' + ':' − ')+fr(B,L)+' = '+fr(R,L))}</p>`;
+  if(a>b||c>d){h+=`<p class="cap">Gambar hanya untuk pecahan kurang dari atau sama dengan 1.<span class="en">Pictures are shown only for fractions up to 1.</span></p>`}
+  else if(sign>0){h+=multiBar([[A,C.a]],L)+multiBar([[B,C.b]],L);
+    if(R<=L)h+=multiBar([[A,C.a],[B,C.b]],L);else h+=multiBar([[L,C.a]],L)+multiBar([[R-L,C.b]],L)}
+  else{ if(R>=0)h+=multiBar([[A,C.a]],L)+multiBar([[R,C.a],[B,'#f3a19e']],L);}
+  if(R<0)h+=`<p>Hasil negatif: ${M('−'+mixed(-R,L))}<span class="en">Negative result</span></p>`;
+  else h+=`<p>Hasil: ${M(mixed(R,L))}<span class="en">Result</span></p>`;
+  $(o+'o').innerHTML=h}
+['s1a','s1b'].forEach(i=>$(i).addEventListener('input',t1));
+['s2d','s2n'].forEach(i=>$(i).addEventListener('input',t2));
+['s3a','s3b','s3c','s3d'].forEach(i=>$(i).addEventListener('input',()=>t34('s3',1)));
+['s4a','s4b','s4c','s4d'].forEach(i=>$(i).addEventListener('input',()=>t34('s4',-1)));
+t1();t2();t34('s3',1);t34('s4',-1);
+
+// ---------- worked examples ----------
+const EX=[
+[ {q:["Sederhanakan {18/24}.","Simplify 18/24."],s:[["Faktor 18: 1, 2, 3, 6, 9, 18. Faktor 24: 1, 2, 3, 4, 6, 8, 12, 24.","Factors of 18: 1, 2, 3, 6, 9, 18. Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24."],["Faktor persekutuan terbesar adalah 6, jadi FPB = 6.","The greatest common factor is 6, so GCF = 6."],"{18 ÷ 6/24 ÷ 6} = {3/4}"],a:"{3/4}"},
+  {q:["Sederhanakan {56/70} dengan membagi bertahap.","Simplify 56/70 by dividing step by step."],s:[["Keduanya genap, bagi dengan 2:","Both are even, divide by 2:"],"{56/70} = {28/35}",["28 dan 35 sama-sama kelipatan 7, bagi dengan 7:","28 and 35 are both multiples of 7, divide by 7:"],"{28/35} = {4/5}",["FPB(4, 5) = 1, jadi sudah paling sederhana.","GCF(4, 5) = 1, so it is in simplest form."]],a:"{4/5}"} ],
+[ {q:["Ubah {23/4} menjadi pecahan campuran.","Change 23/4 into a mixed number."],s:["23 ÷ 4 = 5 sisa 3",["Hasil bagi 5 menjadi bilangan bulat, sisa 3 menjadi pembilang, penyebut tetap 4.","The quotient 5 is the whole number, the remainder 3 is the numerator, the denominator stays 4."]],a:"5{3/4}"},
+  {q:["Ubah 3{2/7} menjadi pecahan biasa.","Change 3 2/7 into an improper fraction."],s:["3 × 7 = 21","21 + 2 = 23",["Penyebut tetap 7.","The denominator stays 7."]],a:"{23/7}"} ],
+[ {q:["Hitung {2/5} + {1/3}.","Calculate 2/5 + 1/3."],s:["KPK(5, 3) = 15","{2/5} = {6/15}, {1/3} = {5/15}","{6/15} + {5/15} = {11/15}"],a:"{11/15}"},
+  {q:["Hitung 2{3/4} + 1{5/6}.","Calculate 2 3/4 + 1 5/6."],s:[["Bilangan bulat: 2 + 1 = 3","Whole numbers: 2 + 1 = 3"],["Pecahan: KPK(4, 6) = 12, maka {3/4} + {5/6} = {9/12} + {10/12} = {19/12} = 1{7/12}","Fractions: LCM(4, 6) = 12, so 3/4 + 5/6 = 9/12 + 10/12 = 19/12 = 1 7/12"],"3 + 1{7/12} = 4{7/12}"],a:"4{7/12}"} ],
+[ {q:["Hitung {5/6} − {2/9}.","Calculate 5/6 − 2/9."],s:["KPK(6, 9) = 18","{5/6} = {15/18}, {2/9} = {4/18}","{15/18} − {4/18} = {11/18}"],a:"{11/18}"},
+  {q:["Hitung 4{1/5} − 1{2/3}.","Calculate 4 1/5 − 1 2/3."],s:[["Samakan penyebut, KPK(5, 3) = 15: 4{3/15} − 1{10/15}","Make the denominators equal, LCM(5, 3) = 15: 4 3/15 − 1 10/15"],["{3/15} lebih kecil dari {10/15}, jadi pinjam 1 = {15/15}: 4{3/15} = 3{18/15}","3/15 is smaller than 10/15, so borrow 1 = 15/15: 4 3/15 = 3 18/15"],"3{18/15} − 1{10/15} = 2{8/15}"],a:"2{8/15}"} ]
+];
+document.querySelectorAll('[data-ex]').forEach(el=>{
+  el.innerHTML=EX[+el.dataset.ex].map((e,i)=>`<div class="exc"><b>Contoh ${i+1}</b><span class="en">Example ${i+1}</span><p>${bi(e.q)}</p><ol>${e.s.map(x=>`<li>${bi(x)}</li>`).join('')}</ol><span class="ans">Jawaban: ${M(e.a)}</span></div>`).join('')});
+
+// ---------- 100 practice questions ----------
+// ---------- 50 practice questions (simple, same pattern) ----------
+const F=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;if(d===1)return ''+n;if(n>d)return Math.floor(n/d)+fr(n%d,d);return fr(n,d)};
+function simp(a,b){const g=gcd(a,b);return {q:[`Sederhanakan ${fr(a,b)}.`,`Simplify ${fr(a,b)}.`],s:[[`FPB(${a}, ${b}) = ${g}`,`GCF(${a}, ${b}) = ${g}`],[`Bagi pembilang dan penyebut dengan ${g}:`,`Divide the numerator and denominator by ${g}:`],`{${a} ÷ ${g}/${b} ÷ ${g}} = ${fr(a/g,b/g)}`],a:fr(a/g,b/g)}}
+function toMix(n,d){const q=Math.floor(n/d),r=n%d;return {q:[`Ubah ${fr(n,d)} menjadi pecahan campuran.`,`Change ${fr(n,d)} into a mixed number.`],s:[`${n} ÷ ${d} = ${q} sisa ${r}`,[`Hasil bagi ${q} menjadi bilangan bulat, sisa ${r} menjadi pembilang, penyebut tetap ${d}.`,`The quotient ${q} is the whole number, the remainder ${r} is the numerator, the denominator stays ${d}.`]],a:q+fr(r,d)}}
+function toImp(w,n,d){return {q:[`Ubah ${w}${fr(n,d)} menjadi pecahan biasa.`,`Change ${w}${fr(n,d)} into an improper fraction.`],s:[[`Kalikan bilangan bulat dengan penyebut: ${w} × ${d} = ${w*d}`,`Multiply the whole number by the denominator: ${w} × ${d} = ${w*d}`],[`Tambahkan pembilang: ${w*d} + ${n} = ${w*d+n}`,`Add the numerator: ${w*d} + ${n} = ${w*d+n}`],[`Penyebut tetap ${d}.`,`The denominator stays ${d}.`]],a:fr(w*d+n,d)}}
+function op(a,b,c,d,sg){const o=sg>0?' + ':' − ',w=sg>0?['Hitung','Calculate']:['Hitung','Calculate'];const L=lcm(b,d),A=a*L/b,B=c*L/d,R=sg>0?A+B:A-B;const s=[];
+  if(b===d)s.push([`Penyebut sudah sama, ${sg>0?'jumlahkan':'kurangkan'} pembilangnya: ${a}${o}${c} = ${R}`,`The denominators are already the same, ${sg>0?'add':'subtract'} the numerators: ${a}${o}${c} = ${R}`]);
+  else{s.push([`Penyebut berbeda. KPK(${b}, ${d}) = ${L}`,`Different denominators. LCM(${b}, ${d}) = ${L}`]);s.push([`Ubah pecahan: ${fr(a,b)} = ${fr(A,L)}, ${fr(c,d)} = ${fr(B,L)}`,`Change the fractions: ${fr(a,b)} = ${fr(A,L)}, ${fr(c,d)} = ${fr(B,L)}`]);s.push(fr(A,L)+o+fr(B,L)+' = '+fr(R,L))}
+  const ans=F(R,L);if(ans!==fr(R,L))s.push([`Sederhanakan: ${fr(R,L)} = ${ans}`,`Simplify: ${fr(R,L)} = ${ans}`]);
+  return {q:[`${w[0]} ${fr(a,b)}${o}${fr(c,d)}.`,`${w[1]} ${fr(a,b)}${o}${fr(c,d)}.`],s,a:ans}}
+function opM(w1,a,w2,c,d,sg){const o=sg>0?' + ':' − ',W=sg>0?w1+w2:w1-w2,N=sg>0?a+c:a-c;const s=[[`Bilangan bulat: ${w1}${o}${w2} = ${W}`,`Whole numbers: ${w1}${o}${w2} = ${W}`],[`Pecahan: ${fr(a,d)}${o}${fr(c,d)} = ${fr(N,d)}`,`Fractions: ${fr(a,d)}${o}${fr(c,d)} = ${fr(N,d)}`]];
+  const g=gcd(N,d);let ans=W+fr(N/g,d/g);if(g>1)s.push([`Sederhanakan: ${W}${fr(N,d)} = ${ans}`,`Simplify: ${W}${fr(N,d)} = ${ans}`]);
+  return {q:[`Hitung ${w1}${fr(a,d)}${o}${w2}${fr(c,d)}.`,`Calculate ${w1}${fr(a,d)}${o}${w2}${fr(c,d)}.`],s,a:ans}}
+const P=[
+ [[2,4],[3,6],[4,8],[5,10],[6,9],[4,12],[6,8],[8,10],[9,12],[10,15],[12,16],[14,21],[15,20]].map(x=>simp(...x)),
+ [...[[5,2],[7,3],[9,4],[11,5],[13,4],[17,6]].map(x=>toMix(...x)),...[[1,1,2],[2,1,3],[1,3,4],[3,1,2],[2,2,5],[4,1,3]].map(x=>toImp(...x))],
+ [...[[1,5,2,5],[2,7,3,7],[1,8,3,8],[3,10,5,10],[1,2,1,4],[1,3,1,6],[1,2,1,3],[1,4,1,3],[2,5,1,2],[1,6,1,2]].map(x=>op(...x,1)),...[[1,1,2,1,4],[2,1,1,1,3],[1,2,2,1,5]].map(x=>opM(...x,1))],
+ [...[[4,5,1,5],[5,7,2,7],[7,8,3,8],[5,6,1,6],[1,2,1,4],[2,3,1,6],[3,4,1,3],[1,2,1,3],[5,6,1,2]].map(x=>op(...x,-1)),...[[3,3,1,1,4],[4,2,2,1,3],[5,5,2,1,6]].map(x=>opM(...x,-1))]
+];
+let off=0;
+document.querySelectorAll('[data-p]').forEach(el=>{const k=+el.dataset.p,st=off;off+=P[k].length;
+  const h=el.previousElementSibling.querySelector('h3'),he=el.previousElementSibling.querySelector('.en');
+  h.textContent=`Latihan soal ${st+1}–${off}`;he.textContent=`Practice questions ${st+1}–${off}`;
+  el.innerHTML=P[k].map((p,i)=>`<article class="q"><div class="qh"><span class="qn">${st+i+1}</span></div><div>${bi(p.q)}</div><details><summary>Lihat solusi<span class="en">Show solution</span></summary><ol>${p.s.map(x=>`<li>${bi(x)}</li>`).join('')}</ol><span class="ans">Jawaban: ${M(p.a)}</span></details></article>`).join('')});
+document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',()=>{const ds=document.querySelectorAll(`[data-p="${b.dataset.all}"] details`),open=![...ds].every(d=>d.open);ds.forEach(d=>d.open=open);b.textContent=open?'Tutup semua solusi':'Buka semua solusi'}));
+
+// ---------- translation toggle ----------
+const tg=$('tgEn');
+function setEn(on){document.body.classList.toggle('noen',!on);tg.textContent=on?'EN: aktif':'EN: nonaktif';tg.setAttribute('aria-pressed',on);try{localStorage.setItem('pecahanEn',on?'1':'0')}catch(e){}}
+let start=true;try{start=localStorage.getItem('pecahanEn')!=='0'}catch(e){}
+setEn(start);tg.addEventListener('click',()=>setEn(document.body.classList.contains('noen')));
+
+// ---------- rules modal ----------
+const md=$('rules');
+$('closeRules').addEventListener('click',()=>{md.hidden=true});
+$('openRules').addEventListener('click',()=>{md.hidden=false;$('closeRules').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')md.hidden=true});
+$('closeRules').focus();
+}
+</script>
+</body>
+</html>
