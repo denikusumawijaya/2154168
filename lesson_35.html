@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit Test: Perkalian, Pembagian, Kelipatan, Faktor, FPB, KPK, dan Pecahan</title>
+<meta name="claude:search" content="Materi pelajaran matematika interaktif untuk latihan unit test tentang perkalian dan pembagian bilangan bulat, kelipatan, faktor, FPB, KPK, dan pecahan. Setiap unit berisi teori singkat, dua contoh soal dengan solusi, dan sepuluh latihan dengan kolom jawaban yang bisa dicek serta solusi yang bisa dibuka. Diawali aturan kelas daring dan papan skor kemajuan. Mirip lembar kerja atau modul latihan soal.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#17213a,#e8ecf5);--mut:light-dark(#55607a,#a8b2c7);--deep:#14306b;--sun:#ffc93c;--acc:#f0582a;--card:light-dark(#f4f6fb,#18223a);--line:light-dark(#dde3ef,#2a3654);--ok:light-dark(#0f7b4f,#4fd39a);--bad:light-dark(#c43a1d,#ff8a6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.9em}
+.katex{font-size:1.07em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-family:Lexend,system-ui,sans-serif;font-weight:800;font-size:clamp(20px,3vw,30px);background:#1f448f;color:#fff;box-shadow:0 4px 0 #0b1f4a}
+.tile small{display:block;font-size:12px;font-weight:500;opacity:.85;text-align:center}
+.tile.y{background:var(--sun);color:#14306b;box-shadow:0 4px 0 #c99312}.tile.o{background:var(--acc);box-shadow:0 4px 0 #a8361a}.tile.w{background:#fff;color:#14306b;box-shadow:0 4px 0 #b8c4de}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.tiles{max-width:380px}}
+</style>
+<header class="hero"><div class="wrap">
+<h1>Unit Test: Perkalian, Pembagian, Kelipatan, Faktor, FPB, KPK, dan Pecahan</h1>
+<div class="tiles" aria-hidden="true">
+<div class="tile">−8×7</div><div class="tile y">÷</div><div class="tile w"><div>12<small>faktor 36?</small></div></div>
+<div class="tile o"><div>6<small>FPB 18 &amp; 30</small></div></div><div class="tile w">¾</div><div class="tile"><div>24<small>KPK 8 &amp; 12</small></div></div>
+</div></div></header>
+
+<style>
+nav.units{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.units .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.units a{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;min-height:44px}
+nav.units a:hover,nav.units a:focus-visible{border-color:var(--acc);outline:none}
+nav.units .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;font-size:13px}
+</style>
+<nav class="units" aria-label="Daftar unit"><div class="wrap"><a href="#aturan"><span class="n">★</span>Aturan</a><a href="#perkalian"><span class="n">1</span>Perkalian</a><a href="#pembagian"><span class="n">2</span>Pembagian</a><a href="#kelipatan"><span class="n">3</span>Kelipatan</a><a href="#faktor"><span class="n">4</span>Faktor</a><a href="#fpb"><span class="n">5</span>FPB</a><a href="#kpk"><span class="n">6</span>KPK</a><a href="#pecahan"><span class="n">7</span>Pecahan</a></div></nav>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding-top:34px}
+.rules{background:var(--sun);color:#14306b;border-radius:20px;padding:24px}
+.rules h2{font-size:26px;margin-bottom:14px}
+.rules ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.rules li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;font-weight:700}
+.rules li b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#14306b;color:#fff;font-family:Lexend}
+.prog{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card)}
+.prog h2{font-size:26px}.big{font-family:Lexend,system-ui,sans-serif;font-weight:800;font-size:44px;color:var(--acc);margin:6px 0 10px}.big small{font-size:18px;color:var(--mut);font-weight:500}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+.bar a{color:var(--ink);font-weight:700;text-decoration:none}
+.track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.fill{height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .3s}
+.bar span{text-align:end;color:var(--mut)}
+.reset{margin-top:12px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+@media(max-width:760px){.top{grid-template-columns:1fr}}
+</style>
+<div class="wrap top" id="aturan">
+<div class="rules"><h2>Aturan kelas</h2><ol>
+<li><b>1</b>Berbicara secara bergantian</li>
+<li><b>2</b>Meminta izin jika ingin meninggalkan kelas</li>
+<li><b>3</b>Menyalakan kamera dan mikrofon jika diperlukan</li>
+</ol></div>
+<div class="prog"><h2>Skor latihan</h2><div class="big"><span id="total">0</span><small> / 70 benar</small></div><div class="bar"><a href="#perkalian">Perkalian</a><div class="track"><div class="fill" id="bar-perkalian"></div></div><span id="bt-perkalian">0/10</span></div><div class="bar"><a href="#pembagian">Pembagian</a><div class="track"><div class="fill" id="bar-pembagian"></div></div><span id="bt-pembagian">0/10</span></div><div class="bar"><a href="#kelipatan">Kelipatan</a><div class="track"><div class="fill" id="bar-kelipatan"></div></div><span id="bt-kelipatan">0/10</span></div><div class="bar"><a href="#faktor">Faktor</a><div class="track"><div class="fill" id="bar-faktor"></div></div><span id="bt-faktor">0/10</span></div><div class="bar"><a href="#fpb">FPB</a><div class="track"><div class="fill" id="bar-fpb"></div></div><span id="bt-fpb">0/10</span></div><div class="bar"><a href="#kpk">KPK</a><div class="track"><div class="fill" id="bar-kpk"></div></div><span id="bt-kpk">0/10</span></div><div class="bar"><a href="#pecahan">Pecahan</a><div class="track"><div class="fill" id="bar-pecahan"></div></div><span id="bt-pecahan">0/10</span></div>
+<button class="reset" id="reset" type="button">Ulangi semua latihan</button></div>
+</div>
+
+<style>
+.unit{padding-top:44px}
+.uhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-bottom:4px solid var(--deep);padding-bottom:12px;margin-bottom:20px}
+:root[data-theme=dark] .uhead{border-color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .uhead{border-color:var(--sun)}}
+.badge{background:var(--acc);color:#fff;font-weight:800;border-radius:8px;padding:4px 10px;font-size:14px}
+.uhead h2{font-size:clamp(28px,4vw,40px);flex:1}
+.uscore{font-weight:700;color:var(--mut)}.uscore .sc{color:var(--acc);font-family:Lexend,system-ui,sans-serif;font-size:22px}
+.unit h3{font-size:21px;margin:26px 0 12px}
+.theory{background:var(--card);border-radius:18px;padding:18px 22px}
+.theory h3{margin-top:0}.theory ul{margin:0;padding-left:20px}.theory li{margin:6px 0}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.ex-card{border:2px solid var(--deep);border-radius:18px;padding:16px 18px}
+:root[data-theme=dark] .ex-card{border-color:#3d5da8}
+.ex-h{font-family:Lexend,system-ui,sans-serif;font-weight:700;color:var(--acc)}
+.ex-card .q{margin:6px 0 10px;font-weight:600}
+.sol{background:var(--card);border-left:4px solid var(--sun);border-radius:10px;padding:10px 14px}
+.sol-h{font-weight:800;font-size:14px;color:var(--mut)}
+.tip{color:var(--mut);margin:-4px 0 12px;font-size:15px}
+.items{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.item{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.item.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}.item.no{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.qrow{display:flex;gap:12px}.qrow .q{flex:1}
+.num{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:800;font-size:14px;margin-top:1px}
+.ans{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px 42px}
+.ans label{font-size:14px;color:var(--mut);font-weight:700}
+.ans input{font:inherit;font-size:16px;width:9.5em;padding:8px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ans input:focus-visible,.chk:focus-visible,summary:focus-visible,.reset:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.chk{font:inherit;font-weight:800;min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}
+.fb{font-weight:700;font-size:15px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+details{margin-left:42px}
+summary{cursor:pointer;font-weight:700;color:var(--deep);padding:8px 0;min-height:44px;display:flex;align-items:center;width:max-content}
+:root[data-theme=dark] summary{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) summary{color:var(--sun)}:root:not([data-theme=light]) .ex-card{border-color:#3d5da8}}
+@media(max-width:520px){.ans,details{margin-left:0}}
+footer{margin-top:56px;padding:26px 0;background:var(--deep);color:#fff;font-size:15px}
+</style>
+<main class="wrap">
+
+<section class="unit" id="perkalian">
+ <div class="uhead"><span class="badge">Unit 1</span><h2>Perkalian</h2><div class="uscore"><span class="sc" data-unit="perkalian">0</span>/10 benar</div></div>
+ <div class="theory"><h3>Teori singkat</h3>
+<ul>
+<li><b>Aturan tanda:</b> \((+)\times(+)=(+)\), \((-)\times(-)=(+)\), \((+)\times(-)=(-)\), \((-)\times(+)=(-)\).</li>
+<li>Jika ada banyak faktor negatif: <b>genap</b> → hasil positif, <b>ganjil</b> → hasil negatif.</li>
+<li><b>Komutatif:</b> \(a\times b=b\times a\). <b>Asosiatif:</b> \((a\times b)\times c=a\times(b\times c)\).</li>
+<li><b>Distributif:</b> \(a\times(b\pm c)=a\times b\pm a\times c\). Berguna untuk hitung cepat, misalnya \(99\times 37=(100-1)\times 37\).</li>
+</ul></div>
+ <h3>Contoh soal</h3>
+ <div class="exgrid">
+<div class="ex-card"><div class="ex-h">Contoh 1</div><p class="q">Hitung \((-12)\times 15\times(-5)\).</p>
+<div class="sol open"><div class="sol-h">Solusi</div>Ada dua faktor negatif (genap), jadi hasilnya positif. Kelompokkan agar mudah:
+\[\begin{aligned}(-12)\times 15\times(-5)&=(-12)\times\big(15\times(-5)\big)\\&=(-12)\times(-75)\\&=900\end{aligned}\]
+<b>Jawaban: \(900\)</b></div></div>
+<div class="ex-card"><div class="ex-h">Contoh 2</div><p class="q">Hitung \(99\times 37\) dengan sifat distributif.</p>
+<div class="sol open"><div class="sol-h">Solusi</div>\[\begin{aligned}99\times 37&=(100-1)\times 37\\&=3700-37\\&=3663\end{aligned}\]
+<b>Jawaban: \(3663\)</b></div></div></div>
+ <h3>Latihan</h3><p class="tip">Ketik jawaban berupa bilangan bulat, contoh <code>-56</code>.</p>
+ <ol class="items">
+<li class="item" data-ans="-56">
+ <div class="qrow"><span class="num">1</span><div class="q">\((-8)\times 7=\dots\)</div></div>
+ <div class="ans"><label for="in-perkalian-1">Jawaban</label><input id="in-perkalian-1" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Tanda berbeda → negatif. \[(-8)\times 7=-56\]</div></details>
+</li>
+<li class="item" data-ans="117">
+ <div class="qrow"><span class="num">2</span><div class="q">\((-9)\times(-13)=\dots\)</div></div>
+ <div class="ans"><label for="in-perkalian-2">Jawaban</label><input id="in-perkalian-2" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Tanda sama → positif. \[(-9)\times(-13)=117\]</div></details>
+</li>
+<li class="item" data-ans="120">
+ <div class="qrow"><span class="num">3</span><div class="q">\((-4)\times 5\times(-6)=\dots\)</div></div>
+ <div class="ans"><label for="in-perkalian-3">Jawaban</label><input id="in-perkalian-3" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[(-4)\times 5=-20,\quad (-20)\times(-6)=120\]</div></details>
+</li>
+<li class="item" data-ans="-32">
+ <div class="qrow"><span class="num">4</span><div class="q">\((-2)^5=\dots\)</div></div>
+ <div class="ans"><label for="in-perkalian-4">Jawaban</label><input id="in-perkalian-4" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Pangkat ganjil dari bilangan negatif → negatif. \[(-2)^5=(-2)\times(-2)\times(-2)\times(-2)\times(-2)=-32\]</div></details>
+</li>
+<li class="item" data-ans="4590">
+ <div class="qrow"><span class="num">5</span><div class="q">\(102\times 45=\dots\)</div></div>
+ <div class="ans"><label for="in-perkalian-5">Jawaban</label><input id="in-perkalian-5" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[102\times 45=(100+2)\times 45=4500+90=4590\]</div></details>
+</li>
+<li class="item" data-ans="2450">
+ <div class="qrow"><span class="num">6</span><div class="q">\(98\times 25=\dots\)</div></div>
+ <div class="ans"><label for="in-perkalian-6">Jawaban</label><input id="in-perkalian-6" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[98\times 25=(100-2)\times 25=2500-50=2450\]</div></details>
+</li>
+<li class="item" data-ans="-120">
+ <div class="qrow"><span class="num">7</span><div class="q">\((-3)\times(-4)\times(-5)\times 2=\dots\)</div></div>
+ <div class="ans"><label for="in-perkalian-7">Jawaban</label><input id="in-perkalian-7" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Ada 3 faktor negatif (ganjil) → hasil negatif. \[3\times 4\times 5\times 2=120\;\Rightarrow\;-120\]</div></details>
+</li>
+<li class="item" data-ans="-3600">
+ <div class="qrow"><span class="num">8</span><div class="q">\(25\times(-36)\times 4=\dots\)</div></div>
+ <div class="ans"><label for="in-perkalian-8">Jawaban</label><input id="in-perkalian-8" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Gunakan komutatif: \[25\times 4\times(-36)=100\times(-36)=-3600\]</div></details>
+</li>
+<li class="item" data-ans="-120">
+ <div class="qrow"><span class="num">9</span><div class="q">Sebuah kapal selam bergerak turun \(15\) meter setiap menit. Berapa perubahan posisinya (dalam meter) setelah \(8\) menit? (Turun ditulis negatif.)</div></div>
+ <div class="ans"><label for="in-perkalian-9">Jawaban</label><input id="in-perkalian-9" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[8\times(-15)=-120\] Kapal selam berpindah \(120\) meter ke bawah, ditulis \(-120\).</div></details>
+</li>
+<li class="item" data-ans="122">
+ <div class="qrow"><span class="num">10</span><div class="q">Pada sebuah tes, jawaban benar diberi skor \(4\), salah \(-1\), dan tidak dijawab \(0\). Andi menjawab benar \(32\) soal, salah \(6\) soal, dan tidak menjawab \(2\) soal. Berapa skor Andi?</div></div>
+ <div class="ans"><label for="in-perkalian-10">Jawaban</label><input id="in-perkalian-10" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[\begin{aligned}\text{Skor}&=32\times 4+6\times(-1)+2\times 0\\&=128-6+0\\&=122\end{aligned}\]</div></details>
+</li></ol>
+</section>
+<section class="unit" id="pembagian">
+ <div class="uhead"><span class="badge">Unit 2</span><h2>Pembagian</h2><div class="uscore"><span class="sc" data-unit="pembagian">0</span>/10 benar</div></div>
+ <div class="theory"><h3>Teori singkat</h3>
+<ul>
+<li><b>Aturan tanda</b> sama dengan perkalian: \((-)\div(-)=(+)\), \((+)\div(-)=(-)\), \((-)\div(+)=(-)\).</li>
+<li>Pembagian adalah kebalikan perkalian: \(a\div b=c \iff c\times b=a\).</li>
+<li>Pembagian dengan nol <b>tidak terdefinisi</b>: \(a\div 0\) tidak ada nilainya.</li>
+<li><b>Urutan operasi:</b> kurung dulu, lalu \(\times\) dan \(\div\) dari kiri ke kanan, baru \(+\) dan \(-\).</li>
+</ul></div>
+ <h3>Contoh soal</h3>
+ <div class="exgrid">
+<div class="ex-card"><div class="ex-h">Contoh 1</div><p class="q">Hitung \((-144)\div(-12)\div 3\).</p>
+<div class="sol open"><div class="sol-h">Solusi</div>Kerjakan dari kiri ke kanan:
+\[(-144)\div(-12)=12,\qquad 12\div 3=4\]
+<b>Jawaban: \(4\)</b></div></div>
+<div class="ex-card"><div class="ex-h">Contoh 2</div><p class="q">Hitung \(48\div(-6)\times 3-(-20)\div 4\).</p>
+<div class="sol open"><div class="sol-h">Solusi</div>Kerjakan \(\times\) dan \(\div\) dulu (kiri ke kanan), lalu pengurangan:
+\[\begin{aligned}48\div(-6)\times 3&=(-8)\times 3=-24\\(-20)\div 4&=-5\\-24-(-5)&=-24+5=-19\end{aligned}\]
+<b>Jawaban: \(-19\)</b></div></div></div>
+ <h3>Latihan</h3><p class="tip">Ketik jawaban berupa bilangan bulat, contoh <code>-56</code>.</p>
+ <ol class="items">
+<li class="item" data-ans="-12">
+ <div class="qrow"><span class="num">1</span><div class="q">\((-84)\div 7=\dots\)</div></div>
+ <div class="ans"><label for="in-pembagian-1">Jawaban</label><input id="in-pembagian-1" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Tanda berbeda → negatif. \[(-84)\div 7=-12\]</div></details>
+</li>
+<li class="item" data-ans="15">
+ <div class="qrow"><span class="num">2</span><div class="q">\((-225)\div(-15)=\dots\)</div></div>
+ <div class="ans"><label for="in-pembagian-2">Jawaban</label><input id="in-pembagian-2" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Tanda sama → positif. \[(-225)\div(-15)=15\]</div></details>
+</li>
+<li class="item" data-ans="-45">
+ <div class="qrow"><span class="num">3</span><div class="q">\(360\div(-8)=\dots\)</div></div>
+ <div class="ans"><label for="in-pembagian-3">Jawaban</label><input id="in-pembagian-3" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[360\div(-8)=-45\]</div></details>
+</li>
+<li class="item" data-ans="-4">
+ <div class="qrow"><span class="num">4</span><div class="q">\((-96)\div(-4)\div(-6)=\dots\)</div></div>
+ <div class="ans"><label for="in-pembagian-4">Jawaban</label><input id="in-pembagian-4" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[(-96)\div(-4)=24,\qquad 24\div(-6)=-4\]</div></details>
+</li>
+<li class="item" data-ans="16">
+ <div class="qrow"><span class="num">5</span><div class="q">\(72\div(-9)\times(-2)=\dots\)</div></div>
+ <div class="ans"><label for="in-pembagian-5">Jawaban</label><input id="in-pembagian-5" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Kiri ke kanan: \[72\div(-9)=-8,\qquad (-8)\times(-2)=16\]</div></details>
+</li>
+<li class="item" data-ans="22">
+ <div class="qrow"><span class="num">6</span><div class="q">\((-150)\div(-5)+(-48)\div 6=\dots\)</div></div>
+ <div class="ans"><label for="in-pembagian-6">Jawaban</label><input id="in-pembagian-6" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[30+(-8)=22\]</div></details>
+</li>
+<li class="item" data-ans="4">
+ <div class="qrow"><span class="num">7</span><div class="q">\(\big[(-7)\times 12\big]\div(-21)=\dots\)</div></div>
+ <div class="ans"><label for="in-pembagian-7">Jawaban</label><input id="in-pembagian-7" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[(-84)\div(-21)=4\]</div></details>
+</li>
+<li class="item" data-ans="-5">
+ <div class="qrow"><span class="num">8</span><div class="q">\((-1000)\div\big[(-25)\times(-8)\big]=\dots\)</div></div>
+ <div class="ans"><label for="in-pembagian-8">Jawaban</label><input id="in-pembagian-8" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Kurung dulu: \((-25)\times(-8)=200\). \[(-1000)\div 200=-5\]</div></details>
+</li>
+<li class="item" data-ans="-3">
+ <div class="qrow"><span class="num">9</span><div class="q">Suhu sebuah ruangan turun \(18^\circ\text{C}\) secara merata selama \(6\) jam. Berapa perubahan suhu setiap jam (dalam \(^\circ\text{C}\))?</div></div>
+ <div class="ans"><label for="in-pembagian-9">Jawaban</label><input id="in-pembagian-9" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[(-18)\div 6=-3\] Suhu turun \(3^\circ\text{C}\) per jam, ditulis \(-3\).</div></details>
+</li>
+<li class="item" data-ans="-36">
+ <div class="qrow"><span class="num">10</span><div class="q">Hasil dari \(504\div(-14)\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-pembagian-10">Jawaban</label><input id="in-pembagian-10" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[504\div 14=36\;\Rightarrow\;504\div(-14)=-36\]</div></details>
+</li></ol>
+</section>
+<section class="unit" id="kelipatan">
+ <div class="uhead"><span class="badge">Unit 3</span><h2>Kelipatan</h2><div class="uscore"><span class="sc" data-unit="kelipatan">0</span>/10 benar</div></div>
+ <div class="theory"><h3>Teori singkat</h3>
+<ul>
+<li><b>Kelipatan</b> dari \(a\) adalah \(a, 2a, 3a, 4a, \dots\). Contoh kelipatan \(6\): \(6, 12, 18, 24, \dots\)</li>
+<li>Kelipatan ke-\(n\) dari \(a\) adalah \(n\times a\).</li>
+<li>Banyak kelipatan \(a\) dari \(1\) sampai \(N\) adalah \(\left\lfloor \dfrac{N}{a}\right\rfloor\) (hasil bagi dibulatkan ke bawah).</li>
+<li><b>Kelipatan persekutuan</b> adalah kelipatan yang sama dari dua bilangan atau lebih.</li>
+</ul></div>
+ <h3>Contoh soal</h3>
+ <div class="exgrid">
+<div class="ex-card"><div class="ex-h">Contoh 1</div><p class="q">Berapa banyak kelipatan \(7\) di antara \(50\) dan \(100\)?</p>
+<div class="sol open"><div class="sol-h">Solusi</div>Kelipatan \(7\) pertama setelah \(50\) adalah \(56=7\times 8\), dan terakhir sebelum \(100\) adalah \(98=7\times 14\).
+\[\text{Banyaknya}=14-8+1=7\]
+Yaitu \(56, 63, 70, 77, 84, 91, 98\). <b>Jawaban: \(7\)</b></div></div>
+<div class="ex-card"><div class="ex-h">Contoh 2</div><p class="q">Tentukan jumlah semua kelipatan \(4\) dari \(1\) sampai \(50\).</p>
+<div class="sol open"><div class="sol-h">Solusi</div>Kelipatannya \(4, 8, \dots, 48\), yaitu \(4\times 1\) sampai \(4\times 12\).
+\[\begin{aligned}4+8+\dots+48&=4\times(1+2+\dots+12)\\&=4\times 78=312\end{aligned}\]
+<b>Jawaban: \(312\)</b></div></div></div>
+ <h3>Latihan</h3><p class="tip">Ketik jawaban berupa bilangan bulat, contoh <code>-56</code>.</p>
+ <ol class="items">
+<li class="item" data-ans="108">
+ <div class="qrow"><span class="num">1</span><div class="q">Kelipatan ke-\(12\) dari \(9\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kelipatan-1">Jawaban</label><input id="in-kelipatan-1" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[12\times 9=108\]</div></details>
+</li>
+<li class="item" data-ans="102">
+ <div class="qrow"><span class="num">2</span><div class="q">Kelipatan \(6\) terkecil yang lebih dari \(100\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kelipatan-2">Jawaban</label><input id="in-kelipatan-2" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\(100\div 6=16\) sisa \(4\). Kelipatan berikutnya: \[6\times 17=102\]</div></details>
+</li>
+<li class="item" data-ans="195">
+ <div class="qrow"><span class="num">3</span><div class="q">Kelipatan \(13\) terbesar yang kurang dari \(200\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kelipatan-3">Jawaban</label><input id="in-kelipatan-3" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\(200\div 13=15\) sisa \(5\). \[13\times 15=195\]</div></details>
+</li>
+<li class="item" data-ans="18">
+ <div class="qrow"><span class="num">4</span><div class="q">Banyak kelipatan \(8\) dari \(1\) sampai \(150\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kelipatan-4">Jawaban</label><input id="in-kelipatan-4" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[\left\lfloor\frac{150}{8}\right\rfloor=\lfloor 18{,}75\rfloor=18\]</div></details>
+</li>
+<li class="item" data-ans="28">
+ <div class="qrow"><span class="num">5</span><div class="q">Banyak kelipatan \(7\) di antara \(100\) dan \(300\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kelipatan-5">Jawaban</label><input id="in-kelipatan-5" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Kelipatan pertama: \(105=7\times 15\). Terakhir: \(294=7\times 42\). \[42-15+1=28\]</div></details>
+</li>
+<li class="item" data-ans="28">
+ <div class="qrow"><span class="num">6</span><div class="q">Banyak bilangan dari \(1\) sampai \(60\) yang merupakan kelipatan \(3\) <b>atau</b> kelipatan \(5\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kelipatan-6">Jawaban</label><input id="in-kelipatan-6" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Kelipatan \(3\): \(20\). Kelipatan \(5\): \(12\). Kelipatan keduanya (kelipatan \(15\)): \(4\), terhitung dua kali. \[20+12-4=28\]</div></details>
+</li>
+<li class="item" data-ans="17">
+ <div class="qrow"><span class="num">7</span><div class="q">Banyak bilangan dari \(1\) sampai \(100\) yang merupakan kelipatan \(4\) tetapi <b>bukan</b> kelipatan \(6\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kelipatan-7">Jawaban</label><input id="in-kelipatan-7" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Kelipatan \(4\): \(\lfloor 100/4\rfloor=25\). Kelipatan \(4\) yang juga kelipatan \(6\) adalah kelipatan \(12\): \(\lfloor 100/12\rfloor=8\). \[25-8=17\]</div></details>
+</li>
+<li class="item" data-ans="1050">
+ <div class="qrow"><span class="num">8</span><div class="q">Jumlah semua kelipatan \(5\) dari \(1\) sampai \(100\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kelipatan-8">Jawaban</label><input id="in-kelipatan-8" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[5\times(1+2+\dots+20)=5\times 210=1050\]</div></details>
+</li>
+<li class="item" data-ans="72">
+ <div class="qrow"><span class="num">9</span><div class="q">Kelipatan persekutuan dari \(6\) dan \(8\) yang paling kecil tetapi lebih dari \(50\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kelipatan-9">Jawaban</label><input id="in-kelipatan-9" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Kelipatan persekutuan \(6\) dan \(8\): \(24, 48, 72, \dots\) Yang pertama lebih dari \(50\) adalah \(72\).</div></details>
+</li>
+<li class="item" data-ans="13">
+ <div class="qrow"><span class="num">10</span><div class="q">Bus berangkat setiap \(15\) menit, mulai pukul \(06.00\). Berapa kali bus berangkat dari pukul \(06.00\) sampai \(09.00\) (keduanya dihitung)?</div></div>
+ <div class="ans"><label for="in-kelipatan-10">Jawaban</label><input id="in-kelipatan-10" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Selang waktu \(180\) menit. \[\frac{180}{15}+1=12+1=13\] Ditambah \(1\) karena keberangkatan pukul \(06.00\) juga dihitung.</div></details>
+</li></ol>
+</section>
+<section class="unit" id="faktor">
+ <div class="uhead"><span class="badge">Unit 4</span><h2>Faktor</h2><div class="uscore"><span class="sc" data-unit="faktor">0</span>/10 benar</div></div>
+ <div class="theory"><h3>Teori singkat</h3>
+<ul>
+<li><b>Faktor</b> dari \(n\) adalah bilangan yang membagi \(n\) habis. Faktor selalu berpasangan: \(36=1\times 36=2\times 18=3\times 12=4\times 9=6\times 6\).</li>
+<li><b>Bilangan prima</b> hanya punya dua faktor: \(1\) dan dirinya sendiri (\(2, 3, 5, 7, 11, \dots\)).</li>
+<li><b>Faktorisasi prima</b>: menulis bilangan sebagai perkalian bilangan prima, misalnya \(360=2^3\times 3^2\times 5\).</li>
+<li>Jika \(n=p^a\times q^b\times r^c\), maka <b>banyak faktor</b> \(n\) adalah \((a+1)(b+1)(c+1)\).</li>
+</ul></div>
+ <h3>Contoh soal</h3>
+ <div class="exgrid">
+<div class="ex-card"><div class="ex-h">Contoh 1</div><p class="q">Tentukan semua faktor \(36\) dan banyaknya.</p>
+<div class="sol open"><div class="sol-h">Solusi</div>Pasangan faktor: \(1\times 36,\ 2\times 18,\ 3\times 12,\ 4\times 9,\ 6\times 6\).
+<br>Faktor \(36\): \(1, 2, 3, 4, 6, 9, 12, 18, 36\).
+<br>Cek dengan rumus: \(36=2^2\times 3^2\), jadi \[(2+1)(2+1)=9\]
+<b>Jawaban: \(9\) faktor</b></div></div>
+<div class="ex-card"><div class="ex-h">Contoh 2</div><p class="q">Tentukan faktorisasi prima \(360\) dan banyak faktornya.</p>
+<div class="sol open"><div class="sol-h">Solusi</div>\[360=2\times 180=2\times 2\times 90=2\times 2\times 2\times 45=2^3\times 3^2\times 5\]
+\[\text{Banyak faktor}=(3+1)(2+1)(1+1)=4\times 3\times 2=24\]
+<b>Jawaban: \(360=2^3\times 3^2\times 5\), memiliki \(24\) faktor</b></div></div></div>
+ <h3>Latihan</h3><p class="tip">Ketik jawaban berupa bilangan bulat, contoh <code>-56</code>.</p>
+ <ol class="items">
+<li class="item" data-ans="6">
+ <div class="qrow"><span class="num">1</span><div class="q">Banyak faktor dari \(28\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-faktor-1">Jawaban</label><input id="in-faktor-1" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Faktor \(28\): \(1, 2, 4, 7, 14, 28\). Atau \(28=2^2\times 7\): \[(2+1)(1+1)=6\]</div></details>
+</li>
+<li class="item" data-ans="11">
+ <div class="qrow"><span class="num">2</span><div class="q">Faktor prima terbesar dari \(462\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-faktor-2">Jawaban</label><input id="in-faktor-2" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[462=2\times 3\times 7\times 11\] Faktor prima terbesar: \(11\).</div></details>
+</li>
+<li class="item" data-ans="9">
+ <div class="qrow"><span class="num">3</span><div class="q">Banyak faktor dari \(100\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-faktor-3">Jawaban</label><input id="in-faktor-3" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[100=2^2\times 5^2\;\Rightarrow\;(2+1)(2+1)=9\]</div></details>
+</li>
+<li class="item" data-ans="60">
+ <div class="qrow"><span class="num">4</span><div class="q">Jumlah semua faktor dari \(24\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-faktor-4">Jawaban</label><input id="in-faktor-4" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Faktor \(24\): \(1, 2, 3, 4, 6, 8, 12, 24\). \[1+2+3+4+6+8+12+24=60\]</div></details>
+</li>
+<li class="item" data-ans="15">
+ <div class="qrow"><span class="num">5</span><div class="q">Banyak faktor dari \(144\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-faktor-5">Jawaban</label><input id="in-faktor-5" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[144=2^4\times 3^2\;\Rightarrow\;(4+1)(2+1)=15\]</div></details>
+</li>
+<li class="item" data-ans="4">
+ <div class="qrow"><span class="num">6</span><div class="q">Banyak faktor prima yang berbeda dari \(210\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-faktor-6">Jawaban</label><input id="in-faktor-6" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[210=2\times 3\times 5\times 7\] Ada \(4\) faktor prima berbeda.</div></details>
+</li>
+<li class="item" data-ans="24">
+ <div class="qrow"><span class="num">7</span><div class="q">Banyak faktor dari \(540\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-faktor-7">Jawaban</label><input id="in-faktor-7" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[540=2^2\times 3^3\times 5\;\Rightarrow\;(2+1)(3+1)(1+1)=24\]</div></details>
+</li>
+<li class="item" data-ans="5">
+ <div class="qrow"><span class="num">8</span><div class="q">Jika \(2^a\times 3^b=72\), maka nilai \(a+b=\dots\)</div></div>
+ <div class="ans"><label for="in-faktor-8">Jawaban</label><input id="in-faktor-8" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[72=8\times 9=2^3\times 3^2\] Jadi \(a=3\), \(b=2\), dan \(a+b=5\).</div></details>
+</li>
+<li class="item" data-ans="8">
+ <div class="qrow"><span class="num">9</span><div class="q">Banyak faktor <b>genap</b> dari \(48\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-faktor-9">Jawaban</label><input id="in-faktor-9" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\(48=2^4\times 3\). Faktor genap harus memuat minimal satu faktor \(2\), jadi pangkat \(2\) bisa \(1,2,3,4\) (4 pilihan) dan pangkat \(3\) bisa \(0,1\) (2 pilihan). \[4\times 2=8\] Yaitu \(2, 4, 6, 8, 12, 16, 24, 48\).</div></details>
+</li>
+<li class="item" data-ans="12">
+ <div class="qrow"><span class="num">10</span><div class="q">Bilangan asli terkecil yang memiliki tepat \(6\) faktor adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-faktor-10">Jawaban</label><input id="in-faktor-10" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Banyak faktor \(6=6\) atau \(6=3\times 2\). Bentuknya \(p^5\) atau \(p^2\times q\). Yang terkecil: \(2^5=32\) atau \(2^2\times 3=12\). Jadi \(12\) (faktornya \(1,2,3,4,6,12\)).</div></details>
+</li></ol>
+</section>
+<section class="unit" id="fpb">
+ <div class="uhead"><span class="badge">Unit 5</span><h2>FPB</h2><div class="uscore"><span class="sc" data-unit="fpb">0</span>/10 benar</div></div>
+ <div class="theory"><h3>Teori singkat</h3>
+<ul>
+<li><b>FPB</b> (Faktor Persekutuan Terbesar) adalah faktor sama yang <b>terbesar</b> dari dua bilangan atau lebih.</li>
+<li><b>Cara faktorisasi prima:</b> ambil faktor prima yang <b>sama</b> saja, dengan pangkat <b>terkecil</b>, lalu kalikan.</li>
+<li>Untuk dua bilangan berlaku \(\text{FPB}(a,b)\times\text{KPK}(a,b)=a\times b\).</li>
+<li>Soal cerita FPB biasanya tentang <b>membagi rata sebanyak-banyaknya</b> atau <b>memotong sama panjang sepanjang-panjangnya</b>.</li>
+</ul></div>
+ <h3>Contoh soal</h3>
+ <div class="exgrid">
+<div class="ex-card"><div class="ex-h">Contoh 1</div><p class="q">Tentukan FPB dari \(48\) dan \(72\).</p>
+<div class="sol open"><div class="sol-h">Solusi</div>\[48=2^4\times 3,\qquad 72=2^3\times 3^2\]
+Faktor prima yang sama: \(2\) dan \(3\), ambil pangkat terkecil:
+\[\text{FPB}=2^3\times 3=24\]
+<b>Jawaban: \(24\)</b></div></div>
+<div class="ex-card"><div class="ex-h">Contoh 2</div><p class="q">Ada \(36\) apel dan \(60\) jeruk yang akan dimasukkan ke dalam kantong sebanyak-banyaknya dengan isi sama banyak. Berapa kantong yang diperlukan dan apa isi tiap kantong?</p>
+<div class="sol open"><div class="sol-h">Solusi</div>\[36=2^2\times 3^2,\quad 60=2^2\times 3\times 5\;\Rightarrow\;\text{FPB}=2^2\times 3=12\]
+Banyak kantong \(12\). Tiap kantong berisi \(36\div 12=3\) apel dan \(60\div 12=5\) jeruk.
+<br><b>Jawaban: \(12\) kantong, masing-masing \(3\) apel dan \(5\) jeruk</b></div></div></div>
+ <h3>Latihan</h3><p class="tip">Ketik jawaban berupa bilangan bulat, contoh <code>-56</code>.</p>
+ <ol class="items">
+<li class="item" data-ans="6">
+ <div class="qrow"><span class="num">1</span><div class="q">FPB dari \(18\) dan \(30\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-fpb-1">Jawaban</label><input id="in-fpb-1" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[18=2\times 3^2,\quad 30=2\times 3\times 5\;\Rightarrow\;\text{FPB}=2\times 3=6\]</div></details>
+</li>
+<li class="item" data-ans="42">
+ <div class="qrow"><span class="num">2</span><div class="q">FPB dari \(84\) dan \(126\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-fpb-2">Jawaban</label><input id="in-fpb-2" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[84=2^2\times 3\times 7,\quad 126=2\times 3^2\times 7\;\Rightarrow\;\text{FPB}=2\times 3\times 7=42\]</div></details>
+</li>
+<li class="item" data-ans="15">
+ <div class="qrow"><span class="num">3</span><div class="q">FPB dari \(45\), \(75\), dan \(105\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-fpb-3">Jawaban</label><input id="in-fpb-3" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[45=3^2\times 5,\quad 75=3\times 5^2,\quad 105=3\times 5\times 7\] \[\text{FPB}=3\times 5=15\]</div></details>
+</li>
+<li class="item" data-ans="36">
+ <div class="qrow"><span class="num">4</span><div class="q">FPB dari \(2^3\times 3^2\times 5\) dan \(2^2\times 3^3\times 7\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-fpb-4">Jawaban</label><input id="in-fpb-4" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Faktor sama: \(2\) dan \(3\), pangkat terkecil. \[2^2\times 3^2=36\]</div></details>
+</li>
+<li class="item" data-ans="36">
+ <div class="qrow"><span class="num">5</span><div class="q">FPB dari \(144\) dan \(180\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-fpb-5">Jawaban</label><input id="in-fpb-5" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[144=2^4\times 3^2,\quad 180=2^2\times 3^2\times 5\;\Rightarrow\;\text{FPB}=2^2\times 3^2=36\]</div></details>
+</li>
+<li class="item" data-ans="16">
+ <div class="qrow"><span class="num">6</span><div class="q">Ada \(48\) pensil dan \(64\) buku yang dibagikan sama rata kepada siswa sebanyak-banyaknya. Berapa siswa yang menerima?</div></div>
+ <div class="ans"><label for="in-fpb-6">Jawaban</label><input id="in-fpb-6" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[48=2^4\times 3,\quad 64=2^6\;\Rightarrow\;\text{FPB}=2^4=16\]</div></details>
+</li>
+<li class="item" data-ans="4">
+ <div class="qrow"><span class="num">7</span><div class="q">Dari soal nomor 6, berapa buku yang diterima setiap siswa?</div></div>
+ <div class="ans"><label for="in-fpb-7">Jawaban</label><input id="in-fpb-7" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[64\div 16=4\] (Dan setiap siswa menerima \(48\div 16=3\) pensil.)</div></details>
+</li>
+<li class="item" data-ans="60">
+ <div class="qrow"><span class="num">8</span><div class="q">Lantai berukuran \(240\text{ cm}\times 180\text{ cm}\) akan dipasang ubin persegi terbesar tanpa dipotong. Panjang sisi ubin (dalam cm) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-fpb-8">Jawaban</label><input id="in-fpb-8" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[240=2^4\times 3\times 5,\quad 180=2^2\times 3^2\times 5\;\Rightarrow\;\text{FPB}=2^2\times 3\times 5=60\]</div></details>
+</li>
+<li class="item" data-ans="16">
+ <div class="qrow"><span class="num">9</span><div class="q">Tiga kain sepanjang \(120\text{ cm}\), \(150\text{ cm}\), dan \(210\text{ cm}\) dipotong menjadi potongan sama panjang sepanjang-panjangnya tanpa sisa. Berapa banyak potongan seluruhnya?</div></div>
+ <div class="ans"><label for="in-fpb-9">Jawaban</label><input id="in-fpb-9" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\(\text{FPB}(120,150,210)=30\), jadi tiap potongan \(30\text{ cm}\). \[\frac{120}{30}+\frac{150}{30}+\frac{210}{30}=4+5+7=16\]</div></details>
+</li>
+<li class="item" data-ans="60">
+ <div class="qrow"><span class="num">10</span><div class="q">FPB dua bilangan adalah \(12\) dan KPK-nya \(180\). Jika salah satu bilangan adalah \(36\), bilangan yang lain adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-fpb-10">Jawaban</label><input id="in-fpb-10" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[\text{FPB}\times\text{KPK}=a\times b\;\Rightarrow\;12\times 180=36\times b\;\Rightarrow\;b=\frac{2160}{36}=60\]</div></details>
+</li></ol>
+</section>
+<section class="unit" id="kpk">
+ <div class="uhead"><span class="badge">Unit 6</span><h2>KPK</h2><div class="uscore"><span class="sc" data-unit="kpk">0</span>/10 benar</div></div>
+ <div class="theory"><h3>Teori singkat</h3>
+<ul>
+<li><b>KPK</b> (Kelipatan Persekutuan Terkecil) adalah kelipatan sama yang <b>terkecil</b> dari dua bilangan atau lebih.</li>
+<li><b>Cara faktorisasi prima:</b> ambil <b>semua</b> faktor prima, dengan pangkat <b>terbesar</b>, lalu kalikan.</li>
+<li>Untuk dua bilangan berlaku \(\text{KPK}(a,b)=\dfrac{a\times b}{\text{FPB}(a,b)}\).</li>
+<li>Soal cerita KPK biasanya tentang <b>kejadian berulang yang terjadi bersamaan lagi</b>.</li>
+</ul></div>
+ <h3>Contoh soal</h3>
+ <div class="exgrid">
+<div class="ex-card"><div class="ex-h">Contoh 1</div><p class="q">Tentukan KPK dari \(12\), \(18\), dan \(30\).</p>
+<div class="sol open"><div class="sol-h">Solusi</div>\[12=2^2\times 3,\quad 18=2\times 3^2,\quad 30=2\times 3\times 5\]
+Ambil semua faktor prima dengan pangkat terbesar:
+\[\text{KPK}=2^2\times 3^2\times 5=180\]
+<b>Jawaban: \(180\)</b></div></div>
+<div class="ex-card"><div class="ex-h">Contoh 2</div><p class="q">Ani berenang setiap \(4\) hari sekali dan Budi setiap \(6\) hari sekali. Hari ini mereka berenang bersama. Setelah berapa hari mereka berenang bersama lagi?</p>
+<div class="sol open"><div class="sol-h">Solusi</div>\[4=2^2,\quad 6=2\times 3\;\Rightarrow\;\text{KPK}=2^2\times 3=12\]
+<b>Jawaban: \(12\) hari lagi</b></div></div></div>
+ <h3>Latihan</h3><p class="tip">Ketik jawaban berupa bilangan bulat, contoh <code>-56</code>.</p>
+ <ol class="items">
+<li class="item" data-ans="24">
+ <div class="qrow"><span class="num">1</span><div class="q">KPK dari \(8\) dan \(12\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kpk-1">Jawaban</label><input id="in-kpk-1" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[8=2^3,\quad 12=2^2\times 3\;\Rightarrow\;\text{KPK}=2^3\times 3=24\]</div></details>
+</li>
+<li class="item" data-ans="60">
+ <div class="qrow"><span class="num">2</span><div class="q">KPK dari \(15\) dan \(20\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kpk-2">Jawaban</label><input id="in-kpk-2" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[15=3\times 5,\quad 20=2^2\times 5\;\Rightarrow\;\text{KPK}=2^2\times 3\times 5=60\]</div></details>
+</li>
+<li class="item" data-ans="180">
+ <div class="qrow"><span class="num">3</span><div class="q">KPK dari \(9\), \(12\), dan \(15\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kpk-3">Jawaban</label><input id="in-kpk-3" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[9=3^2,\quad 12=2^2\times 3,\quad 15=3\times 5\] \[\text{KPK}=2^2\times 3^2\times 5=180\]</div></details>
+</li>
+<li class="item" data-ans="12600">
+ <div class="qrow"><span class="num">4</span><div class="q">KPK dari \(2^3\times 3\times 5^2\) dan \(2^2\times 3^2\times 7\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kpk-4">Jawaban</label><input id="in-kpk-4" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Semua faktor prima, pangkat terbesar: \[2^3\times 3^2\times 5^2\times 7=8\times 9\times 25\times 7=12600\]</div></details>
+</li>
+<li class="item" data-ans="210">
+ <div class="qrow"><span class="num">5</span><div class="q">KPK dari \(14\), \(21\), dan \(35\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kpk-5">Jawaban</label><input id="in-kpk-5" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[14=2\times 7,\quad 21=3\times 7,\quad 35=5\times 7\] \[\text{KPK}=2\times 3\times 5\times 7=210\]</div></details>
+</li>
+<li class="item" data-ans="72">
+ <div class="qrow"><span class="num">6</span><div class="q">KPK dari \(24\) dan \(36\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kpk-6">Jawaban</label><input id="in-kpk-6" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[24=2^3\times 3,\quad 36=2^2\times 3^2\;\Rightarrow\;\text{KPK}=2^3\times 3^2=72\]</div></details>
+</li>
+<li class="item" data-ans="60">
+ <div class="qrow"><span class="num">7</span><div class="q">Tiga lonceng berbunyi setiap \(10\), \(15\), dan \(20\) menit. Ketiganya berbunyi bersama pukul \(08.00\). Setelah berapa menit ketiganya berbunyi bersama lagi?</div></div>
+ <div class="ans"><label for="in-kpk-7">Jawaban</label><input id="in-kpk-7" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[10=2\times 5,\quad 15=3\times 5,\quad 20=2^2\times 5\;\Rightarrow\;\text{KPK}=2^2\times 3\times 5=60\] Jadi bersama lagi pukul \(09.00\).</div></details>
+</li>
+<li class="item" data-ans="37">
+ <div class="qrow"><span class="num">8</span><div class="q">Bilangan asli terkecil (lebih dari \(1\)) yang jika dibagi \(4\), \(6\), atau \(9\) selalu bersisa \(1\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kpk-8">Jawaban</label><input id="in-kpk-8" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Bilangan itu \(=\text{KPK}(4,6,9)+1\). \[\text{KPK}=2^2\times 3^2=36\;\Rightarrow\;36+1=37\]</div></details>
+</li>
+<li class="item" data-ans="150">
+ <div class="qrow"><span class="num">9</span><div class="q">Panjang langkah ayah \(75\text{ cm}\) dan anak \(50\text{ cm}\). Mereka mulai melangkah bersama dari titik yang sama. Pada jarak berapa cm (terdekat) jejak mereka berimpit lagi?</div></div>
+ <div class="ans"><label for="in-kpk-9">Jawaban</label><input id="in-kpk-9" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[75=3\times 5^2,\quad 50=2\times 5^2\;\Rightarrow\;\text{KPK}=2\times 3\times 5^2=150\]</div></details>
+</li>
+<li class="item" data-ans="72">
+ <div class="qrow"><span class="num">10</span><div class="q">FPB dua bilangan adalah \(6\) dan hasil kali kedua bilangan itu \(432\). KPK kedua bilangan adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-kpk-10">Jawaban</label><input id="in-kpk-10" type="text" inputmode="text" autocomplete="off" placeholder="ketik jawaban"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[\text{KPK}=\frac{a\times b}{\text{FPB}}=\frac{432}{6}=72\]</div></details>
+</li></ol>
+</section>
+<section class="unit" id="pecahan">
+ <div class="uhead"><span class="badge">Unit 7</span><h2>Pecahan</h2><div class="uscore"><span class="sc" data-unit="pecahan">0</span>/10 benar</div></div>
+ <div class="theory"><h3>Teori singkat</h3>
+<ul>
+<li><b>Menyederhanakan:</b> bagi pembilang dan penyebut dengan FPB-nya, misalnya \(\dfrac{18}{24}=\dfrac{18\div 6}{24\div 6}=\dfrac{3}{4}\).</li>
+<li><b>Penjumlahan/pengurangan:</b> samakan penyebut (pakai KPK), lalu jumlahkan/kurangkan pembilangnya.</li>
+<li><b>Perkalian:</b> \(\dfrac{a}{b}\times\dfrac{c}{d}=\dfrac{a\times c}{b\times d}\). <b>Pembagian:</b> kalikan dengan kebalikannya, \(\dfrac{a}{b}\div\dfrac{c}{d}=\dfrac{a}{b}\times\dfrac{d}{c}\).</li>
+<li><b>Pecahan campuran</b> ubah dulu ke pecahan biasa: \(2\tfrac{1}{4}=\dfrac{2\times 4+1}{4}=\dfrac{9}{4}\).</li>
+</ul></div>
+ <h3>Contoh soal</h3>
+ <div class="exgrid">
+<div class="ex-card"><div class="ex-h">Contoh 1</div><p class="q">Hitung \(\dfrac{5}{6}+\dfrac{3}{4}-\dfrac{2}{3}\).</p>
+<div class="sol open"><div class="sol-h">Solusi</div>KPK dari \(6, 4, 3\) adalah \(12\).
+\[\frac{5}{6}+\frac{3}{4}-\frac{2}{3}=\frac{10}{12}+\frac{9}{12}-\frac{8}{12}=\frac{11}{12}\]
+<b>Jawaban: \(\dfrac{11}{12}\)</b></div></div>
+<div class="ex-card"><div class="ex-h">Contoh 2</div><p class="q">Hitung \(2\tfrac{1}{4}\div 1\tfrac{1}{2}\times\dfrac{2}{3}\).</p>
+<div class="sol open"><div class="sol-h">Solusi</div>\[\begin{aligned}2\tfrac{1}{4}\div 1\tfrac{1}{2}\times\frac{2}{3}&=\frac{9}{4}\div\frac{3}{2}\times\frac{2}{3}\\&=\frac{9}{4}\times\frac{2}{3}\times\frac{2}{3}\\&=\frac{36}{36}=1\end{aligned}\]
+<b>Jawaban: \(1\)</b></div></div></div>
+ <h3>Latihan</h3><p class="tip">Tulis jawaban sebagai pecahan biasa paling sederhana, contoh <code>3/4</code>, <code>-1/6</code>, atau bilangan bulat. Pecahan campuran boleh ditulis <code>4 1/12</code>.</p>
+ <ol class="items">
+<li class="item" data-ans="2/3">
+ <div class="qrow"><span class="num">1</span><div class="q">Bentuk paling sederhana dari \(\dfrac{84}{126}\) adalah \(\dots\)</div></div>
+ <div class="ans"><label for="in-pecahan-1">Jawaban</label><input id="in-pecahan-1" type="text" inputmode="text" autocomplete="off" placeholder="contoh: 3/4"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\(\text{FPB}(84,126)=42\). \[\frac{84\div 42}{126\div 42}=\frac{2}{3}\]</div></details>
+</li>
+<li class="item" data-ans="19/24">
+ <div class="qrow"><span class="num">2</span><div class="q">\(\dfrac{3}{8}+\dfrac{5}{12}=\dots\)</div></div>
+ <div class="ans"><label for="in-pecahan-2">Jawaban</label><input id="in-pecahan-2" type="text" inputmode="text" autocomplete="off" placeholder="contoh: 3/4"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">KPK \(8\) dan \(12\) adalah \(24\). \[\frac{9}{24}+\frac{10}{24}=\frac{19}{24}\]</div></details>
+</li>
+<li class="item" data-ans="13/30">
+ <div class="qrow"><span class="num">3</span><div class="q">\(\dfrac{7}{10}-\dfrac{4}{15}=\dots\)</div></div>
+ <div class="ans"><label for="in-pecahan-3">Jawaban</label><input id="in-pecahan-3" type="text" inputmode="text" autocomplete="off" placeholder="contoh: 3/4"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">KPK \(10\) dan \(15\) adalah \(30\). \[\frac{21}{30}-\frac{8}{30}=\frac{13}{30}\]</div></details>
+</li>
+<li class="item" data-ans="49/12">
+ <div class="qrow"><span class="num">4</span><div class="q">\(2\tfrac{1}{3}+1\tfrac{3}{4}=\dots\)</div></div>
+ <div class="ans"><label for="in-pecahan-4">Jawaban</label><input id="in-pecahan-4" type="text" inputmode="text" autocomplete="off" placeholder="contoh: 3/4"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[\frac{7}{3}+\frac{7}{4}=\frac{28}{12}+\frac{21}{12}=\frac{49}{12}=4\tfrac{1}{12}\]</div></details>
+</li>
+<li class="item" data-ans="1/6">
+ <div class="qrow"><span class="num">5</span><div class="q">\(\dfrac{5}{9}\times\dfrac{3}{10}=\dots\)</div></div>
+ <div class="ans"><label for="in-pecahan-5">Jawaban</label><input id="in-pecahan-5" type="text" inputmode="text" autocomplete="off" placeholder="contoh: 3/4"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[\frac{5\times 3}{9\times 10}=\frac{15}{90}=\frac{1}{6}\]</div></details>
+</li>
+<li class="item" data-ans="4/3">
+ <div class="qrow"><span class="num">6</span><div class="q">\(\dfrac{3}{4}\div\dfrac{9}{16}=\dots\)</div></div>
+ <div class="ans"><label for="in-pecahan-6">Jawaban</label><input id="in-pecahan-6" type="text" inputmode="text" autocomplete="off" placeholder="contoh: 3/4"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[\frac{3}{4}\times\frac{16}{9}=\frac{48}{36}=\frac{4}{3}=1\tfrac{1}{3}\]</div></details>
+</li>
+<li class="item" data-ans="5">
+ <div class="qrow"><span class="num">7</span><div class="q">\(3\tfrac{1}{2}\times 1\tfrac{3}{7}=\dots\)</div></div>
+ <div class="ans"><label for="in-pecahan-7">Jawaban</label><input id="in-pecahan-7" type="text" inputmode="text" autocomplete="off" placeholder="contoh: 3/4"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[\frac{7}{2}\times\frac{10}{7}=\frac{70}{14}=5\]</div></details>
+</li>
+<li class="item" data-ans="2/3">
+ <div class="qrow"><span class="num">8</span><div class="q">\(\left(\dfrac{2}{3}+\dfrac{1}{6}\right)\div\dfrac{5}{4}=\dots\)</div></div>
+ <div class="ans"><label for="in-pecahan-8">Jawaban</label><input id="in-pecahan-8" type="text" inputmode="text" autocomplete="off" placeholder="contoh: 3/4"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">\[\left(\frac{4}{6}+\frac{1}{6}\right)\div\frac{5}{4}=\frac{5}{6}\times\frac{4}{5}=\frac{20}{30}=\frac{2}{3}\]</div></details>
+</li>
+<li class="item" data-ans="-1/6">
+ <div class="qrow"><span class="num">9</span><div class="q">\(\left(-\dfrac{3}{5}\right)\times\dfrac{10}{9}+\dfrac{1}{2}=\dots\)</div></div>
+ <div class="ans"><label for="in-pecahan-9">Jawaban</label><input id="in-pecahan-9" type="text" inputmode="text" autocomplete="off" placeholder="contoh: 3/4"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Perkalian dulu: \[\left(-\frac{3}{5}\right)\times\frac{10}{9}=-\frac{30}{45}=-\frac{2}{3}\] \[-\frac{2}{3}+\frac{1}{2}=-\frac{4}{6}+\frac{3}{6}=-\frac{1}{6}\]</div></details>
+</li>
+<li class="item" data-ans="1/4">
+ <div class="qrow"><span class="num">10</span><div class="q">Ibu mempunyai \(\dfrac{3}{4}\) kg gula. Sebanyak \(\dfrac{2}{3}\) bagiannya dipakai untuk membuat kue. Sisa gula ibu adalah \(\dots\) kg.</div></div>
+ <div class="ans"><label for="in-pecahan-10">Jawaban</label><input id="in-pecahan-10" type="text" inputmode="text" autocomplete="off" placeholder="contoh: 3/4"><button class="chk" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+ <details><summary>Lihat solusi</summary><div class="sol">Sisa \(=1-\dfrac{2}{3}=\dfrac{1}{3}\) bagian. \[\frac{1}{3}\times\frac{3}{4}=\frac{3}{12}=\frac{1}{4}\text{ kg}\]</div></details>
+</li></ol>
+</section>
+</main>
+<footer><div class="wrap">Selamat berlatih! Kerjakan latihan dulu, baru buka solusinya.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const units=["perkalian", "pembagian", "kelipatan", "faktor", "fpb", "kpk", "pecahan"];
+function render(){ if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false}); }
+render();
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}
+function parse(s){
+  s=s.trim().replace(/[\u2212\u2013]/g,"-").replace(/\./g,"").replace(/\s+/g," ");
+  let m;
+  if(m=s.match(/^(-?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/)){const d=+m[4];if(!d)return null;let n=+m[2]*d+ +m[3];return [m[1]?-n:n,d,gcd(n,d)===1]}
+  if(m=s.match(/^(-?)\s*(\d+)\s*\/\s*(-?\d+)$/)){let n=+m[2],d=+m[3];if(!d)return null;if(m[1])n=-n;if(d<0){n=-n;d=-d}return [n,d,gcd(n,d)===1]}
+  if(m=s.match(/^(-?)\s*(\d+)$/)){const n=+m[2];return [m[1]?-n:n,1,true]}
+  return null;
+}
+function check(li){
+  const inp=li.querySelector("input"),fb=li.querySelector(".fb"),v=inp.value;
+  li.classList.remove("ok","no");fb.className="fb";
+  if(!v.trim()){fb.textContent="";li.dataset.ok="";update();return}
+  const a=parse(li.dataset.ans),b=parse(v);
+  if(!b){fb.textContent="Format belum tepat";fb.classList.add("no");li.classList.add("no");li.dataset.ok="";update();return}
+  if(a[0]*b[1]===b[0]*a[1]){
+    li.classList.add("ok");fb.classList.add("ok");li.dataset.ok="1";
+    fb.textContent=(b[1]!==1&&!b[2])?"Benar! Tapi bisa disederhanakan lagi.":"Benar!";
+  } else {li.classList.add("no");fb.classList.add("no");li.dataset.ok="";fb.textContent="Belum tepat, coba lagi"}
+  update();
+}
+function update(){
+  let t=0;
+  for(const u of units){
+    const c=document.querySelectorAll("#"+u+" .item[data-ok='1']").length;t+=c;
+    document.querySelector(".sc[data-unit='"+u+"']").textContent=c;
+    document.getElementById("bar-"+u).style.width=(c*10)+"%";
+    document.getElementById("bt-"+u).textContent=c+"/10";
+  }
+  document.getElementById("total").textContent=t;
+}
+document.querySelectorAll(".item").forEach(li=>{
+  li.querySelector(".chk").addEventListener("click",()=>check(li));
+  li.querySelector("input").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check(li)}});
+  li.querySelector("input").addEventListener("change",()=>{ if(li.querySelector(".fb").textContent) check(li) });
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  document.querySelectorAll(".item").forEach(li=>{li.querySelector("input").value="";li.classList.remove("ok","no");li.dataset.ok="";const f=li.querySelector(".fb");f.textContent="";f.className="fb";li.querySelector("details").open=false});
+  update();
+});
+update();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
