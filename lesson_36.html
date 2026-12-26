@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desimal: Penjumlahan, Pengurangan, Perkalian, Pembagian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1e2a4a;
+  --indigo:#4f5fe8;
+  --indigo-dark:#3a46c4;
+  --teal:#17a398;
+  --orange:#ff8c42;
+  --orange-dark:#e8701f;
+  --rose:#ef5d7a;
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --ink:#1e2a4a;
+  --ink-soft:#5b6584;
+  --line:#e3e7f3;
+  --add:#4f5fe8;
+  --sub:#ef5d7a;
+  --mul:#17a398;
+  --div:#ff8c42;
+  --radius:18px;
+  --shadow:0 2px 10px rgba(30,42,74,.06), 0 10px 30px rgba(30,42,74,.05);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Nunito',system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%, #eef1ff 0%, transparent 45%),
+    radial-gradient(circle at 90% 10%, #e6fbf8 0%, transparent 40%),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  padding-bottom:60px;
+}
+h1,h2,h3,h4{font-family:'Fredoka',system-ui,sans-serif; margin:0 0 6px;}
+.en{
+  display:block;
+  color:var(--ink-soft);
+  font-style:italic;
+  font-size:0.82em;
+  font-weight:400;
+  margin-top:2px;
+  line-height:1.4;
+}
+body.hide-en .en{display:none;}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px;}
+
+/* ===== Modal ===== */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(20,24,46,.72);
+  display:flex;align-items:center;justify-content:center;
+  z-index:999;padding:18px;backdrop-filter:blur(3px);
+}
+.modal-box{
+  background:var(--card);border-radius:22px;max-width:560px;width:100%;
+  padding:30px 28px 26px;box-shadow:0 25px 60px rgba(0,0,0,.3);
+  max-height:88vh;overflow-y:auto;
+  animation:pop .35s ease;
+}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box h2{font-size:1.5em;color:var(--indigo-dark);display:flex;align-items:center;gap:10px}
+.modal-box .en{font-size:0.78em;margin-bottom:14px;}
+.rule-item{
+  display:flex;gap:14px;align-items:flex-start;
+  background:#f6f7fd;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin-bottom:12px;
+}
+.rule-num{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-family:'Fredoka',sans-serif;
+}
+.rule-text strong{color:var(--navy);}
+.modal-check{
+  display:flex;align-items:center;gap:10px;margin:18px 0 10px;
+  background:#fff3e9;border:1px solid #ffdcb8;padding:10px 14px;border-radius:12px;
+}
+.modal-check input{width:20px;height:20px;accent-color:var(--orange-dark);flex:none;}
+.btn-start{
+  width:100%;border:none;padding:14px;border-radius:14px;
+  background:linear-gradient(135deg,var(--indigo),var(--indigo-dark));
+  color:#fff;font-weight:800;font-family:'Fredoka',sans-serif;font-size:1.05em;
+  cursor:pointer;opacity:.5;pointer-events:none;transition:.2s;
+}
+.btn-start.active{opacity:1;pointer-events:auto;}
+.btn-start.active:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(79,95,232,.35);}
+
+/* ===== Header ===== */
+header.top{
+  background:linear-gradient(135deg,var(--indigo) 0%,#6a5ae0 55%,var(--teal) 130%);
+  color:#fff;padding:34px 0 60px;position:relative;overflow:hidden;
+}
+header.top::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 85% 20%, rgba(255,255,255,.18), transparent 40%),
+             radial-gradient(circle at 10% 90%, rgba(255,255,255,.12), transparent 40%);
+}
+header.top .wrap{position:relative;z-index:1;}
+.badge-chip{
+  display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:5px 14px;border-radius:999px;font-size:.8em;font-weight:700;letter-spacing:.03em;margin-bottom:12px;
+}
+header.top h1{font-size:2.1em;}
+header.top .en{color:rgba(255,255,255,.85);font-size:.88em;}
+.topbar-controls{
+  margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+}
+.toggle-wrap{
+  display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.15);
+  padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+}
+.switch{position:relative;width:46px;height:26px;flex:none;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{
+  position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,.35);
+  border-radius:999px;transition:.25s;
+}
+.slider::before{
+  content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;
+  background:#fff;border-radius:50%;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.3);
+}
+.switch input:checked + .slider{background:var(--orange);}
+.switch input:checked + .slider::before{transform:translateX(20px);}
+.toggle-label{font-weight:700;font-size:.92em;}
+
+/* ===== Nav ===== */
+nav.subtopics{
+  position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);
+  box-shadow:0 2px 10px rgba(30,42,74,.05);
+}
+nav.subtopics .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;}
+nav.subtopics a{
+  flex:none;text-decoration:none;color:var(--ink-soft);font-weight:700;font-size:.9em;
+  padding:9px 16px;border-radius:999px;white-space:nowrap;transition:.2s;border:1px solid transparent;
+}
+nav.subtopics a:hover{background:#f1f3fb;}
+nav.subtopics a.a-add{border-color:var(--add);color:var(--add);}
+nav.subtopics a.a-sub{border-color:var(--sub);color:var(--sub);}
+nav.subtopics a.a-mul{border-color:var(--mul);color:var(--mul);}
+nav.subtopics a.a-div{border-color:var(--orange-dark);color:var(--orange-dark);}
+
+/* ===== Sections ===== */
+main{margin-top:-36px;}
+section.topic{
+  background:var(--card);border-radius:24px;box-shadow:var(--shadow);
+  padding:30px 26px;margin:26px auto;max-width:900px;
+  border-top:6px solid var(--accent);
+}
+.topic-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.topic-icon{
+  flex:none;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:var(--accent-soft);font-size:1.6em;
+}
+.topic-head h2{font-size:1.5em;color:var(--navy);}
+.topic-head .en{font-size:.85em;}
+
+.theory-box{
+  background:var(--accent-soft);border-radius:18px;padding:20px 22px;margin:18px 0;
+  display:flex;gap:20px;flex-wrap:wrap;align-items:center;
+}
+.theory-text{flex:1 1 280px;min-width:240px;}
+.theory-text p{margin:0 0 10px;}
+.theory-illust{flex:1 1 220px;min-width:200px;max-width:260px;margin:0 auto;}
+.theory-illust svg{width:100%;height:auto;display:block;}
+.formula-pill{
+  display:inline-block;background:#fff;border:2px dashed var(--accent);color:var(--accent-dark);
+  font-family:'Fredoka',sans-serif;font-weight:700;padding:8px 16px;border-radius:12px;margin:6px 0;
+}
+
+h3.sec-h{
+  font-size:1.1em;color:var(--navy);margin-top:26px;display:flex;align-items:center;gap:8px;
+}
+h3.sec-h::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);}
+
+.example-card{
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0;
+  background:#fbfbff;
+}
+.example-card .ex-tag{
+  display:inline-block;background:var(--accent);color:#fff;font-size:.72em;font-weight:800;
+  padding:3px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:.03em;
+}
+.example-q{font-weight:700;color:var(--navy);}
+.example-sol{
+  margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+}
+.example-sol ol{margin:6px 0 0;padding-left:20px;}
+.example-sol li{margin-bottom:6px;}
+.answer-pill{
+  display:inline-block;margin-top:8px;background:#eafff5;color:#0a7d55;border:1px solid #b9f3d6;
+  font-weight:800;padding:5px 12px;border-radius:10px;
+}
+
+.practice-toolbar{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0 10px;
+}
+.count-pill{
+  background:var(--accent-soft);color:var(--accent-dark);font-weight:800;padding:6px 14px;border-radius:999px;font-size:.85em;
+}
+
+.problem-card{
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff;
+  transition:.2s;
+}
+.problem-card:hover{border-color:var(--accent);}
+.problem-num{
+  display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:.78em;margin-right:8px;flex:none;
+}
+.problem-q{display:flex;align-items:flex-start;}
+.problem-q-text{flex:1;}
+details.sol{margin-top:10px;}
+details.sol summary{
+  cursor:pointer;color:var(--accent-dark);font-weight:700;font-size:.9em;list-style:none;
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:var(--accent-soft);border-radius:999px;
+}
+details.sol summary::-webkit-details-marker{display:none;}
+details.sol summary::before{content:"▸";transition:.2s;}
+details.sol[open] summary::before{transform:rotate(90deg);}
+.sol-body{
+  margin-top:10px;padding:12px 14px;background:#f8f9fd;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+}
+.sol-body ol{margin:4px 0;padding-left:20px;}
+.sol-body li{margin-bottom:5px;}
+
+.load-more-wrap{text-align:center;margin-top:16px;}
+.btn-load{
+  border:none;background:var(--accent);color:#fff;font-weight:800;font-family:'Fredoka',sans-serif;
+  padding:11px 26px;border-radius:999px;cursor:pointer;font-size:.95em;transition:.2s;
+}
+.btn-load:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.btn-load:disabled{opacity:.4;cursor:default;transform:none;}
+.btn-collapse{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);font-weight:700;
+  padding:8px 16px;border-radius:999px;cursor:pointer;font-size:.85em;margin-left:8px;
+}
+
+section#add{--accent:var(--add);--accent-soft:#eceeff;--accent-dark:#3a46c4;}
+section#sub{--accent:var(--sub);--accent-soft:#fdeef1;--accent-dark:#c43a56;}
+section#mul{--accent:var(--mul);--accent-soft:#e7faf7;--accent-dark:#107f76;}
+section#div{--accent:var(--orange);--accent-soft:#fff1e4;--accent-dark:#e8701f;}
+
+footer{
+  text-align:center;color:var(--ink-soft);font-size:.85em;margin-top:30px;padding:0 18px;
+}
+@media (max-width:560px){
+  header.top h1{font-size:1.5em;}
+  section.topic{padding:22px 16px;}
+  .theory-box{flex-direction:column;}
+}
+</style>
+</head>
+<body class="hide-en">
+
+<!-- ===================== MODAL: ATURAN KELAS ===================== -->
+<div class="modal-overlay" id="rulesModal">
+  <div class="modal-box">
+    <h2>📋 Aturan Kelas</h2>
+    <span class="en">Class Rules</span>
+    <div class="rule-item">
+      <div class="rule-num">1</div>
+      <div class="rule-text">
+        <strong>Berbicara secara bergantian.</strong> Angkat tangan atau tunggu gilaranmu sebelum berbicara agar semua teman bisa didengar.
+        <span class="en">Take turns speaking. Raise your hand or wait for your turn before speaking so everyone can be heard.</span>
+      </div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-num">2</div>
+      <div class="rule-text">
+        <strong>Minta izin jika ingin meninggalkan kelas.</strong> Beri tahu guru terlebih dahulu sebelum keluar dari ruang Zoom.
+        <span class="en">Ask permission before leaving class. Let the teacher know before you leave the Zoom room.</span>
+      </div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-num">3</div>
+      <div class="rule-text">
+        <strong>Nyalakan kamera dan mikrofon jika diperlukan.</strong> Pastikan kamera dan mikrofon aktif saat diminta oleh guru, agar diskusi berjalan lancar.
+        <span class="en">Turn on your camera and microphone when needed. Make sure they are on when the teacher asks, so discussions run smoothly.</span>
+      </div>
+    </div>
+    <label class="modal-check">
+      <input type="checkbox" id="agreeCheck">
+      <span>Saya mengerti dan akan mengikuti aturan kelas ini.
+        <span class="en" style="display:block;">I understand and will follow these class rules.</span>
+      </span>
+    </label>
+    <button class="btn-start" id="startBtn">Mulai Belajar 🚀</button>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="top">
+  <div class="wrap">
+    <span class="badge-chip">Matematika &middot; Bilangan Desimal</span>
+    <h1>Desimal: Penjumlahan, Pengurangan, Perkalian, dan Pembagian</h1>
+    <span class="en">Decimals: Addition, Subtraction, Multiplication, and Division</span>
+    <div class="topbar-controls">
+      <div class="toggle-wrap">
+        <label class="switch">
+          <input type="checkbox" id="enToggle">
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label" id="toggleLabel">🇬🇧 Tampilkan Terjemahan Bahasa Inggris</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="subtopics">
+  <div class="wrap">
+    <a href="#add" class="a-add">➕ Penjumlahan</a>
+    <a href="#sub" class="a-sub">➖ Pengurangan</a>
+    <a href="#mul" class="a-mul">✖️ Perkalian</a>
+    <a href="#div" class="a-div">➗ Pembagian</a>
+  </div>
+</nav>
+
+<main class="wrap" style="padding:0;">
+  <section class="topic" id="add">
+    <div class="topic-head">
+      <div class="topic-icon">➕</div>
+      <div>
+        <h2>Penjumlahan Desimal</h2>
+        <span class="en">Addition of Decimals</span>
+      </div>
+    </div>
+
+    <div class="theory-box">
+      <div class="theory-text">
+        <p>Untuk menjumlahkan bilangan desimal, susun bilangan sehingga <strong>tanda koma (titik desimal) sejajar</strong>, lalu jumlahkan seperti penjumlahan bersusun biasa, dimulai dari angka paling kanan.</p>
+        <span class="en">To add decimal numbers, line the numbers up so the <strong>decimal points are aligned</strong>, then add just like regular column addition, starting from the rightmost digit.</span>
+        <p style="margin-top:10px;">Jika angka di belakang koma jumlahnya kurang (misalnya 3,5 dan 2,75), tambahkan angka 0 di belakangnya tanpa mengubah nilainya: 3,5 = 3,50.</p>
+        <span class="en">If a number has fewer decimal digits (e.g. 3.5 and 2.75), pad it with a zero without changing its value: 3.5 = 3.50.</span>
+        <div class="formula-pill">a,bc + d,ef = ...</div>
+      </div>
+      <div class="theory-illust">
+        <svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="20" width="200" height="40" rx="8" fill="#ffffff" stroke="#4f5fe8" stroke-width="2"/>
+          <text x="20" y="46" font-family="Fredoka" font-size="20" fill="#1e2a4a">2 . 7 5</text>
+          <rect x="10" y="66" width="200" height="40" rx="8" fill="#ffffff" stroke="#4f5fe8" stroke-width="2"/>
+          <text x="20" y="92" font-family="Fredoka" font-size="20" fill="#1e2a4a">+ 1 . 3 0</text>
+          <line x1="10" y1="112" x2="210" y2="112" stroke="#1e2a4a" stroke-width="3"/>
+          <rect x="10" y="118" width="200" height="40" rx="8" fill="#eceeff" stroke="#3a46c4" stroke-width="2"/>
+          <text x="20" y="144" font-family="Fredoka" font-size="20" fill="#3a46c4" font-weight="700">4 . 0 5</text>
+          <line x1="60" y1="14" x2="60" y2="164" stroke="#ff8c42" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>
+      </div>
+    </div>
+
+    <h3 class="sec-h">Contoh Soal <span class="en">&nbsp;Example Problems</span></h3>
+    <div id="add-examples"></div>
+
+    <h3 class="sec-h">Latihan Soal <span class="en">&nbsp;Practice Problems</span></h3>
+    <div class="practice-toolbar">
+      <span class="count-pill" id="add-count-pill">0 / 100 ditampilkan</span>
+      <div>
+        <button class="btn-load" id="add-load">Tampilkan 10 Soal Lagi</button>
+        <button class="btn-collapse" id="add-collapse">Tutup Semua Jawaban</button>
+      </div>
+    </div>
+    <div id="add-problems"></div>
+    <div class="load-more-wrap"></div>
+  </section>
+
+  <section class="topic" id="sub">
+    <div class="topic-head">
+      <div class="topic-icon">➖</div>
+      <div>
+        <h2>Pengurangan Desimal</h2>
+        <span class="en">Subtraction of Decimals</span>
+      </div>
+    </div>
+
+    <div class="theory-box">
+      <div class="theory-text">
+        <p>Sama seperti penjumlahan, susun bilangan dengan <strong>koma sejajar</strong>. Jika angka yang dikurangi lebih kecil, pinjam dari angka di sebelah kiri (teknik meminjam).</p>
+        <span class="en">Just like addition, line up the numbers with the <strong>decimal points aligned</strong>. If the digit being subtracted is smaller, borrow from the digit on the left.</span>
+        <p style="margin-top:10px;">Hasil pengurangan bisa bernilai negatif jika bilangan yang dikurangi lebih kecil daripada pengurangnya.</p>
+        <span class="en">The result of a subtraction can be negative if the number being subtracted from is smaller than the number subtracted.</span>
+        <div class="formula-pill">a,bc &minus; d,ef = ...</div>
+      </div>
+      <div class="theory-illust">
+        <svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="20" width="200" height="40" rx="8" fill="#ffffff" stroke="#ef5d7a" stroke-width="2"/>
+          <text x="20" y="46" font-family="Fredoka" font-size="20" fill="#1e2a4a">5 . 2 0</text>
+          <rect x="10" y="66" width="200" height="40" rx="8" fill="#ffffff" stroke="#ef5d7a" stroke-width="2"/>
+          <text x="20" y="92" font-family="Fredoka" font-size="20" fill="#1e2a4a">&minus; 1 . 8 5</text>
+          <line x1="10" y1="112" x2="210" y2="112" stroke="#1e2a4a" stroke-width="3"/>
+          <rect x="10" y="118" width="200" height="40" rx="8" fill="#fdeef1" stroke="#c43a56" stroke-width="2"/>
+          <text x="20" y="144" font-family="Fredoka" font-size="20" fill="#c43a56" font-weight="700">3 . 3 5</text>
+          <line x1="60" y1="14" x2="60" y2="164" stroke="#ff8c42" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>
+      </div>
+    </div>
+
+    <h3 class="sec-h">Contoh Soal <span class="en">&nbsp;Example Problems</span></h3>
+    <div id="sub-examples"></div>
+
+    <h3 class="sec-h">Latihan Soal <span class="en">&nbsp;Practice Problems</span></h3>
+    <div class="practice-toolbar">
+      <span class="count-pill" id="sub-count-pill">0 / 100 ditampilkan</span>
+      <div>
+        <button class="btn-load" id="sub-load">Tampilkan 10 Soal Lagi</button>
+        <button class="btn-collapse" id="sub-collapse">Tutup Semua Jawaban</button>
+      </div>
+    </div>
+    <div id="sub-problems"></div>
+  </section>
+
+  <section class="topic" id="mul">
+    <div class="topic-head">
+      <div class="topic-icon">✖️</div>
+      <div>
+        <h2>Perkalian Desimal</h2>
+        <span class="en">Multiplication of Decimals</span>
+      </div>
+    </div>
+
+    <div class="theory-box">
+      <div class="theory-text">
+        <p>Kalikan bilangan <strong>seolah-olah tanpa koma</strong> terlebih dahulu (seperti bilangan bulat), lalu hitung total angka di belakang koma dari kedua bilangan asal untuk menentukan letak koma pada hasil.</p>
+        <span class="en">Multiply the numbers <strong>as if there were no decimal point</strong> first (like whole numbers), then count the total number of decimal digits in both original numbers to place the decimal point in the result.</span>
+        <p style="margin-top:10px;">Contoh: 1,2 (1 angka desimal) &times; 0,3 (1 angka desimal) &rarr; hasil memiliki 1+1 = 2 angka desimal &rarr; 0,36.</p>
+        <span class="en">Example: 1.2 (1 decimal digit) &times; 0.3 (1 decimal digit) &rarr; the result has 1+1 = 2 decimal digits &rarr; 0.36.</span>
+        <div class="formula-pill">a,b &times; c,d = ...</div>
+      </div>
+      <div class="theory-illust">
+        <svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="15" width="180" height="140" fill="none" stroke="#17a398" stroke-width="2"/>
+          <rect x="20" y="15" width="108" height="98" fill="#e7faf7" stroke="#17a398" stroke-width="1"/>
+          <text x="55" y="135" font-family="Fredoka" font-size="14" fill="#107f76">1,2</text>
+          <text x="5" y="70" font-family="Fredoka" font-size="14" fill="#107f76">0,8</text>
+          <text x="140" y="90" font-family="Fredoka" font-size="16" fill="#1e2a4a" font-weight="700">luas = 0,96</text>
+        </svg>
+      </div>
+    </div>
+
+    <h3 class="sec-h">Contoh Soal <span class="en">&nbsp;Example Problems</span></h3>
+    <div id="mul-examples"></div>
+
+    <h3 class="sec-h">Latihan Soal <span class="en">&nbsp;Practice Problems</span></h3>
+    <div class="practice-toolbar">
+      <span class="count-pill" id="mul-count-pill">0 / 100 ditampilkan</span>
+      <div>
+        <button class="btn-load" id="mul-load">Tampilkan 10 Soal Lagi</button>
+        <button class="btn-collapse" id="mul-collapse">Tutup Semua Jawaban</button>
+      </div>
+    </div>
+    <div id="mul-problems"></div>
+  </section>
+
+  <section class="topic" id="div">
+    <div class="topic-head">
+      <div class="topic-icon">➗</div>
+      <div>
+        <h2>Pembagian Desimal</h2>
+        <span class="en">Division of Decimals</span>
+      </div>
+    </div>
+
+    <div class="theory-box">
+      <div class="theory-text">
+        <p>Untuk membagi dengan bilangan desimal, ubah pembagi menjadi bilangan bulat dengan mengalikan kedua bilangan (yang dibagi dan pembagi) dengan 10, 100, atau 1000, lalu bagi seperti biasa.</p>
+        <span class="en">To divide by a decimal, turn the divisor into a whole number by multiplying both numbers (the dividend and divisor) by 10, 100, or 1000, then divide as usual.</span>
+        <p style="margin-top:10px;">Contoh: 4,8 &divide; 0,6 &rarr; kalikan keduanya dengan 10 &rarr; 48 &divide; 6 = 8.</p>
+        <span class="en">Example: 4.8 &divide; 0.6 &rarr; multiply both by 10 &rarr; 48 &divide; 6 = 8.</span>
+        <div class="formula-pill">a,b &divide; c,d = ...</div>
+      </div>
+      <div class="theory-illust">
+        <svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="50" r="26" fill="#fff1e4" stroke="#ff8c42" stroke-width="2"/>
+          <circle cx="110" cy="50" r="26" fill="#fff1e4" stroke="#ff8c42" stroke-width="2"/>
+          <circle cx="160" cy="50" r="26" fill="#fff1e4" stroke="#ff8c42" stroke-width="2"/>
+          <text x="48" y="56" font-family="Fredoka" font-size="16" fill="#e8701f">1,6</text>
+          <text x="98" y="56" font-family="Fredoka" font-size="16" fill="#e8701f">1,6</text>
+          <text x="148" y="56" font-family="Fredoka" font-size="16" fill="#e8701f">1,6</text>
+          <text x="30" y="110" font-family="Fredoka" font-size="14" fill="#1e2a4a">total 4,8 dibagi 3 bagian sama rata</text>
+        </svg>
+      </div>
+    </div>
+
+    <h3 class="sec-h">Contoh Soal <span class="en">&nbsp;Example Problems</span></h3>
+    <div id="div-examples"></div>
+
+    <h3 class="sec-h">Latihan Soal <span class="en">&nbsp;Practice Problems</span></h3>
+    <div class="practice-toolbar">
+      <span class="count-pill" id="div-count-pill">0 / 100 ditampilkan</span>
+      <div>
+        <button class="btn-load" id="div-load">Tampilkan 10 Soal Lagi</button>
+        <button class="btn-collapse" id="div-collapse">Tutup Semua Jawaban</button>
+      </div>
+    </div>
+    <div id="div-problems"></div>
+  </section>
+
+  <footer>
+    Math Tutoring by Deni &middot; Materi Desimal
+    <span class="en" style="display:block;">Decimals Learning Material</span>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   UTILITIES
+============================================================ */
+function mulberry32(seed){
+  return function(){
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = (t + Math.imul(t ^ t >>> 7, 61 | t)) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function fmt(num, dec, locale){
+  locale = locale || 'id';
+  let neg = num < 0;
+  num = Math.abs(num);
+  let fixed = num.toFixed(dec);
+  let parts = fixed.split('.');
+  let intPart = parts[0];
+  let decPart = parts[1] || '';
+  let thouSep = locale === 'id' ? '.' : ',';
+  let decSep  = locale === 'id' ? ',' : '.';
+  intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, thouSep);
+  let out = intPart;
+  if(dec > 0) out += decSep + decPart;
+  return (neg ? '\u2212' : '') + out;
+}
+function pick(arr, rng){ return arr[Math.floor(rng()*arr.length)]; }
+function randInt(min,max,rng){ return Math.floor(rng()*(max-min+1))+min; }
+/* build a decimal value as integer numerator over 10^dec, returns {val, dec} */
+function randDec(min, max, decChoices, rng){
+  let dec = pick(decChoices, rng);
+  let scale = Math.pow(10,dec);
+  let lo = Math.round(min*scale), hi = Math.round(max*scale);
+  let n = randInt(lo,hi,rng);
+  return { val: n/scale, dec: dec, n: n, scale: scale };
+}
+
+const NAMES = ['Budi','Siti','Andi','Rina','Dewi','Rizky','Putri','Agus','Maya','Fajar','Lina','Doni','Wulan','Hasan','Ayu','Candra'];
+const FOODS   = ['apel','jeruk','mangga','beras','gula pasir','tepung terigu','daging ayam','telur','tomat','wortel'];
+const FOODS_EN= ['apples','oranges','mangoes','rice','sugar','wheat flour','chicken','eggs','tomatoes','carrots'];
+const LIQUIDS = ['air','susu','minyak goreng','jus jeruk','cat tembok'];
+const LIQUIDS_EN=['water','milk','cooking oil','orange juice','wall paint'];
+const PLACES  = ['toko','pasar','koperasi sekolah','warung','supermarket'];
+const PLACES_EN=['shop','market','school cooperative','stall','supermarket'];
+
+/* ============================================================
+   ADDITION TEMPLATES
+============================================================ */
+const addTemplates = [
+// 0: direct two-number vertical-style addition
+function(rng){
+  let dec = pick([1,1,2,2,3],rng);
+  let a = randDec(1,60,[dec],rng), b = randDec(1,60,[dec],rng);
+  let sum = (a.n+b.n)/a.scale;
+  return {
+    q_id: `Hitunglah hasil dari ${fmt(a.val,dec)} + ${fmt(b.val,dec)}.`,
+    q_en: `Find the result of ${fmt(a.val,dec,'en')} + ${fmt(b.val,dec,'en')}.`,
+    steps_id: [
+      `Sejajarkan tanda koma: ${fmt(a.val,dec)} dan ${fmt(b.val,dec)}.`,
+      `Jumlahkan seperti penjumlahan bersusun: ${fmt(a.val,dec)} + ${fmt(b.val,dec)} = ${fmt(sum,dec)}.`
+    ],
+    steps_en: [
+      `Line up the decimal points: ${fmt(a.val,dec,'en')} and ${fmt(b.val,dec,'en')}.`,
+      `Add as a column addition: ${fmt(a.val,dec,'en')} + ${fmt(b.val,dec,'en')} = ${fmt(sum,dec,'en')}.`
+    ],
+    ans_id: `Jadi, hasilnya adalah ${fmt(sum,dec)}.`,
+    ans_en: `So, the result is ${fmt(sum,dec,'en')}.`
+  };
+},
+// 1: three-number addition
+function(rng){
+  let dec = pick([1,2],rng);
+  let a = randDec(1,25,[dec],rng), b = randDec(1,25,[dec],rng), c = randDec(1,25,[dec],rng);
+  let s1=(a.n+b.n)/a.scale, sum=(a.n+b.n+c.n)/a.scale;
+  return {
+    q_id: `Tentukan hasil penjumlahan ${fmt(a.val,dec)} + ${fmt(b.val,dec)} + ${fmt(c.val,dec)}.`,
+    q_en: `Find the sum of ${fmt(a.val,dec,'en')} + ${fmt(b.val,dec,'en')} + ${fmt(c.val,dec,'en')}.`,
+    steps_id: [
+      `Jumlahkan dua bilangan pertama: ${fmt(a.val,dec)} + ${fmt(b.val,dec)} = ${fmt(s1,dec)}.`,
+      `Tambahkan bilangan ketiga: ${fmt(s1,dec)} + ${fmt(c.val,dec)} = ${fmt(sum,dec)}.`
+    ],
+    steps_en: [
+      `Add the first two numbers: ${fmt(a.val,dec,'en')} + ${fmt(b.val,dec,'en')} = ${fmt(s1,dec,'en')}.`,
+      `Add the third number: ${fmt(s1,dec,'en')} + ${fmt(c.val,dec,'en')} = ${fmt(sum,dec,'en')}.`
+    ],
+    ans_id: `Jadi, hasil penjumlahannya adalah ${fmt(sum,dec)}.`,
+    ans_en: `So, the sum is ${fmt(sum,dec,'en')}.`
+  };
+},
+// 2: shopping / money (ribu rupiah)
+function(rng){
+  let name = pick(NAMES,rng);
+  let f1i = randInt(0,FOODS.length-1,rng); let f2i; do{f2i=randInt(0,FOODS.length-1,rng);}while(f2i===f1i);
+  let dec = pick([1,2],rng);
+  let a = randDec(5,40,[dec],rng), b = randDec(5,40,[dec],rng);
+  let sum = (a.n+b.n)/a.scale;
+  return {
+    q_id: `${name} membeli ${FOODS[f1i]} seharga ${fmt(a.val,dec)} ribu rupiah dan ${FOODS[f2i]} seharga ${fmt(b.val,dec)} ribu rupiah. Berapa total uang yang harus dibayar ${name}?`,
+    q_en: `${name} buys ${FOODS_EN[f1i]} costing ${fmt(a.val,dec,'en')} thousand rupiah and ${FOODS_EN[f2i]} costing ${fmt(b.val,dec,'en')} thousand rupiah. How much must ${name} pay in total?`,
+    steps_id: [
+      `Total harga = harga ${FOODS[f1i]} + harga ${FOODS[f2i]}.`,
+      `Total harga = ${fmt(a.val,dec)} + ${fmt(b.val,dec)} = ${fmt(sum,dec)} ribu rupiah.`
+    ],
+    steps_en: [
+      `Total price = price of ${FOODS_EN[f1i]} + price of ${FOODS_EN[f2i]}.`,
+      `Total price = ${fmt(a.val,dec,'en')} + ${fmt(b.val,dec,'en')} = ${fmt(sum,dec,'en')} thousand rupiah.`
+    ],
+    ans_id: `Jadi, ${name} harus membayar ${fmt(sum,dec)} ribu rupiah.`,
+    ans_en: `So, ${name} must pay ${fmt(sum,dec,'en')} thousand rupiah.`
+  };
+},
+// 3: length/height context
+function(rng){
+  let n1=pick(NAMES,rng), n2; do{n2=pick(NAMES,rng);}while(n2===n1);
+  let dec = pick([1,2],rng);
+  let a = randDec(100,170,[dec],rng), b = randDec(2,30,[dec],rng);
+  let sum = (a.n+b.n)/a.scale;
+  return {
+    q_id: `Tinggi badan ${n1} adalah ${fmt(a.val,dec)} cm. Setelah tumbuh selama setahun, tinggi badannya bertambah ${fmt(b.val,dec)} cm. Berapa tinggi badan ${n1} sekarang?`,
+    q_en: `${n1}'s height is ${fmt(a.val,dec,'en')} cm. After a year of growth, their height increases by ${fmt(b.val,dec,'en')} cm. What is ${n1}'s height now?`,
+    steps_id: [
+      `Tinggi sekarang = tinggi awal + pertambahan tinggi.`,
+      `Tinggi sekarang = ${fmt(a.val,dec)} + ${fmt(b.val,dec)} = ${fmt(sum,dec)} cm.`
+    ],
+    steps_en: [
+      `Current height = initial height + height increase.`,
+      `Current height = ${fmt(a.val,dec,'en')} + ${fmt(b.val,dec,'en')} = ${fmt(sum,dec,'en')} cm.`
+    ],
+    ans_id: `Jadi, tinggi badan ${n1} sekarang adalah ${fmt(sum,dec)} cm.`,
+    ans_en: `So, ${n1}'s height now is ${fmt(sum,dec,'en')} cm.`
+  };
+},
+// 4: missing addend
+function(rng){
+  let dec = pick([1,2],rng);
+  let a = randDec(1,30,[dec],rng), b = randDec(1,30,[dec],rng);
+  let total = (a.n+b.n)/a.scale;
+  return {
+    q_id: `Tentukan nilai n yang memenuhi: ${fmt(a.val,dec)} + n = ${fmt(total,dec)}.`,
+    q_en: `Find the value of n that satisfies: ${fmt(a.val,dec,'en')} + n = ${fmt(total,dec,'en')}.`,
+    steps_id: [
+      `Untuk mencari n, kurangkan: n = ${fmt(total,dec)} \u2212 ${fmt(a.val,dec)}.`,
+      `n = ${fmt(b.val,dec)}.`
+    ],
+    steps_en: [
+      `To find n, subtract: n = ${fmt(total,dec,'en')} \u2212 ${fmt(a.val,dec,'en')}.`,
+      `n = ${fmt(b.val,dec,'en')}.`
+    ],
+    ans_id: `Jadi, nilai n = ${fmt(b.val,dec)}.`,
+    ans_en: `So, the value of n = ${fmt(b.val,dec,'en')}.`
+  };
+},
+// 5: weight / cooking combine
+function(rng){
+  let name = pick(NAMES,rng);
+  let fi = randInt(0,FOODS.length-1,rng);
+  let dec = pick([1,2],rng);
+  let a = randDec(1,8,[dec],rng), b = randDec(1,8,[dec],rng), c = randDec(1,8,[dec],rng);
+  let sum = (a.n+b.n+c.n)/a.scale;
+  return {
+    q_id: `Untuk membuat kue, ${name} mencampurkan ${fmt(a.val,dec)} kg, ${fmt(b.val,dec)} kg, dan ${fmt(c.val,dec)} kg ${FOODS[fi]}. Berapa kg total ${FOODS[fi]} yang digunakan?`,
+    q_en: `To make a cake, ${name} mixes ${fmt(a.val,dec,'en')} kg, ${fmt(b.val,dec,'en')} kg, and ${fmt(c.val,dec,'en')} kg of ${FOODS_EN[fi]}. What is the total weight of ${FOODS_EN[fi]} used, in kg?`,
+    steps_id: [
+      `Total = ${fmt(a.val,dec)} + ${fmt(b.val,dec)} + ${fmt(c.val,dec)}.`,
+      `Total = ${fmt(sum,dec)} kg.`
+    ],
+    steps_en: [
+      `Total = ${fmt(a.val,dec,'en')} + ${fmt(b.val,dec,'en')} + ${fmt(c.val,dec,'en')}.`,
+      `Total = ${fmt(sum,dec,'en')} kg.`
+    ],
+    ans_id: `Jadi, total ${FOODS[fi]} yang digunakan adalah ${fmt(sum,dec)} kg.`,
+    ans_en: `So, the total ${FOODS_EN[fi]} used is ${fmt(sum,dec,'en')} kg.`
+  };
+},
+// 6: running distance over two days
+function(rng){
+  let name = pick(NAMES,rng);
+  let dec = pick([1,2],rng);
+  let a = randDec(2,10,[dec],rng), b = randDec(2,10,[dec],rng);
+  let sum = (a.n+b.n)/a.scale;
+  return {
+    q_id: `${name} berlari sejauh ${fmt(a.val,dec)} km pada hari Senin dan ${fmt(b.val,dec)} km pada hari Selasa. Berapa total jarak yang ditempuh ${name} selama dua hari itu?`,
+    q_en: `${name} runs ${fmt(a.val,dec,'en')} km on Monday and ${fmt(b.val,dec,'en')} km on Tuesday. What is the total distance ${name} covers over the two days?`,
+    steps_id: [
+      `Total jarak = jarak Senin + jarak Selasa.`,
+      `Total jarak = ${fmt(a.val,dec)} + ${fmt(b.val,dec)} = ${fmt(sum,dec)} km.`
+    ],
+    steps_en: [
+      `Total distance = Monday's distance + Tuesday's distance.`,
+      `Total distance = ${fmt(a.val,dec,'en')} + ${fmt(b.val,dec,'en')} = ${fmt(sum,dec,'en')} km.`
+    ],
+    ans_id: `Jadi, total jarak yang ditempuh ${name} adalah ${fmt(sum,dec)} km.`,
+    ans_en: `So, the total distance ${name} covers is ${fmt(sum,dec,'en')} km.`
+  };
+},
+// 7: liquid volume combine
+function(rng){
+  let li = randInt(0,LIQUIDS.length-1,rng);
+  let dec = pick([1,2],rng);
+  let a = randDec(1,15,[dec],rng), b = randDec(1,15,[dec],rng);
+  let sum = (a.n+b.n)/a.scale;
+  return {
+    q_id: `Sebuah wadah berisi ${fmt(a.val,dec)} liter ${LIQUIDS[li]}, kemudian ditambahkan lagi ${fmt(b.val,dec)} liter. Berapa liter total ${LIQUIDS[li]} dalam wadah tersebut?`,
+    q_en: `A container holds ${fmt(a.val,dec,'en')} liters of ${LIQUIDS_EN[li]}, then another ${fmt(b.val,dec,'en')} liters is added. What is the total volume of ${LIQUIDS_EN[li]} in the container, in liters?`,
+    steps_id: [
+      `Total volume = volume awal + volume tambahan.`,
+      `Total volume = ${fmt(a.val,dec)} + ${fmt(b.val,dec)} = ${fmt(sum,dec)} liter.`
+    ],
+    steps_en: [
+      `Total volume = initial volume + added volume.`,
+      `Total volume = ${fmt(a.val,dec,'en')} + ${fmt(b.val,dec,'en')} = ${fmt(sum,dec,'en')} liters.`
+    ],
+    ans_id: `Jadi, total volume ${LIQUIDS[li]} dalam wadah adalah ${fmt(sum,dec)} liter.`,
+    ans_en: `So, the total volume of ${LIQUIDS_EN[li]} in the container is ${fmt(sum,dec,'en')} liters.`
+  };
+},
+// 8: adding decimal and whole number
+function(rng){
+  let dec = pick([1,2,3],rng);
+  let a = randDec(1,40,[dec],rng);
+  let bWhole = randInt(1,30,rng);
+  let sum = a.val + bWhole;
+  return {
+    q_id: `Hitunglah ${fmt(a.val,dec)} + ${bWhole}.`,
+    q_en: `Calculate ${fmt(a.val,dec,'en')} + ${bWhole}.`,
+    steps_id: [
+      `Tulis ${bWhole} sebagai ${bWhole},${'0'.repeat(dec)} agar banyak angka di belakang koma sama.`,
+      `${fmt(a.val,dec)} + ${bWhole},${'0'.repeat(dec)} = ${fmt(sum,dec)}.`
+    ],
+    steps_en: [
+      `Write ${bWhole} as ${bWhole}.${'0'.repeat(dec)} so both numbers have the same number of decimal digits.`,
+      `${fmt(a.val,dec,'en')} + ${bWhole}.${'0'.repeat(dec)} = ${fmt(sum,dec,'en')}.`
+    ],
+    ans_id: `Jadi, hasilnya adalah ${fmt(sum,dec)}.`,
+    ans_en: `So, the result is ${fmt(sum,dec,'en')}.`
+  };
+},
+// 9: compare then add the larger pieces (two students' savings)
+function(rng){
+  let n1=pick(NAMES,rng), n2; do{n2=pick(NAMES,rng);}while(n2===n1);
+  let dec=pick([1,2],rng);
+  let a=randDec(10,80,[dec],rng), b=randDec(10,80,[dec],rng);
+  let sum=(a.n+b.n)/a.scale;
+  return {
+    q_id: `Tabungan ${n1} adalah ${fmt(a.val,dec)} ribu rupiah dan tabungan ${n2} adalah ${fmt(b.val,dec)} ribu rupiah. Jika tabungan mereka digabungkan, berapa ribu rupiah jumlahnya?`,
+    q_en: `${n1}'s savings are ${fmt(a.val,dec,'en')} thousand rupiah and ${n2}'s savings are ${fmt(b.val,dec,'en')} thousand rupiah. If their savings are combined, what is the total in thousand rupiah?`,
+    steps_id: [
+      `Jumlah gabungan = tabungan ${n1} + tabungan ${n2}.`,
+      `Jumlah gabungan = ${fmt(a.val,dec)} + ${fmt(b.val,dec)} = ${fmt(sum,dec)} ribu rupiah.`
+    ],
+    steps_en: [
+      `Combined total = ${n1}'s savings + ${n2}'s savings.`,
+      `Combined total = ${fmt(a.val,dec,'en')} + ${fmt(b.val,dec,'en')} = ${fmt(sum,dec,'en')} thousand rupiah.`
+    ],
+    ans_id: `Jadi, jumlah tabungan gabungan mereka adalah ${fmt(sum,dec)} ribu rupiah.`,
+    ans_en: `So, their combined savings total ${fmt(sum,dec,'en')} thousand rupiah.`
+  };
+}
+];
+
+/* ============================================================
+   SUBTRACTION TEMPLATES
+============================================================ */
+const subTemplates = [
+// 0: direct subtraction
+function(rng){
+  let dec=pick([1,1,2,2,3],rng);
+  let b=randDec(1,40,[dec],rng), extra=randDec(1,30,[dec],rng);
+  let a_n = b.n+extra.n; let a_val=a_n/b.scale;
+  let diff = (a_n-b.n)/b.scale;
+  return {
+    q_id: `Hitunglah hasil dari ${fmt(a_val,dec)} \u2212 ${fmt(b.val,dec)}.`,
+    q_en: `Find the result of ${fmt(a_val,dec,'en')} \u2212 ${fmt(b.val,dec,'en')}.`,
+    steps_id: [`Sejajarkan koma lalu kurangkan: ${fmt(a_val,dec)} \u2212 ${fmt(b.val,dec)} = ${fmt(diff,dec)}.`],
+    steps_en: [`Line up the decimal points then subtract: ${fmt(a_val,dec,'en')} \u2212 ${fmt(b.val,dec,'en')} = ${fmt(diff,dec,'en')}.`],
+    ans_id: `Jadi, hasilnya adalah ${fmt(diff,dec)}.`,
+    ans_en: `So, the result is ${fmt(diff,dec,'en')}.`
+  };
+},
+// 1: three-term chain subtraction
+function(rng){
+  let dec=pick([1,2],rng);
+  let b=randDec(1,15,[dec],rng), c=randDec(1,15,[dec],rng), extra=randDec(5,20,[dec],rng);
+  let a_n = b.n+c.n+extra.n; let a_val = a_n/b.scale;
+  let s1 = (a_n-b.n)/b.scale;
+  let s2 = (a_n-b.n-c.n)/b.scale;
+  return {
+    q_id: `Tentukan hasil dari ${fmt(a_val,dec)} \u2212 ${fmt(b.val,dec)} \u2212 ${fmt(c.val,dec)}.`,
+    q_en: `Find the result of ${fmt(a_val,dec,'en')} \u2212 ${fmt(b.val,dec,'en')} \u2212 ${fmt(c.val,dec,'en')}.`,
+    steps_id: [
+      `Kurangkan dari kiri ke kanan: ${fmt(a_val,dec)} \u2212 ${fmt(b.val,dec)} = ${fmt(s1,dec)}.`,
+      `${fmt(s1,dec)} \u2212 ${fmt(c.val,dec)} = ${fmt(s2,dec)}.`
+    ],
+    steps_en: [
+      `Subtract from left to right: ${fmt(a_val,dec,'en')} \u2212 ${fmt(b.val,dec,'en')} = ${fmt(s1,dec,'en')}.`,
+      `${fmt(s1,dec,'en')} \u2212 ${fmt(c.val,dec,'en')} = ${fmt(s2,dec,'en')}.`
+    ],
+    ans_id: `Jadi, hasilnya adalah ${fmt(s2,dec)}.`,
+    ans_en: `So, the result is ${fmt(s2,dec,'en')}.`
+  };
+},
+// 2: money - change from payment
+function(rng){
+  let name=pick(NAMES,rng); let pli = randInt(0,PLACES.length-1,rng);
+  let dec=pick([1,2],rng);
+  let price = randDec(10,80,[dec],rng);
+  let payScale = Math.pow(10,dec);
+  let payN = price.n + randInt(10,40,rng)*payScale/10*10; // ensure pay > price, keep same dec
+  // simpler: pay as whole multiple above price
+  let pay_val = Math.ceil(price.val/10)*10 + randInt(5,30,rng);
+  let change = pay_val - price.val;
+  return {
+    q_id: `${name} membeli barang seharga ${fmt(price.val,dec)} ribu rupiah di ${PLACES[pli]} dan membayar dengan uang ${fmt(pay_val,0)} ribu rupiah. Berapa ribu rupiah kembalian yang diterima ${name}?`,
+    q_en: `${name} buys an item for ${fmt(price.val,dec,'en')} thousand rupiah at the ${PLACES_EN[pli]} and pays with ${fmt(pay_val,0,'en')} thousand rupiah. How much change, in thousand rupiah, does ${name} receive?`,
+    steps_id: [
+      `Kembalian = uang yang dibayarkan \u2212 harga barang.`,
+      `Kembalian = ${fmt(pay_val,0)} \u2212 ${fmt(price.val,dec)} = ${fmt(change,dec)} ribu rupiah.`
+    ],
+    steps_en: [
+      `Change = money paid \u2212 item price.`,
+      `Change = ${fmt(pay_val,0,'en')} \u2212 ${fmt(price.val,dec,'en')} = ${fmt(change,dec,'en')} thousand rupiah.`
+    ],
+    ans_id: `Jadi, kembalian yang diterima ${name} adalah ${fmt(change,dec)} ribu rupiah.`,
+    ans_en: `So, the change ${name} receives is ${fmt(change,dec,'en')} thousand rupiah.`
+  };
+},
+// 3: remaining distance
+function(rng){
+  let name=pick(NAMES,rng);
+  let dec=pick([1,2],rng);
+  let traveled = randDec(5,30,[dec],rng);
+  let remain = randDec(2,25,[dec],rng);
+  let total = (traveled.n+remain.n)/traveled.scale;
+  return {
+    q_id: `Jarak antara rumah ${name} dan sekolah adalah ${fmt(total,dec)} km. ${name} sudah menempuh ${fmt(traveled.val,dec)} km. Berapa km sisa jarak yang harus ditempuh ${name}?`,
+    q_en: `The distance between ${name}'s house and school is ${fmt(total,dec,'en')} km. ${name} has already traveled ${fmt(traveled.val,dec,'en')} km. How many km of the distance remain?`,
+    steps_id: [
+      `Sisa jarak = jarak total \u2212 jarak yang sudah ditempuh.`,
+      `Sisa jarak = ${fmt(total,dec)} \u2212 ${fmt(traveled.val,dec)} = ${fmt(remain.val,dec)} km.`
+    ],
+    steps_en: [
+      `Remaining distance = total distance \u2212 distance already traveled.`,
+      `Remaining distance = ${fmt(total,dec,'en')} \u2212 ${fmt(traveled.val,dec,'en')} = ${fmt(remain.val,dec,'en')} km.`
+    ],
+    ans_id: `Jadi, sisa jarak yang harus ditempuh ${name} adalah ${fmt(remain.val,dec)} km.`,
+    ans_en: `So, the remaining distance ${name} must travel is ${fmt(remain.val,dec,'en')} km.`
+  };
+},
+// 4: missing subtrahend
+function(rng){
+  let dec=pick([1,2],rng);
+  let a=randDec(20,80,[dec],rng), diff=randDec(1,19,[dec],rng);
+  let b_val = a.val-diff.val;
+  return {
+    q_id: `Tentukan nilai n yang memenuhi: ${fmt(a.val,dec)} \u2212 n = ${fmt(b_val,dec)}.`,
+    q_en: `Find the value of n that satisfies: ${fmt(a.val,dec,'en')} \u2212 n = ${fmt(b_val,dec,'en')}.`,
+    steps_id: [`n = ${fmt(a.val,dec)} \u2212 ${fmt(b_val,dec)} = ${fmt(diff.val,dec)}.`],
+    steps_en: [`n = ${fmt(a.val,dec,'en')} \u2212 ${fmt(b_val,dec,'en')} = ${fmt(diff.val,dec,'en')}.`],
+    ans_id: `Jadi, nilai n = ${fmt(diff.val,dec)}.`,
+    ans_en: `So, the value of n = ${fmt(diff.val,dec,'en')}.`
+  };
+},
+// 5: missing minuend
+function(rng){
+  let dec=pick([1,2],rng);
+  let b=randDec(5,40,[dec],rng), diff=randDec(1,30,[dec],rng);
+  let n_val = b.val+diff.val;
+  return {
+    q_id: `Tentukan nilai n yang memenuhi: n \u2212 ${fmt(b.val,dec)} = ${fmt(diff.val,dec)}.`,
+    q_en: `Find the value of n that satisfies: n \u2212 ${fmt(b.val,dec,'en')} = ${fmt(diff.val,dec,'en')}.`,
+    steps_id: [`n = ${fmt(diff.val,dec)} + ${fmt(b.val,dec)} = ${fmt(n_val,dec)}.`],
+    steps_en: [`n = ${fmt(diff.val,dec,'en')} + ${fmt(b.val,dec,'en')} = ${fmt(n_val,dec,'en')}.`],
+    ans_id: `Jadi, nilai n = ${fmt(n_val,dec)}.`,
+    ans_en: `So, the value of n = ${fmt(n_val,dec,'en')}.`
+  };
+},
+// 6: temperature change (can be negative)
+function(rng){
+  let dec=pick([1,1],rng);
+  let a=randDec(-5,10,[dec],rng), drop=randDec(2,15,[dec],rng);
+  let b_val = a.val-drop.val;
+  return {
+    q_id: `Suhu suatu kota pada siang hari adalah ${fmt(a.val,dec)}\u00b0C. Pada malam hari, suhu turun sebesar ${fmt(drop.val,dec)}\u00b0C. Berapa suhu kota tersebut pada malam hari?`,
+    q_en: `The temperature of a city at noon is ${fmt(a.val,dec,'en')}\u00b0C. At night, the temperature drops by ${fmt(drop.val,dec,'en')}\u00b0C. What is the city's temperature at night?`,
+    steps_id: [
+      `Suhu malam = suhu siang \u2212 penurunan suhu.`,
+      `Suhu malam = ${fmt(a.val,dec)} \u2212 ${fmt(drop.val,dec)} = ${fmt(b_val,dec)}\u00b0C.`
+    ],
+    steps_en: [
+      `Night temperature = noon temperature \u2212 temperature drop.`,
+      `Night temperature = ${fmt(a.val,dec,'en')} \u2212 ${fmt(drop.val,dec,'en')} = ${fmt(b_val,dec,'en')}\u00b0C.`
+    ],
+    ans_id: `Jadi, suhu kota tersebut pada malam hari adalah ${fmt(b_val,dec)}\u00b0C.`,
+    ans_en: `So, the city's night temperature is ${fmt(b_val,dec,'en')}\u00b0C.`
+  };
+},
+// 7: subtract decimal from whole number (fuel tank etc.)
+function(rng){
+  let dec=pick([1,2],rng);
+  let wholeL = randInt(10,25,rng);
+  let used = randDec(1,9,[dec],rng);
+  let remain = wholeL - used.val;
+  return {
+    q_id: `Sebuah tangki berisi ${wholeL} liter bensin penuh. Setelah digunakan untuk perjalanan, bensin berkurang ${fmt(used.val,dec)} liter. Berapa liter bensin yang tersisa di dalam tangki?`,
+    q_en: `A tank is full with ${wholeL} liters of fuel. After a trip, the fuel decreases by ${fmt(used.val,dec,'en')} liters. How many liters of fuel remain in the tank?`,
+    steps_id: [
+      `Tulis ${wholeL} sebagai ${wholeL},${'0'.repeat(dec)} agar banyak angka desimal sama.`,
+      `Sisa bensin = ${wholeL},${'0'.repeat(dec)} \u2212 ${fmt(used.val,dec)} = ${fmt(remain,dec)} liter.`
+    ],
+    steps_en: [
+      `Write ${wholeL} as ${wholeL}.${'0'.repeat(dec)} so both have the same number of decimal digits.`,
+      `Remaining fuel = ${wholeL}.${'0'.repeat(dec)} \u2212 ${fmt(used.val,dec,'en')} = ${fmt(remain,dec,'en')} liters.`
+    ],
+    ans_id: `Jadi, sisa bensin dalam tangki adalah ${fmt(remain,dec)} liter.`,
+    ans_en: `So, the remaining fuel in the tank is ${fmt(remain,dec,'en')} liters.`
+  };
+},
+// 8: compare weight difference
+function(rng){
+  let n1=pick(NAMES,rng), n2; do{n2=pick(NAMES,rng);}while(n2===n1);
+  let dec=pick([1,2],rng);
+  let a=randDec(30,70,[dec],rng), diff=randDec(1,15,[dec],rng);
+  let b_val=a.val-diff.val;
+  return {
+    q_id: `Berat badan ${n1} adalah ${fmt(a.val,dec)} kg, sedangkan berat badan ${n2} adalah ${fmt(b_val,dec)} kg. Berapa kg selisih berat badan keduanya?`,
+    q_en: `${n1}'s weight is ${fmt(a.val,dec,'en')} kg, while ${n2}'s weight is ${fmt(b_val,dec,'en')} kg. What is the difference in their weight, in kg?`,
+    steps_id: [
+      `Selisih = berat badan yang lebih besar \u2212 berat badan yang lebih kecil.`,
+      `Selisih = ${fmt(a.val,dec)} \u2212 ${fmt(b_val,dec)} = ${fmt(diff.val,dec)} kg.`
+    ],
+    steps_en: [
+      `Difference = larger weight \u2212 smaller weight.`,
+      `Difference = ${fmt(a.val,dec,'en')} \u2212 ${fmt(b_val,dec,'en')} = ${fmt(diff.val,dec,'en')} kg.`
+    ],
+    ans_id: `Jadi, selisih berat badan keduanya adalah ${fmt(diff.val,dec)} kg.`,
+    ans_en: `So, the difference in their weight is ${fmt(diff.val,dec,'en')} kg.`
+  };
+},
+// 9: liquid poured out
+function(rng){
+  let li=randInt(0,LIQUIDS.length-1,rng);
+  let dec=pick([1,2],rng);
+  let total=randDec(10,40,[dec],rng), poured=randDec(1,9,[dec],rng);
+  let remain=(total.n-poured.n)/total.scale;
+  return {
+    q_id: `Sebuah ember berisi ${fmt(total.val,dec)} liter ${LIQUIDS[li]}. Sebanyak ${fmt(poured.val,dec)} liter dituangkan keluar. Berapa liter ${LIQUIDS[li]} yang tersisa di dalam ember?`,
+    q_en: `A bucket contains ${fmt(total.val,dec,'en')} liters of ${LIQUIDS_EN[li]}. ${fmt(poured.val,dec,'en')} liters are poured out. How many liters of ${LIQUIDS_EN[li]} remain in the bucket?`,
+    steps_id: [
+      `Sisa = volume awal \u2212 volume yang dituang.`,
+      `Sisa = ${fmt(total.val,dec)} \u2212 ${fmt(poured.val,dec)} = ${fmt(remain,dec)} liter.`
+    ],
+    steps_en: [
+      `Remaining = initial volume \u2212 volume poured out.`,
+      `Remaining = ${fmt(total.val,dec,'en')} \u2212 ${fmt(poured.val,dec,'en')} = ${fmt(remain,dec,'en')} liters.`
+    ],
+    ans_id: `Jadi, sisa ${LIQUIDS[li]} dalam ember adalah ${fmt(remain,dec)} liter.`,
+    ans_en: `So, the remaining ${LIQUIDS_EN[li]} in the bucket is ${fmt(remain,dec,'en')} liters.`
+  };
+}
+];
+
+/* ============================================================
+   MULTIPLICATION TEMPLATES
+============================================================ */
+const mulTemplates = [
+// 0: direct two-decimal multiplication
+function(rng){
+  let d1=pick([1,1,2],rng), d2=pick([1,1,2],rng);
+  let a=randDec(1,9.9,[d1],rng), b=randDec(1,9.9,[d2],rng);
+  let prod = (a.n*b.n)/(a.scale*b.scale);
+  let totalDec = d1+d2;
+  return {
+    q_id: `Hitunglah hasil dari ${fmt(a.val,d1)} \u00d7 ${fmt(b.val,d2)}.`,
+    q_en: `Find the result of ${fmt(a.val,d1,'en')} \u00d7 ${fmt(b.val,d2,'en')}.`,
+    steps_id: [
+      `Kalikan sebagai bilangan bulat: ${a.n} \u00d7 ${b.n} = ${a.n*b.n}.`,
+      `Total angka di belakang koma = ${d1} + ${d2} = ${totalDec}, sehingga hasilnya ${fmt(prod,totalDec)}.`
+    ],
+    steps_en: [
+      `Multiply as whole numbers: ${a.n} \u00d7 ${b.n} = ${a.n*b.n}.`,
+      `Total decimal digits = ${d1} + ${d2} = ${totalDec}, so the result is ${fmt(prod,totalDec,'en')}.`
+    ],
+    ans_id: `Jadi, hasilnya adalah ${fmt(prod,totalDec)}.`,
+    ans_en: `So, the result is ${fmt(prod,totalDec,'en')}.`
+  };
+},
+// 1: decimal times whole number
+function(rng){
+  let dec=pick([1,2],rng);
+  let a=randDec(1,20,[dec],rng); let whole=randInt(2,12,rng);
+  let prod=a.val*whole;
+  return {
+    q_id: `Hitunglah ${fmt(a.val,dec)} \u00d7 ${whole}.`,
+    q_en: `Calculate ${fmt(a.val,dec,'en')} \u00d7 ${whole}.`,
+    steps_id: [`${fmt(a.val,dec)} \u00d7 ${whole} = ${fmt(prod,dec)}.`],
+    steps_en: [`${fmt(a.val,dec,'en')} \u00d7 ${whole} = ${fmt(prod,dec,'en')}.`],
+    ans_id: `Jadi, hasilnya adalah ${fmt(prod,dec)}.`,
+    ans_en: `So, the result is ${fmt(prod,dec,'en')}.`
+  };
+},
+// 2: area calculation
+function(rng){
+  let d1=pick([1,2],rng), d2=pick([1,2],rng);
+  let p=randDec(2,12,[d1],rng), l=randDec(2,12,[d2],rng);
+  let area=(p.n*l.n)/(p.scale*l.scale);
+  let totalDec=d1+d2;
+  return {
+    q_id: `Sebuah ruangan berbentuk persegi panjang memiliki panjang ${fmt(p.val,d1)} m dan lebar ${fmt(l.val,d2)} m. Berapa luas ruangan tersebut?`,
+    q_en: `A rectangular room has a length of ${fmt(p.val,d1,'en')} m and a width of ${fmt(l.val,d2,'en')} m. What is the area of the room?`,
+    steps_id: [
+      `Luas = panjang \u00d7 lebar.`,
+      `Luas = ${fmt(p.val,d1)} \u00d7 ${fmt(l.val,d2)} = ${fmt(area,totalDec)} m\u00b2.`
+    ],
+    steps_en: [
+      `Area = length \u00d7 width.`,
+      `Area = ${fmt(p.val,d1,'en')} \u00d7 ${fmt(l.val,d2,'en')} = ${fmt(area,totalDec,'en')} m\u00b2.`
+    ],
+    ans_id: `Jadi, luas ruangan tersebut adalah ${fmt(area,totalDec)} m\u00b2.`,
+    ans_en: `So, the area of the room is ${fmt(area,totalDec,'en')} m\u00b2.`
+  };
+},
+// 3: unit price x quantity
+function(rng){
+  let name=pick(NAMES,rng); let fi=randInt(0,FOODS.length-1,rng);
+  let dec=pick([1,2],rng);
+  let price=randDec(2,15,[dec],rng); let qty=randInt(2,9,rng);
+  let total=price.val*qty;
+  return {
+    q_id: `Harga 1 kg ${FOODS[fi]} adalah ${fmt(price.val,dec)} ribu rupiah. Jika ${name} membeli ${qty} kg, berapa ribu rupiah yang harus dibayar?`,
+    q_en: `The price of 1 kg of ${FOODS_EN[fi]} is ${fmt(price.val,dec,'en')} thousand rupiah. If ${name} buys ${qty} kg, how much (in thousand rupiah) must be paid?`,
+    steps_id: [
+      `Total harga = harga per kg \u00d7 jumlah kg.`,
+      `Total harga = ${fmt(price.val,dec)} \u00d7 ${qty} = ${fmt(total,dec)} ribu rupiah.`
+    ],
+    steps_en: [
+      `Total price = price per kg \u00d7 number of kg.`,
+      `Total price = ${fmt(price.val,dec,'en')} \u00d7 ${qty} = ${fmt(total,dec,'en')} thousand rupiah.`
+    ],
+    ans_id: `Jadi, ${name} harus membayar ${fmt(total,dec)} ribu rupiah.`,
+    ans_en: `So, ${name} must pay ${fmt(total,dec,'en')} thousand rupiah.`
+  };
+},
+// 4: speed x time = distance
+function(rng){
+  let name=pick(NAMES,rng);
+  let dec=pick([1,1],rng);
+  let speed=randDec(40,90,[dec],rng); let time=randDec(1,4,[1],rng);
+  let dist = Math.round(speed.n*time.n)/(speed.scale*time.scale);
+  let totalDec = dec+1;
+  return {
+    q_id: `${name} mengendarai motor dengan kecepatan rata-rata ${fmt(speed.val,dec)} km/jam selama ${fmt(time.val,1)} jam. Berapa km jarak yang ditempuh ${name}?`,
+    q_en: `${name} rides a motorbike at an average speed of ${fmt(speed.val,dec,'en')} km/h for ${fmt(time.val,1,'en')} hours. How far, in km, does ${name} travel?`,
+    steps_id: [
+      `Jarak = kecepatan \u00d7 waktu.`,
+      `Jarak = ${fmt(speed.val,dec)} \u00d7 ${fmt(time.val,1)} = ${fmt(dist,totalDec)} km.`
+    ],
+    steps_en: [
+      `Distance = speed \u00d7 time.`,
+      `Distance = ${fmt(speed.val,dec,'en')} \u00d7 ${fmt(time.val,1,'en')} = ${fmt(dist,totalDec,'en')} km.`
+    ],
+    ans_id: `Jadi, jarak yang ditempuh ${name} adalah ${fmt(dist,totalDec)} km.`,
+    ans_en: `So, the distance ${name} travels is ${fmt(dist,totalDec,'en')} km.`
+  };
+},
+// 5: recipe scaling (doubling/tripling)
+function(rng){
+  let fi=randInt(0,FOODS.length-1,rng);
+  let dec=pick([1,2],rng);
+  let perBatch=randDec(0.5,5,[dec],rng); let batches=randInt(2,6,rng);
+  let total=perBatch.val*batches;
+  return {
+    q_id: `Satu resep kue membutuhkan ${fmt(perBatch.val,dec)} kg ${FOODS[fi]}. Jika ingin membuat ${batches} kali resep tersebut, berapa kg ${FOODS[fi]} yang dibutuhkan?`,
+    q_en: `One cake recipe needs ${fmt(perBatch.val,dec,'en')} kg of ${FOODS_EN[fi]}. If the recipe is made ${batches} times, how many kg of ${FOODS_EN[fi]} are needed?`,
+    steps_id: [
+      `Total kebutuhan = kebutuhan per resep \u00d7 banyak resep.`,
+      `Total kebutuhan = ${fmt(perBatch.val,dec)} \u00d7 ${batches} = ${fmt(total,dec)} kg.`
+    ],
+    steps_en: [
+      `Total needed = amount per recipe \u00d7 number of recipes.`,
+      `Total needed = ${fmt(perBatch.val,dec,'en')} \u00d7 ${batches} = ${fmt(total,dec,'en')} kg.`
+    ],
+    ans_id: `Jadi, total ${FOODS[fi]} yang dibutuhkan adalah ${fmt(total,dec)} kg.`,
+    ans_en: `So, the total ${FOODS_EN[fi]} needed is ${fmt(total,dec,'en')} kg.`
+  };
+},
+// 6: three-factor multiplication
+function(rng){
+  let d1=pick([1],rng);
+  let a=randDec(1,5,[d1],rng), b=randDec(1,5,[d1],rng); let whole=randInt(2,6,rng);
+  let prod = Math.round(a.n*b.n*whole)/(a.scale*b.scale);
+  let totalDec = d1*2;
+  return {
+    q_id: `Hitunglah hasil dari ${fmt(a.val,d1)} \u00d7 ${fmt(b.val,d1)} \u00d7 ${whole}.`,
+    q_en: `Find the result of ${fmt(a.val,d1,'en')} \u00d7 ${fmt(b.val,d1,'en')} \u00d7 ${whole}.`,
+    steps_id: [
+      `Kalikan dua bilangan pertama: ${fmt(a.val,d1)} \u00d7 ${fmt(b.val,d1)} = ${fmt((a.n*b.n)/(a.scale*b.scale),totalDec)}.`,
+      `Kalikan dengan bilangan ketiga: ${fmt((a.n*b.n)/(a.scale*b.scale),totalDec)} \u00d7 ${whole} = ${fmt(prod,totalDec)}.`
+    ],
+    steps_en: [
+      `Multiply the first two numbers: ${fmt(a.val,d1,'en')} \u00d7 ${fmt(b.val,d1,'en')} = ${fmt((a.n*b.n)/(a.scale*b.scale),totalDec,'en')}.`,
+      `Multiply by the third number: ${fmt((a.n*b.n)/(a.scale*b.scale),totalDec,'en')} \u00d7 ${whole} = ${fmt(prod,totalDec,'en')}.`
+    ],
+    ans_id: `Jadi, hasilnya adalah ${fmt(prod,totalDec)}.`,
+    ans_en: `So, the result is ${fmt(prod,totalDec,'en')}.`
+  };
+},
+// 7: paint/wall covering (liter per m2)
+function(rng){
+  let name=pick(NAMES,rng);
+  let dec=pick([1,2],rng);
+  let perM2=randDec(0.1,0.5,[dec],rng); let area=randInt(5,40,rng);
+  let total=perM2.val*area;
+  return {
+    q_id: `Untuk mengecat 1 m\u00b2 dinding, ${name} membutuhkan ${fmt(perM2.val,dec)} liter cat. Jika luas dinding yang akan dicat adalah ${area} m\u00b2, berapa liter cat yang dibutuhkan?`,
+    q_en: `To paint 1 m\u00b2 of wall, ${name} needs ${fmt(perM2.val,dec,'en')} liters of paint. If the wall area to be painted is ${area} m\u00b2, how many liters of paint are needed?`,
+    steps_id: [
+      `Total cat = kebutuhan per m\u00b2 \u00d7 luas dinding.`,
+      `Total cat = ${fmt(perM2.val,dec)} \u00d7 ${area} = ${fmt(total,dec)} liter.`
+    ],
+    steps_en: [
+      `Total paint = amount per m\u00b2 \u00d7 wall area.`,
+      `Total paint = ${fmt(perM2.val,dec,'en')} \u00d7 ${area} = ${fmt(total,dec,'en')} liters.`
+    ],
+    ans_id: `Jadi, cat yang dibutuhkan ${name} adalah ${fmt(total,dec)} liter.`,
+    ans_en: `So, the paint ${name} needs is ${fmt(total,dec,'en')} liters.`
+  };
+}
+];
+
+/* ============================================================
+   DIVISION TEMPLATES  (constructed so results are exact)
+============================================================ */
+function buildDivisionPair(qMin,qMax,qDecChoices,dMin,dMax,dDecChoices,rng){
+  let q = randDec(qMin,qMax,qDecChoices,rng);
+  let d = randDec(dMin,dMax,dDecChoices,rng);
+  let dividendN = q.n*d.n;
+  let totalDec = q.dec + d.dec;
+  let dividendVal = dividendN/(q.scale*d.scale);
+  return {q, d, dividendVal, totalDec};
+}
+const divTemplates = [
+// 0: direct division, decimal / decimal
+function(rng){
+  let {q,d,dividendVal,totalDec} = buildDivisionPair(1,15,[1,2],1,9,[1],rng);
+  return {
+    q_id: `Hitunglah hasil dari ${fmt(dividendVal,totalDec)} \u00f7 ${fmt(d.val,d.dec)}.`,
+    q_en: `Find the result of ${fmt(dividendVal,totalDec,'en')} \u00f7 ${fmt(d.val,d.dec,'en')}.`,
+    steps_id: [
+      `Ubah pembagi menjadi bilangan bulat dengan mengalikan kedua bilangan dengan ${Math.pow(10,d.dec)}.`,
+      `${fmt(dividendVal,totalDec)} \u00f7 ${fmt(d.val,d.dec)} = ${fmt(q.val,q.dec)}.`
+    ],
+    steps_en: [
+      `Turn the divisor into a whole number by multiplying both numbers by ${Math.pow(10,d.dec)}.`,
+      `${fmt(dividendVal,totalDec,'en')} \u00f7 ${fmt(d.val,d.dec,'en')} = ${fmt(q.val,q.dec,'en')}.`
+    ],
+    ans_id: `Jadi, hasilnya adalah ${fmt(q.val,q.dec)}.`,
+    ans_en: `So, the result is ${fmt(q.val,q.dec,'en')}.`
+  };
+},
+// 1: decimal / whole number
+function(rng){
+  let whole = randInt(2,12,undefined===0?0:1); // placeholder unused
+  return null;
+},
+];
+// redefine template 1 properly (decimal dividend / whole divisor)
+divTemplates[1] = function(rng){
+  let d_whole = randInt(2,12,rng);
+  let q = randDec(1,20,[1,2],rng);
+  let dividendVal = q.val*d_whole;
+  let totalDec = q.dec;
+  return {
+    q_id: `Hitunglah ${fmt(dividendVal,totalDec)} \u00f7 ${d_whole}.`,
+    q_en: `Calculate ${fmt(dividendVal,totalDec,'en')} \u00f7 ${d_whole}.`,
+    steps_id: [`${fmt(dividendVal,totalDec)} \u00f7 ${d_whole} = ${fmt(q.val,q.dec)}.`],
+    steps_en: [`${fmt(dividendVal,totalDec,'en')} \u00f7 ${d_whole} = ${fmt(q.val,q.dec,'en')}.`],
+    ans_id: `Jadi, hasilnya adalah ${fmt(q.val,q.dec)}.`,
+    ans_en: `So, the result is ${fmt(q.val,q.dec,'en')}.`
+  };
+};
+divTemplates.push(
+// 2: whole number / decimal
+function(rng){
+  let dividend_whole = randInt(2,30,rng);
+  let d = randDec(1,9,[1],rng);
+  // ensure dividend_whole/d.val is a terminating clean-ish decimal: build from quotient instead
+  let q = randDec(1,30,[1,2],rng);
+  let dividendWhole = Math.round(q.val*d.val);
+  if(dividendWhole < 1) dividendWhole = 1;
+  // recompute q exactly so whole/d = q exactly
+  let scale = d.scale;
+  let qn = Math.round(dividendWhole*scale/d.n*100)/100; // approx fallback
+  // simpler robust approach: pick divisor d (1 decimal), pick whole number result-friendly:
+  let dd = randDec(1,9,[1],rng);
+  let whole = dd.n * randInt(1,15,rng) / dd.scale; // whole is multiple of dd.val -> integer? not guaranteed
+  // Most robust: choose divisor dd (1 decimal, dd.n is integer numerator), choose integer k, dividend = dd.n*k (this /scale*scale = k*dd.n/dd.scale... )
+  let k = randInt(2,20,rng);
+  let dividend = (dd.n*k)/dd.scale; // = dd.val*k, could be .x
+  let quotient = k; // dividend / dd.val = k exactly
+  return {
+    q_id: `Hitunglah ${fmt(dividend,1)} \u00f7 ${fmt(dd.val,1)}.`,
+    q_en: `Calculate ${fmt(dividend,1,'en')} \u00f7 ${fmt(dd.val,1,'en')}.`,
+    steps_id: [
+      `Kalikan kedua bilangan dengan 10 agar pembagi menjadi bilangan bulat: ${fmt(dividend*10,0)} \u00f7 ${dd.n}.`,
+      `${fmt(dividend,1)} \u00f7 ${fmt(dd.val,1)} = ${quotient}.`
+    ],
+    steps_en: [
+      `Multiply both numbers by 10 so the divisor becomes a whole number: ${fmt(dividend*10,0,'en')} \u00f7 ${dd.n}.`,
+      `${fmt(dividend,1,'en')} \u00f7 ${fmt(dd.val,1,'en')} = ${quotient}.`
+    ],
+    ans_id: `Jadi, hasilnya adalah ${quotient}.`,
+    ans_en: `So, the result is ${quotient}.`
+  };
+},
+// 3: total cost / quantity = unit price
+function(rng){
+  let name=pick(NAMES,rng); let fi=randInt(0,FOODS.length-1,rng);
+  let qty = randInt(2,10,rng);
+  let unitPrice = randDec(2,20,[1,2],rng);
+  let total = unitPrice.val*qty;
+  return {
+    q_id: `${name} membeli ${qty} kg ${FOODS[fi]} dengan total harga ${fmt(total,unitPrice.dec)} ribu rupiah. Berapa ribu rupiah harga 1 kg ${FOODS[fi]}?`,
+    q_en: `${name} buys ${qty} kg of ${FOODS_EN[fi]} for a total price of ${fmt(total,unitPrice.dec,'en')} thousand rupiah. What is the price of 1 kg of ${FOODS_EN[fi]}, in thousand rupiah?`,
+    steps_id: [
+      `Harga per kg = total harga \u00f7 banyak kg.`,
+      `Harga per kg = ${fmt(total,unitPrice.dec)} \u00f7 ${qty} = ${fmt(unitPrice.val,unitPrice.dec)} ribu rupiah.`
+    ],
+    steps_en: [
+      `Price per kg = total price \u00f7 number of kg.`,
+      `Price per kg = ${fmt(total,unitPrice.dec,'en')} \u00f7 ${qty} = ${fmt(unitPrice.val,unitPrice.dec,'en')} thousand rupiah.`
+    ],
+    ans_id: `Jadi, harga 1 kg ${FOODS[fi]} adalah ${fmt(unitPrice.val,unitPrice.dec)} ribu rupiah.`,
+    ans_en: `So, the price of 1 kg of ${FOODS_EN[fi]} is ${fmt(unitPrice.val,unitPrice.dec,'en')} thousand rupiah.`
+  };
+},
+// 4: distance / time = speed
+function(rng){
+  let name=pick(NAMES,rng);
+  let time = randInt(2,6,rng);
+  let speed = randDec(20,80,[1],rng);
+  let dist = speed.val*time;
+  return {
+    q_id: `${name} menempuh jarak ${fmt(dist,1)} km dalam waktu ${time} jam dengan kecepatan tetap. Berapa km/jam kecepatan rata-rata ${name}?`,
+    q_en: `${name} travels ${fmt(dist,1,'en')} km in ${time} hours at a constant speed. What is ${name}'s average speed, in km/h?`,
+    steps_id: [
+      `Kecepatan = jarak \u00f7 waktu.`,
+      `Kecepatan = ${fmt(dist,1)} \u00f7 ${time} = ${fmt(speed.val,1)} km/jam.`
+    ],
+    steps_en: [
+      `Speed = distance \u00f7 time.`,
+      `Speed = ${fmt(dist,1,'en')} \u00f7 ${time} = ${fmt(speed.val,1,'en')} km/h.`
+    ],
+    ans_id: `Jadi, kecepatan rata-rata ${name} adalah ${fmt(speed.val,1)} km/jam.`,
+    ans_en: `So, ${name}'s average speed is ${fmt(speed.val,1,'en')} km/h.`
+  };
+},
+// 5: splitting weight into n equal parts
+function(rng){
+  let name=pick(NAMES,rng); let fi=randInt(0,FOODS.length-1,rng);
+  let parts = randInt(2,8,rng);
+  let each = randDec(1,10,[1,2],rng);
+  let total = each.val*parts;
+  return {
+    q_id: `${name} memiliki ${fmt(total,each.dec)} kg ${FOODS[fi]} yang akan dibagi rata ke dalam ${parts} kantong. Berapa kg ${FOODS[fi]} di setiap kantong?`,
+    q_en: `${name} has ${fmt(total,each.dec,'en')} kg of ${FOODS_EN[fi]} to be divided equally into ${parts} bags. How many kg of ${FOODS_EN[fi]} are in each bag?`,
+    steps_id: [
+      `Berat tiap kantong = total berat \u00f7 banyak kantong.`,
+      `Berat tiap kantong = ${fmt(total,each.dec)} \u00f7 ${parts} = ${fmt(each.val,each.dec)} kg.`
+    ],
+    steps_en: [
+      `Weight per bag = total weight \u00f7 number of bags.`,
+      `Weight per bag = ${fmt(total,each.dec,'en')} \u00f7 ${parts} = ${fmt(each.val,each.dec,'en')} kg.`
+    ],
+    ans_id: `Jadi, berat ${FOODS[fi]} di setiap kantong adalah ${fmt(each.val,each.dec)} kg.`,
+    ans_en: `So, the weight of ${FOODS_EN[fi]} in each bag is ${fmt(each.val,each.dec,'en')} kg.`
+  };
+},
+// 6: cutting ribbon/rope into pieces of length b from total a
+function(rng){
+  let piece = randDec(0.2,2,[1,2],rng);
+  let count = randInt(2,12,rng);
+  let total = piece.val*count;
+  return {
+    q_id: `Sehelai pita sepanjang ${fmt(total,piece.dec)} m akan dipotong menjadi beberapa bagian, masing-masing sepanjang ${fmt(piece.val,piece.dec)} m. Berapa banyak potongan pita yang dapat dibuat?`,
+    q_en: `A ribbon that is ${fmt(total,piece.dec,'en')} m long will be cut into pieces, each ${fmt(piece.val,piece.dec,'en')} m long. How many pieces can be made?`,
+    steps_id: [
+      `Banyak potongan = panjang total \u00f7 panjang tiap potongan.`,
+      `Banyak potongan = ${fmt(total,piece.dec)} \u00f7 ${fmt(piece.val,piece.dec)} = ${count} potongan.`
+    ],
+    steps_en: [
+      `Number of pieces = total length \u00f7 length of each piece.`,
+      `Number of pieces = ${fmt(total,piece.dec,'en')} \u00f7 ${fmt(piece.val,piece.dec,'en')} = ${count} pieces.`
+    ],
+    ans_id: `Jadi, banyak potongan pita yang dapat dibuat adalah ${count} potongan.`,
+    ans_en: `So, the number of ribbon pieces that can be made is ${count} pieces.`
+  };
+},
+// 7: scaling recipe down (divide ingredient by servings)
+function(rng){
+  let fi=randInt(0,FOODS.length-1,rng);
+  let servings = randInt(2,8,rng);
+  let perServing = randDec(0.1,2,[1,2],rng);
+  let total = perServing.val*servings;
+  return {
+    q_id: `Suatu resep untuk ${servings} porsi membutuhkan ${fmt(total,perServing.dec)} kg ${FOODS[fi]}. Berapa kg ${FOODS[fi]} yang dibutuhkan untuk 1 porsi?`,
+    q_en: `A recipe for ${servings} servings needs ${fmt(total,perServing.dec,'en')} kg of ${FOODS_EN[fi]}. How many kg of ${FOODS_EN[fi]} are needed for 1 serving?`,
+    steps_id: [
+      `Kebutuhan 1 porsi = total kebutuhan \u00f7 banyak porsi.`,
+      `Kebutuhan 1 porsi = ${fmt(total,perServing.dec)} \u00f7 ${servings} = ${fmt(perServing.val,perServing.dec)} kg.`
+    ],
+    steps_en: [
+      `Amount for 1 serving = total amount \u00f7 number of servings.`,
+      `Amount for 1 serving = ${fmt(total,perServing.dec,'en')} \u00f7 ${servings} = ${fmt(perServing.val,perServing.dec,'en')} kg.`
+    ],
+    ans_id: `Jadi, kebutuhan ${FOODS[fi]} untuk 1 porsi adalah ${fmt(perServing.val,perServing.dec)} kg.`,
+    ans_en: `So, the amount of ${FOODS_EN[fi]} needed for 1 serving is ${fmt(perServing.val,perServing.dec,'en')} kg.`
+  };
+}
+);
+
+/* ============================================================
+   EXAMPLES (2 per subtopic) — fixed, hand-checked
+============================================================ */
+const examples = {
+  add: [
+    {
+      q_id:"Ibu membeli 2,75 kg beras dan 1,4 kg gula. Berapa kg total belanjaan Ibu?",
+      q_en:"Mother buys 2.75 kg of rice and 1.4 kg of sugar. What is the total weight of her shopping, in kg?",
+      steps_id:["Sejajarkan koma: 2,75 dan 1,40 (tambahkan 0 di belakang 1,4).","Jumlahkan: 2,75 + 1,40 = 4,15."],
+      steps_en:["Line up the decimal points: 2.75 and 1.40 (pad 1.4 with a zero).","Add: 2.75 + 1.40 = 4.15."],
+      ans_id:"Jadi, total belanjaan Ibu adalah 4,15 kg.",
+      ans_en:"So, her total shopping weighs 4.15 kg."
+    },
+    {
+      q_id:"Hitunglah 12,6 + 8,45.",
+      q_en:"Calculate 12.6 + 8.45.",
+      steps_id:["Tulis 12,6 sebagai 12,60 agar sejajar dengan 8,45.","Jumlahkan: 12,60 + 8,45 = 21,05."],
+      steps_en:["Write 12.6 as 12.60 so it lines up with 8.45.","Add: 12.60 + 8.45 = 21.05."],
+      ans_id:"Jadi, hasilnya adalah 21,05.",
+      ans_en:"So, the result is 21.05."
+    }
+  ],
+  sub:[
+    {
+      q_id:"Sebuah pita sepanjang 5,5 m dipotong sepanjang 2,35 m. Berapa sisa panjang pita tersebut?",
+      q_en:"A ribbon 5.5 m long has 2.35 m cut from it. What is the length of the ribbon that remains?",
+      steps_id:["Tulis 5,5 sebagai 5,50 agar sejajar dengan 2,35.","Kurangkan: 5,50 \u2212 2,35 = 3,15."],
+      steps_en:["Write 5.5 as 5.50 so it lines up with 2.35.","Subtract: 5.50 \u2212 2.35 = 3.15."],
+      ans_id:"Jadi, sisa panjang pita adalah 3,15 m.",
+      ans_en:"So, the remaining ribbon length is 3.15 m."
+    },
+    {
+      q_id:"Hitunglah 9,2 \u2212 15,7.",
+      q_en:"Calculate 9.2 \u2212 15.7.",
+      steps_id:["Karena 9,2 lebih kecil dari 15,7, hasilnya akan negatif.","9,2 \u2212 15,7 = \u22126,5 (hitung 15,7 \u2212 9,2 = 6,5, lalu beri tanda negatif)."],
+      steps_en:["Since 9.2 is smaller than 15.7, the result will be negative.","9.2 \u2212 15.7 = \u22126.5 (compute 15.7 \u2212 9.2 = 6.5, then make it negative)."],
+      ans_id:"Jadi, hasilnya adalah \u22126,5.",
+      ans_en:"So, the result is \u22126.5."
+    }
+  ],
+  mul:[
+    {
+      q_id:"Harga 1 kg jeruk adalah Rp8,5 ribu. Berapa ribu rupiah harga 3 kg jeruk?",
+      q_en:"The price of 1 kg of oranges is Rp8.5 thousand. What is the price of 3 kg of oranges, in thousand rupiah?",
+      steps_id:["Total harga = harga per kg \u00d7 banyak kg.","Total harga = 8,5 \u00d7 3 = 25,5 ribu rupiah."],
+      steps_en:["Total price = price per kg \u00d7 number of kg.","Total price = 8.5 \u00d7 3 = 25.5 thousand rupiah."],
+      ans_id:"Jadi, harga 3 kg jeruk adalah 25,5 ribu rupiah.",
+      ans_en:"So, the price of 3 kg of oranges is 25.5 thousand rupiah."
+    },
+    {
+      q_id:"Hitunglah 1,2 \u00d7 0,4.",
+      q_en:"Calculate 1.2 \u00d7 0.4.",
+      steps_id:["Kalikan sebagai bilangan bulat: 12 \u00d7 4 = 48.","Total angka di belakang koma = 1 + 1 = 2, sehingga hasilnya 0,48."],
+      steps_en:["Multiply as whole numbers: 12 \u00d7 4 = 48.","Total decimal digits = 1 + 1 = 2, so the result is 0.48."],
+      ans_id:"Jadi, hasilnya adalah 0,48.",
+      ans_en:"So, the result is 0.48."
+    }
+  ],
+  div:[
+    {
+      q_id:"Sebanyak 7,2 liter air akan dibagi rata ke dalam 4 botol. Berapa liter air di setiap botol?",
+      q_en:"7.2 liters of water will be divided equally into 4 bottles. How many liters of water are in each bottle?",
+      steps_id:["Air tiap botol = total air \u00f7 banyak botol.","Air tiap botol = 7,2 \u00f7 4 = 1,8 liter."],
+      steps_en:["Water per bottle = total water \u00f7 number of bottles.","Water per bottle = 7.2 \u00f7 4 = 1.8 liters."],
+      ans_id:"Jadi, air di setiap botol adalah 1,8 liter.",
+      ans_en:"So, the water in each bottle is 1.8 liters."
+    },
+    {
+      q_id:"Hitunglah 4,8 \u00f7 0,6.",
+      q_en:"Calculate 4.8 \u00f7 0.6.",
+      steps_id:["Kalikan kedua bilangan dengan 10 agar pembagi menjadi bilangan bulat: 48 \u00f7 6.","48 \u00f7 6 = 8, sehingga 4,8 \u00f7 0,6 = 8."],
+      steps_en:["Multiply both numbers by 10 so the divisor becomes a whole number: 48 \u00f7 6.","48 \u00f7 6 = 8, so 4.8 \u00f7 0.6 = 8."],
+      ans_id:"Jadi, hasilnya adalah 8.",
+      ans_en:"So, the result is 8."
+    }
+  ]
+};
+
+/* ============================================================
+   RENDERING
+============================================================ */
+function renderExample(container, ex, idx, accentLabel){
+  let div = document.createElement('div');
+  div.className = 'example-card';
+  div.innerHTML = `
+    <span class="ex-tag">Contoh ${idx+1}</span>
+    <div class="example-q">${ex.q_id}<span class="en">${ex.q_en}</span></div>
+    <div class="example-sol">
+      <strong>Penyelesaian:</strong><span class="en">Solution:</span>
+      <ol>
+        ${ex.steps_id.map((s,i)=>`<li>${s}<span class="en">${ex.steps_en[i]}</span></li>`).join('')}
+      </ol>
+      <div class="answer-pill">${ex.ans_id}</div>
+      <div class="en" style="margin-top:4px;">${ex.ans_en}</div>
+    </div>`;
+  container.appendChild(div);
+}
+
+function generateProblemSet(templates, seedBase, count){
+  let out = [];
+  for(let i=0;i<count;i++){
+    let tIdx = i % templates.length;
+    let rng = mulberry32(seedBase*100000 + i*37 + tIdx*911);
+    let p = templates[tIdx](rng);
+    out.push(p);
+  }
+  return out;
+}
+
+function renderProblemCard(container, p, num){
+  let div = document.createElement('div');
+  div.className = 'problem-card';
+  div.innerHTML = `
+    <div class="problem-q">
+      <span class="problem-num">${num}</span>
+      <div class="problem-q-text">${p.q_id}<span class="en">${p.q_en}</span></div>
+    </div>
+    <details class="sol">
+      <summary>Lihat Penyelesaian <span class="en" style="display:inline;margin:0;">(Show Solution)</span></summary>
+      <div class="sol-body">
+        <ol>${p.steps_id.map((s,i)=>`<li>${s}<span class="en">${p.steps_en[i]}</span></li>`).join('')}</ol>
+        <div class="answer-pill">${p.ans_id}</div>
+        <div class="en" style="margin-top:4px;">${p.ans_en}</div>
+      </div>
+    </details>`;
+  container.appendChild(div);
+}
+
+function setupSubtopic(key, templates, seedBase){
+  // examples
+  let exContainer = document.getElementById(key+'-examples');
+  examples[key].forEach((ex,i)=>renderExample(exContainer, ex, i));
+
+  // problems
+  let allProblems = generateProblemSet(templates, seedBase, 100);
+  let shown = 0;
+  let container = document.getElementById(key+'-problems');
+  let pill = document.getElementById(key+'-count-pill');
+  let loadBtn = document.getElementById(key+'-load');
+  let collapseBtn = document.getElementById(key+'-collapse');
+
+  function loadMore(n){
+    let end = Math.min(shown+n, allProblems.length);
+    for(let i=shown;i<end;i++){
+      renderProblemCard(container, allProblems[i], i+1);
+    }
+    shown = end;
+    pill.textContent = `${shown} / ${allProblems.length} ditampilkan`;
+    if(shown >= allProblems.length){
+      loadBtn.disabled = true;
+      loadBtn.textContent = 'Semua Soal Ditampilkan';
+    }
+  }
+  loadBtn.addEventListener('click', ()=>loadMore(10));
+  collapseBtn.addEventListener('click', ()=>{
+    container.querySelectorAll('details.sol[open]').forEach(d=>d.removeAttribute('open'));
+  });
+  loadMore(10);
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+document.addEventListener('DOMContentLoaded', function(){
+  // modal logic
+  const agreeCheck = document.getElementById('agreeCheck');
+  const startBtn = document.getElementById('startBtn');
+  const modal = document.getElementById('rulesModal');
+  agreeCheck.addEventListener('change', ()=>{
+    startBtn.classList.toggle('active', agreeCheck.checked);
+  });
+  startBtn.addEventListener('click', ()=>{
+    if(agreeCheck.checked){
+      modal.style.opacity = '0';
+      modal.style.transition = 'opacity .25s';
+      setTimeout(()=>{ modal.style.display='none'; }, 250);
+    }
+  });
+
+  // translation toggle
+  const enToggle = document.getElementById('enToggle');
+  const toggleLabel = document.getElementById('toggleLabel');
+  enToggle.addEventListener('change', ()=>{
+    document.body.classList.toggle('hide-en', !enToggle.checked);
+    toggleLabel.textContent = enToggle.checked
+      ? '🇬🇧 Terjemahan Bahasa Inggris Aktif'
+      : '🇬🇧 Tampilkan Terjemahan Bahasa Inggris';
+  });
+
+  // build all subtopics
+  setupSubtopic('add', addTemplates, 1);
+  setupSubtopic('sub', subTemplates, 2);
+  setupSubtopic('mul', mulTemplates, 3);
+  setupSubtopic('div', divTemplates, 4);
+});
+</script>
+</body>
+</html>
