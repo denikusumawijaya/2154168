@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bentuk Aljabar | Math Tutoring by Deni</title>
+<meta name="claude:search" content="Materi les privat matematika SMP tentang bentuk aljabar: aturan kelas, teori singkat lima sub-topik (unsur bentuk aljabar, suku sejenis, penjumlahan, pengurangan, menyederhanakan dan soal cerita), masing-masing dengan dua contoh berlangkah. Berisi 100 soal latihan pilihan ganda, PGK MCMA, dan PGK kategori yang ditampilkan satu per satu dengan tombol periksa dan langkah penyelesaian yang bisa dibuka. Lembar kerja persiapan TKA Matematika SMP kelas 9.">
+<style>
+:root{
+  --ink:#1c2230; --ink2:#4b5568; --ink3:#7b8596;
+  --paper:#fbf8f3; --card:#ffffff; --line:#e7e0d4;
+  --brand:#1f6f5c; --brand-soft:#e6f2ee; --brand-deep:#174f41;
+  --accent:#c2663a; --accent-soft:#fbeee6;
+  --ok:#1f7a4d; --ok-soft:#e7f5ec; --bad:#b03b36; --bad-soft:#fbeceb;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
+header.top{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand));
+  color:#fff;padding:30px 0 26px;margin-bottom:22px;
+}
+header.top .wrap{padding-bottom:0}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.82;margin:0 0 6px}
+header.top h1{margin:0 0 6px;font-size:1.65rem;line-height:1.25;font-weight:650}
+header.top p.sub{margin:0;opacity:.9;font-size:.95rem}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);
+  padding:4px 11px;border-radius:999px;font-size:.78rem}
+
+nav.tabs{position:sticky;top:0;z-index:40;background:var(--paper);
+  border-bottom:1px solid var(--line);margin-bottom:22px}
+nav.tabs .inner{max-width:860px;margin:0 auto;padding:0 18px;display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{
+  background:none;border:none;border-bottom:3px solid transparent;
+  padding:13px 14px;font-size:.93rem;font-weight:600;color:var(--ink2);
+  cursor:pointer;white-space:nowrap;font-family:inherit}
+nav.tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
+
+section.page{display:none;scroll-margin-top:66px}
+section.page.on{display:block}
+
+h2.sec{font-size:1.22rem;margin:0 0 4px;font-weight:650}
+p.secsub{margin:0 0 18px;color:var(--ink2);font-size:.93rem}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:1.05rem;font-weight:650}
+
+ol.rules{margin:0;padding-left:0;list-style:none;counter-reset:r}
+ol.rules li{counter-increment:r;position:relative;padding:12px 0 12px 46px;border-bottom:1px dashed var(--line)}
+ol.rules li:last-child{border-bottom:none;padding-bottom:0}
+ol.rules li::before{content:counter(r);position:absolute;left:0;top:11px;
+  width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+ol.rules b{display:block;margin-bottom:2px}
+ol.rules span{color:var(--ink2);font-size:.9rem}
+
+.goal{background:var(--accent-soft);border:1px solid #f0d9c9;border-radius:var(--radius);
+  padding:16px 20px;margin-bottom:16px}
+.goal h3{margin:0 0 8px;font-size:1rem;color:#8f4423}
+.goal ul{margin:0;padding-left:18px}
+.goal li{margin-bottom:4px;font-size:.94rem}
+
+.topic{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:18px;overflow:hidden}
+.topic > .head{padding:16px 22px;background:var(--brand-soft);border-bottom:1px solid var(--line)}
+.topic > .head .no{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--brand-deep);opacity:.75;font-weight:700}
+.topic > .head h3{margin:2px 0 0;font-size:1.08rem;color:var(--brand-deep)}
+.topic > .body{padding:18px 22px 22px}
+.topic p{margin:0 0 12px}
+.keybox{background:#f7f4ed;border-left:4px solid var(--brand);padding:12px 16px;
+  border-radius:0 8px 8px 0;margin:14px 0}
+.keybox b{color:var(--brand-deep)}
+.math{font-family:"Cambria Math",Georgia,"Times New Roman",serif;font-size:1.05em}
+.exp{display:inline-block;background:#f2efe8;border-radius:6px;padding:1px 8px;
+  font-family:"Cambria Math",Georgia,serif;font-size:1.02em}
+
+.ex{border:1px solid var(--line);border-radius:10px;margin-top:14px;overflow:hidden}
+.ex .exh{background:#faf7f1;padding:10px 16px;font-size:.82rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line)}
+.ex .exb{padding:14px 16px}
+.ex .q{font-weight:600;margin-bottom:10px}
+.steps{background:#f7f9f8;border-radius:8px;padding:12px 15px;font-size:.95rem}
+.steps b{color:var(--brand-deep)}
+
+/* latihan */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.toolbar select, .btn{
+  font-family:inherit;font-size:.9rem;padding:9px 14px;border-radius:9px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
+.btn.primary:hover{background:var(--brand-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff}
+
+.progwrap{margin-bottom:16px}
+.progbar{height:7px;background:#ece6da;border-radius:99px;overflow:hidden}
+.progbar > i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s}
+.progmeta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink2);margin-top:6px}
+
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.qno{font-weight:700;color:var(--brand-deep);font-size:.95rem}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:#f0ece2;color:var(--ink2)}
+.tag.pg{background:var(--brand-soft);color:var(--brand-deep)}
+.tag.mcma{background:#eae6f6;color:#4b3f86}
+.tag.kat{background:var(--accent-soft);color:#8f4423}
+.qtext{font-size:1.06rem;margin-bottom:16px;line-height:1.6}
+.hintline{font-size:.84rem;color:var(--ink2);margin:-8px 0 14px;font-style:italic}
+
+.opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;margin-bottom:9px;cursor:pointer;background:#fff;
+  transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--brand)}
+.opt input{margin:3px 0 0;flex:none;width:17px;height:17px;accent-color:var(--brand)}
+.opt .lbl{flex:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .mark{font-weight:700;flex:none}
+
+table.kat{width:100%;border-collapse:collapse;margin-bottom:6px}
+table.kat th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);
+  padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;font-weight:700}
+table.kat th:first-child{text-align:left}
+table.kat td{padding:10px 6px;border-bottom:1px solid #f0ece2;text-align:center;vertical-align:middle}
+table.kat td:first-child{text-align:left}
+table.kat input{width:18px;height:18px;accent-color:var(--brand);cursor:pointer}
+table.kat tr.right td:first-child{color:var(--ok);font-weight:600}
+table.kat tr.wrong td:first-child{color:var(--bad);font-weight:600}
+
+.verdict{border-radius:10px;padding:12px 16px;margin:14px 0 0;font-weight:600;display:none}
+.verdict.show{display:block}
+.verdict.ok{background:var(--ok-soft);color:var(--ok);border:1px solid #bde0c9}
+.verdict.no{background:var(--bad-soft);color:var(--bad);border:1px solid #efc6c4}
+.verdict.warnbox{background:#fdf6e3;color:#8a6d1f;border:1px solid #ecdcae}
+
+details.sol{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+details.sol > summary{padding:12px 16px;cursor:pointer;font-weight:600;font-size:.93rem;
+  background:#faf7f1;list-style:none;color:var(--brand-deep)}
+details.sol > summary::-webkit-details-marker{display:none}
+details.sol > summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.sol[open] > summary::before{content:"▾ "}
+details.sol .inner{padding:14px 16px;border-top:1px solid var(--line);font-size:.96rem}
+
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.pager{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px;justify-content:center}
+.pager button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);
+  background:#fff;font-size:.78rem;cursor:pointer;font-family:inherit;color:var(--ink2);padding:0}
+.pager button.cur{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+.pager button.done{background:var(--brand-soft);border-color:#bcd9d0;color:var(--brand-deep)}
+.pager button.err{background:var(--bad-soft);border-color:#efc6c4;color:var(--bad)}
+
+.helper{margin-top:20px}
+.helper summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--brand-deep)}
+table.kali{border-collapse:collapse;margin-top:12px;font-size:.82rem}
+table.kali td,table.kali th{border:1px solid var(--line);padding:5px 8px;text-align:center;min-width:34px}
+table.kali th{background:var(--brand-soft);color:var(--brand-deep);font-weight:700}
+table.kali td.diag{background:#faf7f1;font-weight:600}
+
+footer.ft{text-align:center;color:var(--ink3);font-size:.82rem;padding:28px 18px 10px;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:620px){
+  header.top h1{font-size:1.35rem}
+  .card,.topic > .body,.qcard{padding-left:16px;padding-right:16px}
+  .topic > .head{padding-left:16px;padding-right:16px}
+  .qtext{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Math Tutoring by Deni &middot; Persiapan TKA SMP</p>
+    <h1>Bentuk Aljabar</h1>
+    <p class="sub">Mengenal unsur, suku sejenis, penjumlahan, pengurangan, dan penyederhanaan</p>
+    <div class="chips">
+      <span class="chip">Durasi 60 menit</span>
+      <span class="chip">5 sub-topik</span>
+      <span class="chip">100 soal latihan</span>
+      <span class="chip">PG &middot; PGK MCMA &middot; PGK Kategori</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="inner">
+    <button class="on" data-go="p-aturan">Aturan Kelas</button>
+    <button data-go="p-materi">Materi &amp; Contoh</button>
+    <button data-go="p-latihan">Latihan 100 Soal</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ ATURAN ============ -->
+<section class="page on" id="p-aturan">
+  <h2 class="sec">Aturan Kelas</h2>
+  <p class="secsub">Dibaca bersama di awal pertemuan, sebelum masuk materi.</p>
+
+  <div class="card">
+    <ol class="rules">
+      <li><b>Berbicara secara bergantian</b>
+        <span>Tunggu sampai lawan bicara selesai, baru menanggapi. Kalau ingin bertanya di tengah penjelasan, boleh angkat tangan atau tulis di kolom chat dulu.</span></li>
+      <li><b>Meminta izin jika ingin meninggalkan kelas</b>
+        <span>Kalau perlu ke kamar mandi, minum, atau ada keperluan mendadak, sampaikan dulu kepada guru sebelum meninggalkan tempat.</span></li>
+      <li><b>Menyalakan kamera dan mikrofon jika diperlukan</b>
+        <span>Kamera dan mikrofon dinyalakan saat diminta, misalnya ketika menjelaskan jawaban atau saat guru perlu melihat hasil pekerjaan di buku.</span></li>
+    </ol>
+  </div>
+
+  <div class="goal">
+    <h3>Tujuan pertemuan ini</h3>
+    <ul>
+      <li>Mengenali variabel, koefisien, konstanta, dan suku pada bentuk aljabar</li>
+      <li>Membedakan suku sejenis dan suku tidak sejenis</li>
+      <li>Menjumlahkan dan mengurangkan bentuk aljabar dengan benar</li>
+      <li>Menyederhanakan bentuk aljabar dan mengubah soal cerita menjadi bentuk aljabar</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Cara memakai halaman ini</h3>
+    <p style="margin-bottom:10px">Buka tab <b>Materi &amp; Contoh</b> dulu. Setiap sub-topik berisi teori singkat dan <b>2 contoh soal</b> yang sudah ada langkah penyelesaiannya.</p>
+    <p style="margin-bottom:0">Setelah itu masuk ke tab <b>Latihan</b>. Soal muncul <b>satu per satu</b>. Kerjakan dulu, baru tekan <b>Periksa</b>. Kalau masih bingung, buka <b>Lihat langkah penyelesaian</b> di bawah soal. Tidak perlu selesai 100 soal dalam satu pertemuan — kerjakan per sub-topik saja.</p>
+  </div>
+</section>
+
+<!-- ============ MATERI ============ -->
+<section class="page" id="p-materi">
+  <h2 class="sec">Materi &amp; Contoh</h2>
+  <p class="secsub">Teori singkat per sub-topik, masing-masing dengan dua contoh beserta langkah penyelesaiannya.</p>
+
+<!-- ST1 -->
+<div class="topic">
+  <div class="head"><div class="no">Sub-topik 1</div><h3>Mengenal Unsur Bentuk Aljabar</h3></div>
+  <div class="body">
+    <p><b>Bentuk aljabar</b> adalah bentuk matematika yang memuat huruf. Huruf itu mewakili bilangan yang nilainya belum diketahui.</p>
+    <p>Contoh: harga 1 buku belum diketahui, kita tulis saja <span class="exp">x</span>. Maka harga 5 buku ditulis <span class="exp">5x</span>.</p>
+    <div class="keybox">
+      Ada 4 istilah yang harus dihafal:<br>
+      &bull; <b>Variabel</b> — hurufnya. Pada 5x + 3, variabelnya <b>x</b>.<br>
+      &bull; <b>Koefisien</b> — angka yang menempel pada variabel. Pada 5x + 3, koefisien x adalah <b>5</b>.<br>
+      &bull; <b>Konstanta</b> — suku yang tidak punya variabel. Pada 5x + 3, konstantanya <b>3</b>.<br>
+      &bull; <b>Suku</b> — bagian yang dipisahkan oleh tanda + atau &minus;. Pada 5x + 3, ada <b>2 suku</b>.
+    </div>
+    <p><b>Dua hal yang sering keliru:</b></p>
+    <p>1. Tanda minus <b>ikut terbawa</b>. Pada 7y &minus; 4, konstantanya adalah <b>&minus;4</b>, bukan 4.<br>
+       2. Variabel tanpa angka berarti koefisiennya <b>1</b>. Jadi x = 1x, dan &minus;x = &minus;1x.</p>
+
+    <div class="ex"><div class="exh">Contoh 1</div><div class="exb">
+      <div class="q">Tentukan variabel, koefisien, konstanta, dan banyak suku dari <span class="math">4x + 7</span>.</div>
+      <div class="steps">
+        <b>Langkah 1</b> &mdash; Pisahkan sukunya berdasarkan tanda + atau &minus;:<br>
+        4x &nbsp;|&nbsp; +7 &rarr; ada <b>2 suku</b><br><br>
+        <b>Langkah 2</b> &mdash; Cari hurufnya &rarr; variabelnya <b>x</b><br><br>
+        <b>Langkah 3</b> &mdash; Cari angka yang menempel pada x &rarr; koefisiennya <b>4</b><br><br>
+        <b>Langkah 4</b> &mdash; Cari suku tanpa variabel &rarr; konstantanya <b>7</b>
+      </div>
+    </div></div>
+
+    <div class="ex"><div class="exh">Contoh 2</div><div class="exb">
+      <div class="q">Sebutkan semua unsur dari <span class="math">5a &minus; 3b + 2</span>.</div>
+      <div class="steps">
+        <b>Langkah 1</b> &mdash; Pisahkan sukunya:<br>
+        5a &nbsp;|&nbsp; &minus;3b &nbsp;|&nbsp; +2 &rarr; ada <b>3 suku</b><br><br>
+        <b>Langkah 2</b> &mdash; Variabelnya ada dua, yaitu <b>a</b> dan <b>b</b><br><br>
+        <b>Langkah 3</b> &mdash; Koefisien a = <b>5</b>, koefisien b = <b>&minus;3</b><br>
+        (tanda minus ikut menjadi bagian koefisien)<br><br>
+        <b>Langkah 4</b> &mdash; Konstantanya <b>2</b>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ST2 -->
+<div class="topic">
+  <div class="head"><div class="no">Sub-topik 2</div><h3>Suku Sejenis</h3></div>
+  <div class="body">
+    <p>Bentuk aljabar hanya bisa dioperasikan kalau sukunya <b>sejenis</b>. Jadi sub-topik ini adalah kunci untuk semua materi berikutnya.</p>
+    <div class="keybox">
+      Dua suku disebut <b>sejenis</b> jika:<br>
+      &bull; <b>variabelnya sama</b>, dan<br>
+      &bull; <b>pangkatnya sama</b>.<br>
+      Besar kecilnya angka di depan <b>tidak berpengaruh</b>.
+    </div>
+    <p>Gampangnya: anggap variabel itu <b>nama barang</b>.</p>
+    <p>3 apel + 5 apel = 8 apel &nbsp;&rarr;&nbsp; <span class="exp">3a + 5a = 8a</span> &#10004;<br>
+       3 apel + 5 jeruk = ? &nbsp;&rarr;&nbsp; <span class="exp">3a + 5j</span> tidak bisa digabung &#10007;</p>
+    <p>Kesalahan paling sering: menulis <span class="exp">3a + 5b = 8ab</span>. Ini <b>salah</b>, karena apel dan jeruk tidak bisa dijadikan satu nama.</p>
+
+    <div class="ex"><div class="exh">Contoh 1</div><div class="exb">
+      <div class="q">Kelompokkan suku-suku sejenis pada <span class="math">3x + 5y &minus; 2x + y</span>.</div>
+      <div class="steps">
+        <b>Langkah 1</b> &mdash; Tulis semua sukunya beserta tandanya:<br>
+        3x, &nbsp; +5y, &nbsp; &minus;2x, &nbsp; +y<br><br>
+        <b>Langkah 2</b> &mdash; Kumpulkan yang variabelnya sama:<br>
+        Kelompok x &rarr; 3x dan &minus;2x<br>
+        Kelompok y &rarr; 5y dan y<br><br>
+        <b>Langkah 3</b> &mdash; Tulis hasil pengelompokannya:<br>
+        <b>(3x &minus; 2x) + (5y + y)</b><br><br>
+        Catatan: y ditulis tanpa angka, artinya koefisiennya 1.
+      </div>
+    </div></div>
+
+    <div class="ex"><div class="exh">Contoh 2</div><div class="exb">
+      <div class="q">Apakah <span class="math">4a&sup2;</span> dan <span class="math">4a</span> merupakan suku sejenis?</div>
+      <div class="steps">
+        <b>Langkah 1</b> &mdash; Periksa variabelnya: keduanya sama-sama <b>a</b> &#10004;<br><br>
+        <b>Langkah 2</b> &mdash; Periksa pangkatnya:<br>
+        4a&sup2; &rarr; pangkat <b>2</b><br>
+        4a &rarr; pangkat <b>1</b><br><br>
+        <b>Langkah 3</b> &mdash; Pangkatnya berbeda, jadi <b>tidak sejenis</b>.<br>
+        Akibatnya 4a&sup2; + 4a <b>tidak bisa</b> disederhanakan menjadi 8a&sup2; atau 8a.
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ST3 -->
+<div class="topic">
+  <div class="head"><div class="no">Sub-topik 3</div><h3>Penjumlahan Bentuk Aljabar</h3></div>
+  <div class="body">
+    <p>Menjumlahkan bentuk aljabar artinya menjumlahkan <b>koefisien dari suku-suku yang sejenis</b> saja.</p>
+    <div class="keybox">
+      Tiga langkah baku:<br>
+      <b>1.</b> Buka kurung. Kalau tanda di depan kurung <b>plus</b>, semua tanda di dalamnya <b>tidak berubah</b>.<br>
+      <b>2.</b> Kelompokkan suku sejenis.<br>
+      <b>3.</b> Jumlahkan koefisien tiap kelompok. Variabel ditulis ulang apa adanya.
+    </div>
+    <p>Perhatikan: yang dijumlahkan hanya <b>angkanya</b>. Variabelnya tidak ikut dijumlahkan. Jadi 3x + 2x = 5x, <b>bukan</b> 5x&sup2;.</p>
+
+    <div class="ex"><div class="exh">Contoh 1</div><div class="exb">
+      <div class="q">Hitunglah <span class="math">(4x + 3) + (2x + 5)</span>.</div>
+      <div class="steps">
+        <b>Langkah 1</b> &mdash; Buka kurung (tanda plus, tidak ada yang berubah):<br>
+        4x + 3 + 2x + 5<br><br>
+        <b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>
+        (4x + 2x) + (3 + 5)<br><br>
+        <b>Langkah 3</b> &mdash; Jumlahkan koefisiennya:<br>
+        4 + 2 = 6 &rarr; 6x<br>
+        3 + 5 = 8 &rarr; 8<br><br>
+        Hasilnya <b>6x + 8</b>
+      </div>
+    </div></div>
+
+    <div class="ex"><div class="exh">Contoh 2</div><div class="exb">
+      <div class="q">Hitunglah <span class="math">(5a + 2b) + (3a + 4b)</span>.</div>
+      <div class="steps">
+        <b>Langkah 1</b> &mdash; Buka kurung:<br>
+        5a + 2b + 3a + 4b<br><br>
+        <b>Langkah 2</b> &mdash; Kelompokkan suku sejenis (ada dua kelompok: a dan b):<br>
+        (5a + 3a) + (2b + 4b)<br><br>
+        <b>Langkah 3</b> &mdash; Jumlahkan koefisiennya:<br>
+        5 + 3 = 8 &rarr; 8a<br>
+        2 + 4 = 6 &rarr; 6b<br><br>
+        Hasilnya <b>8a + 6b</b><br><br>
+        Jangan digabung menjadi 14ab — a dan b bukan suku sejenis.
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ST4 -->
+<div class="topic">
+  <div class="head"><div class="no">Sub-topik 4</div><h3>Pengurangan Bentuk Aljabar</h3></div>
+  <div class="body">
+    <p>Pengurangan langkahnya sama dengan penjumlahan, tetapi ada <b>satu aturan tambahan</b> yang paling sering membuat jawaban salah.</p>
+    <div class="keybox">
+      Kalau tanda di depan kurung adalah <b>minus</b>, maka <b>semua tanda di dalam kurung berubah</b>:<br><br>
+      &minus;(3x + 5) &nbsp;=&nbsp; &minus;3x <b>&minus;</b> 5<br>
+      &minus;(3x &minus; 5) &nbsp;=&nbsp; &minus;3x <b>+</b> 5<br><br>
+      Ingat: minus bertemu plus jadi <b>minus</b>, minus bertemu minus jadi <b>plus</b>.
+    </div>
+    <p>Jadi kesalahan khasnya adalah hanya mengubah tanda suku pertama, lalu suku kedua dibiarkan. Biasakan menulis ulang bentuknya <b>setelah kurung dibuka</b> sebelum menghitung.</p>
+
+    <div class="ex"><div class="exh">Contoh 1</div><div class="exb">
+      <div class="q">Hitunglah <span class="math">(9x + 7) &minus; (4x + 2)</span>.</div>
+      <div class="steps">
+        <b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua minus, jadi <b>semua</b> tandanya berubah:<br>
+        9x + 7 &minus; 4x &minus; 2<br><br>
+        <b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>
+        (9x &minus; 4x) + (7 &minus; 2)<br><br>
+        <b>Langkah 3</b> &mdash; Hitung koefisiennya:<br>
+        9 &minus; 4 = 5 &rarr; 5x<br>
+        7 &minus; 2 = 5 &rarr; 5<br><br>
+        Hasilnya <b>5x + 5</b>
+      </div>
+    </div></div>
+
+    <div class="ex"><div class="exh">Contoh 2</div><div class="exb">
+      <div class="q">Hitunglah <span class="math">(6a + 3) &minus; (2a &minus; 5)</span>.</div>
+      <div class="steps">
+        <b>Langkah 1</b> &mdash; Buka kurung. Perhatikan suku kedua di dalam kurung bertanda minus:<br>
+        &minus;(2a) &rarr; &minus;2a<br>
+        &minus;(&minus;5) &rarr; <b>+5</b><br>
+        Jadi bentuknya menjadi: 6a + 3 &minus; 2a + 5<br><br>
+        <b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>
+        (6a &minus; 2a) + (3 + 5)<br><br>
+        <b>Langkah 3</b> &mdash; Hitung koefisiennya:<br>
+        6 &minus; 2 = 4 &rarr; 4a<br>
+        3 + 5 = 8 &rarr; 8<br><br>
+        Hasilnya <b>4a + 8</b>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ST5 -->
+<div class="topic">
+  <div class="head"><div class="no">Sub-topik 5</div><h3>Menyederhanakan Bentuk Aljabar &amp; Soal Cerita</h3></div>
+  <div class="body">
+    <p><b>Menyederhanakan</b> berarti menggabungkan semua suku sejenis sampai tidak ada lagi yang bisa digabung. Bedanya dengan sub-topik 3 dan 4: di sini bentuknya <b>sudah tanpa kurung</b>, suku sejenisnya berserakan dan harus dicari sendiri.</p>
+    <div class="keybox">
+      Tipsnya: <b>tandai</b> dulu suku yang sejenis (misalnya dilingkari atau diberi warna berbeda), <b>bawa tandanya ikut serta</b>, baru dikelompokkan.<br><br>
+      4x + 3y &minus; 2x + 5y &rarr; (4x &minus; 2x) + (3y + 5y) = <b>2x + 8y</b>
+    </div>
+    <p>Untuk <b>soal cerita</b>, pola berpikirnya tetap sama: banyak barang menjadi <b>koefisien</b>, jenis barang menjadi <b>variabel</b>.</p>
+
+    <div class="ex"><div class="exh">Contoh 1</div><div class="exb">
+      <div class="q">Sederhanakan <span class="math">7x + 4 &minus; 3x + 2</span>.</div>
+      <div class="steps">
+        <b>Langkah 1</b> &mdash; Tandai suku sejenis beserta tandanya:<br>
+        suku x &rarr; 7x dan &minus;3x<br>
+        konstanta &rarr; +4 dan +2<br><br>
+        <b>Langkah 2</b> &mdash; Kelompokkan:<br>
+        (7x &minus; 3x) + (4 + 2)<br><br>
+        <b>Langkah 3</b> &mdash; Hitung:<br>
+        7 &minus; 3 = 4 &rarr; 4x<br>
+        4 + 2 = 6 &rarr; 6<br><br>
+        Hasilnya <b>4x + 6</b>
+      </div>
+    </div></div>
+
+    <div class="ex"><div class="exh">Contoh 2</div><div class="exb">
+      <div class="q">Harga 1 buku adalah <i>x</i> rupiah dan harga 1 pensil adalah <i>y</i> rupiah.<br>
+      Rina membeli 4 buku dan 3 pensil. Sita membeli 2 buku dan 5 pensil.<br>
+      Tuliskan bentuk aljabar total belanja mereka berdua.</div>
+      <div class="steps">
+        <b>Langkah 1</b> &mdash; Ubah tiap kalimat menjadi bentuk aljabar:<br>
+        Rina: 4 buku dan 3 pensil &rarr; <b>4x + 3y</b><br>
+        Sita: 2 buku dan 5 pensil &rarr; <b>2x + 5y</b><br><br>
+        <b>Langkah 2</b> &mdash; Karena ditanya <i>total berdua</i>, berarti dijumlahkan:<br>
+        (4x + 3y) + (2x + 5y)<br><br>
+        <b>Langkah 3</b> &mdash; Kelompokkan suku sejenis:<br>
+        (4x + 2x) + (3y + 5y)<br><br>
+        <b>Langkah 4</b> &mdash; Hitung koefisiennya:<br>
+        4 + 2 = 6 &rarr; 6x<br>
+        3 + 5 = 8 &rarr; 8y<br><br>
+        Total belanja mereka <b>6x + 8y</b> rupiah.
+      </div>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ LATIHAN ============ -->
+<section class="page" id="p-latihan">
+  <h2 class="sec">Latihan — 100 Soal</h2>
+  <p class="secsub">Setiap sub-topik berisi 20 soal: 12 Pilihan Ganda, 4 PGK MCMA, dan 4 PGK Kategori. Soal ditampilkan satu per satu.</p>
+
+  <div class="toolbar">
+    <select id="selSt">
+      <option value="0">Semua sub-topik (soal 1–100)</option>
+      <option value="1">Sub-topik 1 — Unsur Bentuk Aljabar (1–20)</option>
+      <option value="2">Sub-topik 2 — Suku Sejenis (21–40)</option>
+      <option value="3">Sub-topik 3 — Penjumlahan (41–60)</option>
+      <option value="4">Sub-topik 4 — Pengurangan (61–80)</option>
+      <option value="5">Sub-topik 5 — Menyederhanakan &amp; Soal Cerita (81–100)</option>
+    </select>
+    <button class="btn ghost" id="btnReset">Ulang dari awal</button>
+  </div>
+
+  <div class="progwrap">
+    <div class="progbar"><i id="progFill"></i></div>
+    <div class="progmeta">
+      <span id="progText">0 dari 100 soal dikerjakan</span>
+      <span id="scoreText">Benar: 0</span>
+    </div>
+  </div>
+
+  <div class="qcard" id="qcard"></div>
+
+  <div class="navrow">
+    <button class="btn ghost" id="btnPrev">&larr; Sebelumnya</button>
+    <button class="btn primary" id="btnNext">Berikutnya &rarr;</button>
+  </div>
+
+  <div class="pager" id="pager"></div>
+
+  <details class="helper card">
+    <summary>Alat bantu — tabel perkalian 1–10</summary>
+    <div id="kaliBox"></div>
+    <p style="font-size:.86rem;color:#4b5568;margin:12px 0 0">Boleh dibuka kapan saja saat mengerjakan. Lama-lama akan hafal sendiri karena sering dilihat.</p>
+  </details>
+</section>
+
+</div>
+
+<footer class="ft">
+  Math Tutoring by Deni &middot; Bentuk Aljabar &middot;
+</footer>
+
+<script>
+const QUESTIONS = [{"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>5x + 3</b>, koefisien dari x adalah &hellip;", "opts": ["3", "x", "8", "5"], "ans": 3, "sol": "Koefisien adalah <b>angka yang menempel pada variabel</b>.<br>Pada 5x + 3, angka yang menempel pada x adalah <b>5</b>.", "no": 1}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>7y &minus; 4</b>, konstanta adalah &hellip;", "opts": ["&minus;4", "4", "7y", "7"], "ans": 0, "sol": "Konstanta adalah <b>suku yang tidak memiliki variabel</b>.<br>Pada 7y &minus; 4, suku tanpa variabel adalah <b>&minus;4</b> (tanda minus ikut terbawa).", "no": 2}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>3a + 2b &minus; 5</b>, banyak suku adalah &hellip;", "opts": ["2 suku", "3 suku", "5 suku", "4 suku"], "ans": 1, "sol": "Suku dipisahkan oleh tanda + atau &minus;.<br>3a &nbsp;|&nbsp; 2b &nbsp;|&nbsp; &minus;5 &rarr; ada <b>3 suku</b>.", "no": 3}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>8p &minus; 2</b>, variabel adalah &hellip;", "opts": ["p", "2", "8", "8p"], "ans": 0, "sol": "Variabel adalah <b>huruf</b> yang mewakili bilangan yang belum diketahui.<br>Pada 8p &minus; 2, hurufnya adalah <b>p</b>.", "no": 4}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>&minus;6m + 9</b>, koefisien dari m adalah &hellip;", "opts": ["9", "&minus;6", "6", "m"], "ans": 1, "sol": "Angka yang menempel pada m adalah &minus;6.<br>Ingat: <b>tanda minus ikut menjadi bagian koefisien</b>.", "no": 5}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>4x + 11</b>, konstanta adalah &hellip;", "opts": ["4x", "4", "11", "&minus;11"], "ans": 2, "sol": "Suku tanpa variabel pada 4x + 11 adalah <b>11</b>.", "no": 6}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>2x &minus; 3y</b>, banyak suku adalah &hellip;", "opts": ["2 suku", "4 suku", "1 suku", "3 suku"], "ans": 0, "sol": "2x &nbsp;|&nbsp; &minus;3y &rarr; ada <b>2 suku</b>. Tidak ada konstanta di sini.", "no": 7}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>9 &minus; 5k</b>, koefisien dari k adalah &hellip;", "opts": ["9", "k", "&minus;5", "5"], "ans": 2, "sol": "Angka yang menempel pada k adalah &minus;5.<br>Walaupun ditulis di belakang, tandanya tetap ikut: <b>&minus;5</b>.", "no": 8}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>x&sup2; + 4x &minus; 7</b>, banyak suku adalah &hellip;", "opts": ["1 suku", "4 suku", "3 suku", "2 suku"], "ans": 2, "sol": "x&sup2; &nbsp;|&nbsp; 4x &nbsp;|&nbsp; &minus;7 &rarr; ada <b>3 suku</b>.", "no": 9}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>10 &minus; 3t</b>, konstanta adalah &hellip;", "opts": ["&minus;3", "&minus;10", "3", "10"], "ans": 3, "sol": "Suku tanpa variabel adalah <b>10</b>. Tanda di depannya positif.", "no": 10}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>&minus;x + 8</b>, koefisien dari x adalah &hellip;", "opts": ["8", "1", "0", "&minus;1"], "ans": 3, "sol": "Jika variabel ditulis tanpa angka, koefisiennya adalah 1.<br>Karena ada tanda minus, koefisiennya <b>&minus;1</b>.", "no": 11}, {"st": 1, "type": "pg", "q": "Pada bentuk aljabar <b>6ab &minus; 2a + 5</b>, koefisien dari ab adalah &hellip;", "opts": ["6", "5", "&minus;2", "2"], "ans": 0, "sol": "Suku yang memuat ab adalah 6ab, jadi koefisiennya <b>6</b>.", "no": 12}, {"st": 1, "type": "mcma", "q": "Perhatikan bentuk aljabar <b>4x + 7y &minus; 2</b>.<br>Pilih <b>semua</b> yang merupakan <b>suku</b> dari bentuk tersebut.", "opts": ["4x", "7y", "&minus;2", "4", "x"], "ans": [0, 1, 2], "sol": "Suku dipisahkan oleh tanda + atau &minus;, dan <b>angka beserta variabelnya dihitung sebagai satu kesatuan</b>.<br>4x + 7y &minus; 2 &rarr; sukunya: <b>4x</b>, <b>7y</b>, dan <b>&minus;2</b>.<br>&bull; 4 saja bukan suku, itu koefisien.<br>&bull; x saja bukan suku, itu variabel.", "no": 13}, {"st": 1, "type": "mcma", "q": "Perhatikan bentuk aljabar <b>9a &minus; 4</b>.<br>Pilih <b>semua</b> pernyataan yang <b>benar</b>.", "opts": ["Koefisien a adalah 9", "Konstantanya adalah &minus;4", "Variabelnya adalah a", "Bentuk ini terdiri atas 1 suku", "Konstantanya adalah 4"], "ans": [0, 1, 2], "sol": "&bull; Angka yang menempel pada a = <b>9</b> &rarr; benar.<br>&bull; Suku tanpa variabel = <b>&minus;4</b> &rarr; benar (tanda minus ikut).<br>&bull; Hurufnya a &rarr; benar.<br>&bull; 9a &nbsp;|&nbsp; &minus;4 &rarr; ada <b>2 suku</b>, bukan 1 &rarr; salah.<br>&bull; Konstanta bukan 4, melainkan &minus;4 &rarr; salah.", "no": 14}, {"st": 1, "type": "mcma", "q": "Pilih <b>semua</b> bentuk aljabar yang <b>memiliki konstanta</b>.", "opts": ["3x + 2", "5y", "7 &minus; a", "2p + 3q", "x&sup2; &minus; 1"], "ans": [0, 2, 4], "sol": "Konstanta = suku tanpa variabel.<br>&bull; 3x + 2 &rarr; ada konstanta <b>2</b> &#10004;<br>&bull; 5y &rarr; hanya 1 suku bervariabel, tidak ada konstanta &#10007;<br>&bull; 7 &minus; a &rarr; ada konstanta <b>7</b> &#10004;<br>&bull; 2p + 3q &rarr; kedua suku bervariabel &#10007;<br>&bull; x&sup2; &minus; 1 &rarr; ada konstanta <b>&minus;1</b> &#10004;", "no": 15}, {"st": 1, "type": "mcma", "q": "Pilih <b>semua</b> bentuk aljabar yang terdiri atas <b>tepat dua suku</b>.", "opts": ["3x + 4", "2a + 3b &minus; 1", "5m &minus; 7", "9k", "x + y"], "ans": [0, 2, 4], "sol": "Hitung banyak suku (dipisah tanda + atau &minus;):<br>&bull; 3x + 4 &rarr; 2 suku &#10004;<br>&bull; 2a + 3b &minus; 1 &rarr; 3 suku &#10007;<br>&bull; 5m &minus; 7 &rarr; 2 suku &#10004;<br>&bull; 9k &rarr; 1 suku &#10007;<br>&bull; x + y &rarr; 2 suku &#10004;", "no": 16}, {"st": 1, "type": "kat", "q": "Perhatikan bentuk aljabar <b>6x &minus; 5</b>.<br>Tentukan apakah setiap pernyataan berikut benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "Koefisien x adalah 6", "c": 0}, {"t": "Konstantanya adalah 5", "c": 1}, {"t": "Variabelnya adalah x", "c": 0}, {"t": "Bentuk ini memiliki 2 suku", "c": 0}], "sol": "&bull; Koefisien x = 6 &rarr; <b>Benar</b>.<br>&bull; Konstanta = <b>&minus;5</b>, bukan 5 &rarr; <b>Salah</b>.<br>&bull; Hurufnya x &rarr; <b>Benar</b>.<br>&bull; 6x &nbsp;|&nbsp; &minus;5 &rarr; 2 suku &rarr; <b>Benar</b>.", "no": 17}, {"st": 1, "type": "kat", "q": "Kelompokkan setiap bentuk aljabar berikut berdasarkan <b>banyaknya suku</b>.", "cats": ["Dua suku", "Tiga suku"], "items": [{"t": "4a + 9", "c": 0}, {"t": "2x + 3y &minus; 5", "c": 1}, {"t": "7m &minus; 2n", "c": 0}, {"t": "p + q + r", "c": 1}], "sol": "Hitung suku yang dipisahkan tanda + atau &minus;:<br>&bull; 4a + 9 &rarr; 2 suku<br>&bull; 2x + 3y &minus; 5 &rarr; 3 suku<br>&bull; 7m &minus; 2n &rarr; 2 suku<br>&bull; p + q + r &rarr; 3 suku", "no": 18}, {"st": 1, "type": "kat", "q": "Perhatikan bentuk aljabar <b>&minus;3y + 8</b>.<br>Tentukan apakah setiap pernyataan berikut benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "Koefisien y adalah &minus;3", "c": 0}, {"t": "Konstantanya adalah 8", "c": 0}, {"t": "Koefisien y adalah 3", "c": 1}, {"t": "Bentuk ini tidak memiliki konstanta", "c": 1}], "sol": "&bull; Angka yang menempel pada y adalah <b>&minus;3</b> (tanda minus ikut) &rarr; Benar.<br>&bull; Suku tanpa variabel = <b>8</b> &rarr; Benar.<br>&bull; Bukan 3, melainkan &minus;3 &rarr; Salah.<br>&bull; Konstantanya ada, yaitu 8 &rarr; Salah.", "no": 19}, {"st": 1, "type": "kat", "q": "Perhatikan bentuk aljabar <b>7a &minus; 2b + 9</b>.<br>Kelompokkan setiap bagian berikut sesuai perannya.", "cats": ["Koefisien", "Konstanta", "Variabel"], "items": [{"t": "7", "c": 0}, {"t": "9", "c": 1}, {"t": "a", "c": 2}, {"t": "&minus;2", "c": 0}], "sol": "&bull; <b>7</b> menempel pada a &rarr; Koefisien.<br>&bull; <b>9</b> tidak punya variabel &rarr; Konstanta.<br>&bull; <b>a</b> adalah huruf &rarr; Variabel.<br>&bull; <b>&minus;2</b> menempel pada b &rarr; Koefisien.", "no": 20}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>5x</b> adalah &hellip;", "opts": ["3y", "2x", "5", "x&sup2;"], "ans": 1, "sol": "Suku sejenis harus memiliki <b>variabel yang sama</b> dan <b>pangkat yang sama</b>.<br>5x dan <b>2x</b> sama-sama bervariabel x berpangkat 1 &rarr; sejenis.", "no": 21}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>7a</b> adalah &hellip;", "opts": ["a&sup2;", "7b", "4", "&minus;4a"], "ans": 3, "sol": "Variabelnya sama-sama a berpangkat 1 &rarr; <b>&minus;4a</b> sejenis dengan 7a. Tanda negatif tidak mempengaruhi kesejenisan.", "no": 22}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>3y&sup2;</b> adalah &hellip;", "opts": ["8", "y&sup3;", "8y&sup2;", "3y"], "ans": 2, "sol": "Harus sama variabel <i>dan</i> sama pangkat.<br>3y&sup2; dan <b>8y&sup2;</b> &rarr; variabel y, pangkat 2 &rarr; sejenis.<br>3y pangkatnya 1, jadi tidak sejenis.", "no": 23}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>6pq</b> adalah &hellip;", "opts": ["&minus;2pq", "2q", "6p&sup2;q", "6p"], "ans": 0, "sol": "6pq dan <b>&minus;2pq</b> memuat pasangan variabel yang sama yaitu pq &rarr; sejenis.", "no": 24}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>&minus;9m</b> adalah &hellip;", "opts": ["m", "9", "m&sup2;", "&minus;9n"], "ans": 0, "sol": "<b>m</b> sama dengan 1m, variabelnya m berpangkat 1 &rarr; sejenis dengan &minus;9m.", "no": 25}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>12</b> adalah &hellip;", "opts": ["12x", "x", "&minus;5", "5x"], "ans": 2, "sol": "Konstanta sejenis dengan konstanta.<br>12 dan <b>&minus;5</b> sama-sama tidak memiliki variabel &rarr; sejenis.", "no": 26}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>4ab</b> adalah &hellip;", "opts": ["4a&sup2;b", "7b", "4a", "7ab"], "ans": 3, "sol": "Keduanya memuat ab &rarr; <b>7ab</b> sejenis dengan 4ab.", "no": 27}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>2x&sup3;</b> adalah &hellip;", "opts": ["2x", "2x&sup2;", "3", "&minus;x&sup3;"], "ans": 3, "sol": "Variabel x dengan pangkat 3 pada keduanya &rarr; <b>&minus;x&sup3;</b> sejenis dengan 2x&sup3;.", "no": 28}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>&minus;8k</b> adalah &hellip;", "opts": ["&minus;8", "15", "15k", "k&sup2;"], "ans": 2, "sol": "Sama-sama bervariabel k berpangkat 1 &rarr; <b>15k</b> sejenis dengan &minus;8k.", "no": 29}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>5mn</b> adalah &hellip;", "opts": ["9n", "&minus;9mn", "5m", "5m&sup2;n"], "ans": 1, "sol": "Keduanya memuat mn &rarr; <b>&minus;9mn</b> sejenis dengan 5mn.", "no": 30}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>x</b> adalah &hellip;", "opts": ["&minus;6x", "6", "x&sup2;", "&minus;6y"], "ans": 0, "sol": "x = 1x, variabel x pangkat 1. <b>&minus;6x</b> juga variabel x pangkat 1 &rarr; sejenis.", "no": 31}, {"st": 2, "type": "pg", "q": "Suku yang <b>sejenis</b> dengan <b>&minus;3b&sup2;</b> adalah &hellip;", "opts": ["10b&sup2;", "10b", "&minus;3b", "3b&sup3;"], "ans": 0, "sol": "Variabel b dengan pangkat 2 pada keduanya &rarr; <b>10b&sup2;</b> sejenis dengan &minus;3b&sup2;.", "no": 32}, {"st": 2, "type": "mcma", "q": "Perhatikan bentuk <b>4x + 3y &minus; 7x + 2y &minus; 5</b>.<br>Pilih <b>semua</b> suku yang sejenis dengan <b>4x</b>.", "opts": ["3y", "&minus;7x", "2y", "&minus;5", "4x"], "ans": [1, 4], "sol": "Sejenis dengan 4x berarti bervariabel <b>x berpangkat 1</b>.<br>&bull; &minus;7x &#10004;<br>&bull; 4x &#10004; (suku itu sendiri)<br>&bull; 3y, 2y &rarr; variabel y &#10007;<br>&bull; &minus;5 &rarr; konstanta &#10007;", "no": 33}, {"st": 2, "type": "mcma", "q": "Pilih <b>semua</b> pasangan suku yang <b>sejenis</b>.", "opts": ["5a dan &minus;2a", "3x dan 3y", "7m&sup2; dan &minus;m&sup2;", "4pq dan 9pq", "2k dan 2k&sup2;"], "ans": [0, 2, 3], "sol": "&bull; 5a &amp; &minus;2a &rarr; sama variabel a &#10004;<br>&bull; 3x &amp; 3y &rarr; variabel berbeda &#10007;<br>&bull; 7m&sup2; &amp; &minus;m&sup2; &rarr; sama variabel &amp; pangkat &#10004;<br>&bull; 4pq &amp; 9pq &rarr; sama &#10004;<br>&bull; 2k &amp; 2k&sup2; &rarr; pangkat berbeda &#10007;", "no": 34}, {"st": 2, "type": "mcma", "q": "Perhatikan bentuk <b>6a &minus; 2b + 9a + 5 &minus; 3b</b>.<br>Pilih <b>semua</b> pernyataan yang <b>benar</b>.", "opts": ["6a dan 9a adalah suku sejenis", "&minus;2b dan &minus;3b adalah suku sejenis", "6a dan &minus;2b adalah suku sejenis", "Bentuk ini memiliki 5 suku", "5 adalah konstanta"], "ans": [0, 1, 3, 4], "sol": "&bull; 6a &amp; 9a &rarr; sama variabel a &#10004;<br>&bull; &minus;2b &amp; &minus;3b &rarr; sama variabel b &#10004;<br>&bull; 6a &amp; &minus;2b &rarr; variabel berbeda &#10007;<br>&bull; Sukunya: 6a, &minus;2b, 9a, 5, &minus;3b &rarr; 5 suku &#10004;<br>&bull; 5 tidak punya variabel &rarr; konstanta &#10004;", "no": 35}, {"st": 2, "type": "mcma", "q": "Pilih <b>semua</b> suku yang <b>tidak sejenis</b> dengan <b>5xy</b>.", "opts": ["3xy", "&minus;2x", "7y", "8x&sup2;y", "&minus;xy"], "ans": [1, 2, 3], "sol": "Sejenis dengan 5xy berarti memuat tepat <b>xy</b> (x pangkat 1 dan y pangkat 1).<br>&bull; 3xy dan &minus;xy &rarr; sejenis (jadi bukan jawaban)<br>&bull; &minus;2x &rarr; tidak ada y &#10004; tidak sejenis<br>&bull; 7y &rarr; tidak ada x &#10004; tidak sejenis<br>&bull; 8x&sup2;y &rarr; pangkat x berbeda &#10004; tidak sejenis", "no": 36}, {"st": 2, "type": "kat", "q": "Kelompokkan setiap suku berikut: sejenis atau tidak sejenis dengan <b>8m</b>.", "cats": ["Sejenis", "Tidak sejenis"], "items": [{"t": "&minus;3m", "c": 0}, {"t": "8n", "c": 1}, {"t": "m", "c": 0}, {"t": "8m&sup2;", "c": 1}], "sol": "Sejenis dengan 8m = bervariabel <b>m berpangkat 1</b>.<br>&bull; &minus;3m &rarr; Sejenis<br>&bull; 8n &rarr; variabel beda &rarr; Tidak sejenis<br>&bull; m (= 1m) &rarr; Sejenis<br>&bull; 8m&sup2; &rarr; pangkat beda &rarr; Tidak sejenis", "no": 37}, {"st": 2, "type": "kat", "q": "Kelompokkan setiap pernyataan berikut benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "2p dan 7p adalah suku sejenis", "c": 0}, {"t": "4a&sup2; dan 4a adalah suku sejenis", "c": 1}, {"t": "&minus;6 dan 11 adalah suku sejenis", "c": 0}, {"t": "3xy dan 3yx adalah suku sejenis", "c": 0}], "sol": "&bull; 2p &amp; 7p &rarr; sama variabel &rarr; Benar.<br>&bull; 4a&sup2; &amp; 4a &rarr; pangkat berbeda &rarr; Salah.<br>&bull; Dua konstanta selalu sejenis &rarr; Benar.<br>&bull; xy dan yx adalah hal yang sama (urutan perkalian boleh ditukar) &rarr; Benar.", "no": 38}, {"st": 2, "type": "kat", "q": "Perhatikan bentuk <b>7x&sup2; + 4x &minus; 2x&sup2; + 9 &minus; x</b>.<br>Kelompokkan setiap suku sesuai jenisnya.", "cats": ["Suku x&sup2;", "Suku x", "Konstanta"], "items": [{"t": "7x&sup2;", "c": 0}, {"t": "4x", "c": 1}, {"t": "9", "c": 2}, {"t": "&minus;2x&sup2;", "c": 0}], "sol": "Kelompokkan berdasarkan variabel dan pangkatnya:<br>&bull; 7x&sup2; dan &minus;2x&sup2; &rarr; suku x&sup2;<br>&bull; 4x (dan &minus;x) &rarr; suku x<br>&bull; 9 &rarr; konstanta", "no": 39}, {"st": 2, "type": "kat", "q": "Kelompokkan setiap suku berikut: sejenis atau tidak sejenis dengan <b>&minus;5ab</b>.", "cats": ["Sejenis", "Tidak sejenis"], "items": [{"t": "12ab", "c": 0}, {"t": "&minus;5a", "c": 1}, {"t": "ba", "c": 0}, {"t": "5b", "c": 1}], "sol": "Sejenis dengan &minus;5ab = memuat <b>ab</b>.<br>&bull; 12ab &rarr; Sejenis<br>&bull; &minus;5a &rarr; kurang variabel b &rarr; Tidak sejenis<br>&bull; ba = ab &rarr; Sejenis<br>&bull; 5b &rarr; kurang variabel a &rarr; Tidak sejenis", "no": 40}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(3x + 5) + (2x + 4)</b> adalah &hellip;", "opts": ["7x + 9", "5x + 9", "5x &minus; 9", "14x"], "ans": 1, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>3x + 5 + 2x + 4<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(3x + 2x) + (5 + 4)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>5x + 9</b>", "no": 41}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(4a + 7) + (3a + 2)</b> adalah &hellip;", "opts": ["7a + 9", "16a", "9a + 9", "7a &minus; 9"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>4a + 7 + 3a + 2<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(4a + 3a) + (7 + 2)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>7a + 9</b>", "no": 42}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(5m + 3) + (m + 8)</b> adalah &hellip;", "opts": ["6m + 11", "6m &minus; 11", "17m", "8m + 11"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>5m + 3 + m + 8<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(5m + m) + (3 + 8)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>6m + 11</b>", "no": 43}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(2p + 9) + (6p + 1)</b> adalah &hellip;", "opts": ["10p + 10", "18p", "8p &minus; 10", "8p + 10"], "ans": 3, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>2p + 9 + 6p + 1<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(2p + 6p) + (9 + 1)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>8p + 10</b>", "no": 44}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(3x + 2y) + (4x + 5y)</b> adalah &hellip;", "opts": ["7x + 7y", "9x + 7y", "7x &minus; 7y", "14x"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>3x + 2y + 4x + 5y<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(3x + 4x) + (2y + 5y)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>7x + 7y</b>", "no": 45}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(6a + b) + (2a + 3b)</b> adalah &hellip;", "opts": ["8a &minus; 4b", "10a + 4b", "8a + 4b", "12a"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>6a + b + 2a + 3b<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(6a + 2a) + (b + 3b)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>8a + 4b</b>", "no": 46}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(7k + 4) + (&minus;2k + 5)</b> adalah &hellip;", "opts": ["5k &minus; 9", "7k + 9", "5k + 9", "14k"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>7k + 4 &minus; 2k + 5<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(7k &minus; 2k) + (4 + 5)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>5k + 9</b>", "no": 47}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(4x &minus; 3) + (2x + 8)</b> adalah &hellip;", "opts": ["6x + 5", "11x", "8x + 5", "6x &minus; 5"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>4x &minus; 3 + 2x + 8<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(4x + 2x) + (&minus;3 + 8)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>6x + 5</b>", "no": 48}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(5y + 6) + (3y &minus; 2)</b> adalah &hellip;", "opts": ["12y", "8y + 4", "10y + 4", "8y &minus; 4"], "ans": 1, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>5y + 6 + 3y &minus; 2<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(5y + 3y) + (6 &minus; 2)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>8y + 4</b>", "no": 49}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(2a + 4b) + (5a &minus; b)</b> adalah &hellip;", "opts": ["10a", "9a + 3b", "7a &minus; 3b", "7a + 3b"], "ans": 3, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>2a + 4b + 5a &minus; b<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(2a + 5a) + (4b &minus; b)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>7a + 3b</b>", "no": 50}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(8n &minus; 5) + (&minus;3n + 9)</b> adalah &hellip;", "opts": ["9n", "7n + 4", "5n + 4", "5n &minus; 4"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>8n &minus; 5 &minus; 3n + 9<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(8n &minus; 3n) + (&minus;5 + 9)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>5n + 4</b>", "no": 51}, {"st": 3, "type": "pg", "q": "Hasil dari <b>(x + 2y + 3) + (4x + y + 5)</b> adalah &hellip;", "opts": ["7x + 3y + 8", "5x + 3y &minus; 8", "16x", "5x + 3y + 8"], "ans": 3, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Tanda di depan kurung kedua positif, jadi suku-sukunya <b>tidak berubah tanda</b>:<br>x + 2y + 3 + 4x + y + 5<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(x + 4x) + (2y + y) + (3 + 5)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>5x + 3y + 8</b>", "no": 52}, {"st": 3, "type": "mcma", "q": "Pilih <b>semua</b> penjumlahan yang hasilnya <b>7x + 9</b>.", "opts": ["(3x + 4) + (4x + 5)", "(5x + 2) + (2x + 7)", "(6x + 9) + (x)", "(2x + 3) + (5x + 5)", "(4x + 6) + (3x + 1)"], "ans": [0, 1, 2], "sol": "Jumlahkan masing-masing:<br>&bull; (3x + 4) + (4x + 5) = 7x + 9 &#10004;<br>&bull; (5x + 2) + (2x + 7) = 7x + 9 &#10004;<br>&bull; (6x + 9) + (x) = 7x + 9 &#10004;<br>&bull; (2x + 3) + (5x + 5) = 7x + <b>8</b> &#10007;<br>&bull; (4x + 6) + (3x + 1) = 7x + <b>7</b> &#10007;", "no": 53}, {"st": 3, "type": "mcma", "q": "Perhatikan penjumlahan <b>(5a + 3b) + (2a + 6b)</b>.<br>Pilih <b>semua</b> pernyataan yang <b>benar</b>.", "opts": ["Suku a dijumlahkan: 5a + 2a = 7a", "Suku b dijumlahkan: 3b + 6b = 9b", "Hasil akhirnya 7a + 9b", "Hasil akhirnya 16ab", "5a dan 3b dapat langsung dijumlahkan"], "ans": [0, 1, 2], "sol": "&bull; 5a + 2a = 7a &#10004;<br>&bull; 3b + 6b = 9b &#10004;<br>&bull; Hasil: 7a + 9b &#10004;<br>&bull; 16ab salah &mdash; suku tidak sejenis tidak boleh digabung &#10007;<br>&bull; 5a dan 3b tidak sejenis, tidak bisa dijumlahkan &#10007;", "no": 54}, {"st": 3, "type": "mcma", "q": "Pilih <b>semua</b> hasil penjumlahan yang <b>benar</b>.", "opts": ["(2x + 1) + (3x + 4) = 5x + 5", "(4m + 7) + (m + 2) = 5m + 9", "(6p + 3) + (2p + 5) = 8p + 8", "(3y + 2) + (4y + 6) = 7y + 9", "(a + b) + (2a + 3b) = 3a + 4b"], "ans": [0, 1, 2, 4], "sol": "&bull; 2x+3x = 5x, 1+4 = 5 &rarr; 5x + 5 &#10004;<br>&bull; 4m+m = 5m, 7+2 = 9 &rarr; 5m + 9 &#10004;<br>&bull; 6p+2p = 8p, 3+5 = 8 &rarr; 8p + 8 &#10004;<br>&bull; 3y+4y = 7y, 2+6 = <b>8</b> bukan 9 &#10007;<br>&bull; a+2a = 3a, b+3b = 4b &rarr; 3a + 4b &#10004;", "no": 55}, {"st": 3, "type": "mcma", "q": "Ani membeli 3 buku dan 2 pensil. Budi membeli 4 buku dan 5 pensil.<br>Jika harga 1 buku = <i>x</i> dan harga 1 pensil = <i>y</i>, pilih <b>semua</b> pernyataan yang benar.", "opts": ["Belanja Ani = 3x + 2y", "Belanja Budi = 4x + 5y", "Total belanja keduanya = 7x + 7y", "Total belanja keduanya = 14xy", "Total buku mereka 7 buah"], "ans": [0, 1, 2, 4], "sol": "&bull; Ani: 3 buku &rarr; 3x, 2 pensil &rarr; 2y &#10004;<br>&bull; Budi: 4x + 5y &#10004;<br>&bull; Total = (3x + 2y) + (4x + 5y) = 7x + 7y &#10004;<br>&bull; 14xy salah, suku tidak sejenis tidak digabung &#10007;<br>&bull; Buku: 3 + 4 = 7 &#10004;", "no": 56}, {"st": 3, "type": "kat", "q": "Tentukan apakah setiap hasil penjumlahan berikut benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "(2a + 5) + (3a + 1) = 5a + 6", "c": 0}, {"t": "(4x + 3) + (2x + 6) = 6x + 9", "c": 0}, {"t": "(5m + 2) + (m + 4) = 6m + 8", "c": 1}, {"t": "(3p + 7) + (4p + 2) = 7p + 9", "c": 0}], "sol": "&bull; 2a+3a = 5a, 5+1 = 6 &rarr; Benar.<br>&bull; 4x+2x = 6x, 3+6 = 9 &rarr; Benar.<br>&bull; 5m+m = 6m, 2+4 = <b>6</b> bukan 8 &rarr; Salah.<br>&bull; 3p+4p = 7p, 7+2 = 9 &rarr; Benar.", "no": 57}, {"st": 3, "type": "kat", "q": "Kelompokkan setiap penjumlahan berikut berdasarkan hasilnya.", "cats": ["Hasilnya 6x + 8", "Hasilnya 6x + 10"], "items": [{"t": "(2x + 3) + (4x + 5)", "c": 0}, {"t": "(x + 6) + (5x + 4)", "c": 1}, {"t": "(3x + 1) + (3x + 7)", "c": 0}, {"t": "(4x + 2) + (2x + 8)", "c": 1}], "sol": "&bull; (2x+3)+(4x+5) = 6x + 8<br>&bull; (x+6)+(5x+4) = 6x + 10<br>&bull; (3x+1)+(3x+7) = 6x + 8<br>&bull; (4x+2)+(2x+8) = 6x + 10", "no": 58}, {"st": 3, "type": "kat", "q": "Perhatikan penjumlahan <b>(4x + 2y) + (3x + 5y)</b>.<br>Tentukan benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "Suku x: 4x + 3x = 7x", "c": 0}, {"t": "Suku y: 2y + 5y = 7y", "c": 0}, {"t": "Hasilnya 7x + 7y", "c": 0}, {"t": "Hasilnya 14xy", "c": 1}], "sol": "Kelompokkan: (4x + 3x) + (2y + 5y) = 7x + 7y.<br>Suku x dan suku y <b>tidak boleh digabung</b> karena tidak sejenis, jadi 14xy salah.", "no": 59}, {"st": 3, "type": "kat", "q": "Tentukan apakah setiap hasil penjumlahan berikut benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "(5a + 2b) + (a + 3b) = 6a + 5b", "c": 0}, {"t": "(2p + 4q) + (3p + q) = 5p + 5q", "c": 0}, {"t": "(7m + 3n) + (2m + 4n) = 9m + 6n", "c": 1}, {"t": "(x + y) + (x + y) = 2x + 2y", "c": 0}], "sol": "&bull; 5a+a = 6a, 2b+3b = 5b &rarr; Benar.<br>&bull; 2p+3p = 5p, 4q+q = 5q &rarr; Benar.<br>&bull; 7m+2m = 9m, 3n+4n = <b>7n</b> bukan 6n &rarr; Salah.<br>&bull; x+x = 2x, y+y = 2y &rarr; Benar.", "no": 60}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(7x + 9) &minus; (3x + 4)</b> adalah &hellip;", "opts": ["6x + 5", "9x", "4x + 5", "4x &minus; 5"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>7x + 9 &minus; 3x &minus; 4<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(7x &minus; 3x) + (9 &minus; 4)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>4x + 5</b>", "no": 61}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(8a + 5) &minus; (2a + 3)</b> adalah &hellip;", "opts": ["6a + 2", "8a + 2", "8a", "6a &minus; 2"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>8a + 5 &minus; 2a &minus; 3<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(8a &minus; 2a) + (5 &minus; 3)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>6a + 2</b>", "no": 62}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(9m + 7) &minus; (4m + 10)</b> adalah &hellip;", "opts": ["7m &minus; 3", "2m", "5m &minus; 3", "5m + 3"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>9m + 7 &minus; 4m &minus; 10<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(9m &minus; 4m) + (7 &minus; 10)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>5m &minus; 3</b>", "no": 63}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(6p + 2) &minus; (p + 8)</b> adalah &hellip;", "opts": ["-p", "5p + 6", "5p &minus; 6", "7p &minus; 6"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>6p + 2 &minus; p &minus; 8<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(6p &minus; p) + (2 &minus; 8)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>5p &minus; 6</b>", "no": 64}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(7x + 5y) &minus; (2x + 3y)</b> adalah &hellip;", "opts": ["5x + 2y", "5x &minus; 2y", "7x", "7x + 2y"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>7x + 5y &minus; 2x &minus; 3y<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(7x &minus; 2x) + (5y &minus; 3y)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>5x + 2y</b>", "no": 65}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(9a + 4b) &minus; (3a + 6b)</b> adalah &hellip;", "opts": ["4a", "6a + 2b", "6a &minus; 2b", "8a &minus; 2b"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>9a + 4b &minus; 3a &minus; 6b<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(9a &minus; 3a) + (4b &minus; 6b)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>6a &minus; 2b</b>", "no": 66}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(5k + 8) &minus; (&minus;2k + 3)</b> adalah &hellip;", "opts": ["7k + 5", "12k", "9k + 5", "7k &minus; 5"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>5k + 8 + 2k &minus; 3<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(5k + 2k) + (8 &minus; 3)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>7k + 5</b>", "no": 67}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(4x &minus; 6) &minus; (2x &minus; 9)</b> adalah &hellip;", "opts": ["4x + 3", "5x", "2x &minus; 3", "2x + 3"], "ans": 3, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>4x &minus; 6 &minus; 2x + 9<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(4x &minus; 2x) + (&minus;6 + 9)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>2x + 3</b>", "no": 68}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(10y + 3) &minus; (4y &minus; 5)</b> adalah &hellip;", "opts": ["6y + 8", "6y &minus; 8", "14y", "8y + 8"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>10y + 3 &minus; 4y + 5<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(10y &minus; 4y) + (3 + 5)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>6y + 8</b>", "no": 69}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(8a + 7b) &minus; (8a + 2b)</b> adalah &hellip;", "opts": ["-5b", "7b", "5b", "4b"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>8a + 7b &minus; 8a &minus; 2b<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(8a &minus; 8a) + (7b &minus; 2b)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>5b</b>", "no": 70}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(12n &minus; 4) &minus; (5n &minus; 4)</b> adalah &hellip;", "opts": ["6n", "7n", "9n", "-7n"], "ans": 1, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>12n &minus; 4 &minus; 5n + 4<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(12n &minus; 5n) + (&minus;4 + 4)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>7n</b>", "no": 71}, {"st": 4, "type": "pg", "q": "Hasil dari <b>(3x + 2y + 7) &minus; (x + 5y + 2)</b> adalah &hellip;", "opts": ["2x &minus; 3y + 5", "4x", "2x &minus; 3y &minus; 5", "4x &minus; 3y + 5"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Buka kurung. Karena tanda di depan kurung kedua adalah minus, <b>setiap suku di dalamnya berubah tanda</b>:<br>3x + 2y + 7 &minus; x &minus; 5y &minus; 2<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(3x &minus; x) + (2y &minus; 5y) + (7 &minus; 2)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>2x &minus; 3y + 5</b>", "no": 72}, {"st": 4, "type": "mcma", "q": "Perhatikan pengurangan <b>(8x + 5) &minus; (3x + 2)</b>.<br>Pilih <b>semua</b> pernyataan yang <b>benar</b>.", "opts": ["Setelah kurung dibuka menjadi 8x + 5 &minus; 3x &minus; 2", "Suku x: 8x &minus; 3x = 5x", "Konstanta: 5 &minus; 2 = 3", "Hasilnya 5x + 3", "Setelah kurung dibuka menjadi 8x + 5 &minus; 3x + 2"], "ans": [0, 1, 2, 3], "sol": "Tanda minus di depan kurung mengubah <b>semua</b> tanda di dalamnya:<br>(8x + 5) &minus; (3x + 2) = 8x + 5 &minus; 3x &minus; 2<br>&rarr; (8x &minus; 3x) + (5 &minus; 2) = <b>5x + 3</b><br>Pilihan terakhir salah karena +2 seharusnya menjadi &minus;2.", "no": 73}, {"st": 4, "type": "mcma", "q": "Pilih <b>semua</b> hasil pengurangan yang <b>benar</b>.", "opts": ["(6a + 8) &minus; (2a + 3) = 4a + 5", "(9x + 4) &minus; (5x + 1) = 4x + 3", "(7m + 2) &minus; (3m + 6) = 4m &minus; 4", "(5p + 9) &minus; (p + 9) = 4p", "(8y + 3) &minus; (2y + 7) = 6y + 4"], "ans": [0, 1, 2, 3], "sol": "&bull; 6a&minus;2a = 4a, 8&minus;3 = 5 &#10004;<br>&bull; 9x&minus;5x = 4x, 4&minus;1 = 3 &#10004;<br>&bull; 7m&minus;3m = 4m, 2&minus;6 = &minus;4 &#10004;<br>&bull; 5p&minus;p = 4p, 9&minus;9 = 0 &#10004;<br>&bull; 8y&minus;2y = 6y, 3&minus;7 = <b>&minus;4</b> bukan +4 &#10007;", "no": 74}, {"st": 4, "type": "mcma", "q": "Pilih <b>semua</b> pengurangan yang hasilnya <b>5x &minus; 2</b>.", "opts": ["(8x + 3) &minus; (3x + 5)", "(9x &minus; 1) &minus; (4x + 1)", "(7x + 4) &minus; (2x + 6)", "(6x + 2) &minus; (x + 4)", "(5x + 2) &minus; (2)"], "ans": [0, 1, 2, 3], "sol": "&bull; (8x+3)&minus;(3x+5) = 5x &minus; 2 &#10004;<br>&bull; (9x&minus;1)&minus;(4x+1) = 5x &minus; 2 &#10004;<br>&bull; (7x+4)&minus;(2x+6) = 5x &minus; 2 &#10004;<br>&bull; (6x+2)&minus;(x+4) = 5x &minus; 2 &#10004;<br>&bull; (5x+2)&minus;(2) = 5x + 0 = <b>5x</b> &#10007;", "no": 75}, {"st": 4, "type": "mcma", "q": "Kesalahan paling sering saat mengurangkan bentuk aljabar.<br>Pilih <b>semua</b> pernyataan yang <b>benar</b>.", "opts": ["Tanda minus di depan kurung mengubah tanda semua suku di dalamnya", "&minus;(2x + 3) sama dengan &minus;2x &minus; 3", "&minus;(4a &minus; 5) sama dengan &minus;4a + 5", "&minus;(2x + 3) sama dengan &minus;2x + 3", "Suku tidak sejenis boleh langsung dikurangkan"], "ans": [0, 1, 2], "sol": "&bull; Benar, itu aturan utamanya.<br>&bull; &minus;(2x + 3) = &minus;2x &minus; 3 &#10004;<br>&bull; &minus;(4a &minus; 5) = &minus;4a + 5 &#10004; (minus bertemu minus jadi plus)<br>&bull; &minus;2x + 3 salah, karena +3 seharusnya menjadi &minus;3 &#10007;<br>&bull; Suku tidak sejenis <b>tidak boleh</b> dioperasikan &#10007;", "no": 76}, {"st": 4, "type": "kat", "q": "Tentukan apakah setiap hasil pengurangan berikut benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "(7a + 6) &minus; (2a + 4) = 5a + 2", "c": 0}, {"t": "(9x + 1) &minus; (4x + 3) = 5x + 2", "c": 1}, {"t": "(8m + 5) &minus; (3m &minus; 2) = 5m + 7", "c": 0}, {"t": "(6p &minus; 4) &minus; (2p &minus; 9) = 4p + 5", "c": 0}], "sol": "&bull; 7a&minus;2a = 5a, 6&minus;4 = 2 &rarr; Benar.<br>&bull; 9x&minus;4x = 5x, 1&minus;3 = <b>&minus;2</b> bukan +2 &rarr; Salah.<br>&bull; 8m&minus;3m = 5m, 5&minus;(&minus;2) = 5+2 = 7 &rarr; Benar.<br>&bull; 6p&minus;2p = 4p, &minus;4&minus;(&minus;9) = &minus;4+9 = 5 &rarr; Benar.", "no": 77}, {"st": 4, "type": "kat", "q": "Kelompokkan setiap bentuk berikut berdasarkan hasil pembukaan kurungnya.", "cats": ["Menjadi &minus;3x &minus; 5", "Menjadi &minus;3x + 5"], "items": [{"t": "&minus;(3x + 5)", "c": 0}, {"t": "&minus;(3x &minus; 5)", "c": 1}, {"t": "&minus;3x &minus; 5", "c": 0}, {"t": "5 &minus; 3x", "c": 1}], "sol": "Tanda minus di depan kurung membalik semua tanda:<br>&bull; &minus;(3x + 5) = &minus;3x &minus; 5<br>&bull; &minus;(3x &minus; 5) = &minus;3x + 5<br>&bull; &minus;3x &minus; 5 memang sudah terbuka<br>&bull; 5 &minus; 3x sama dengan &minus;3x + 5 (urutan boleh ditukar)", "no": 78}, {"st": 4, "type": "kat", "q": "Perhatikan pengurangan <b>(9a + 4b) &minus; (3a + 6b)</b>.<br>Tentukan benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "Suku a: 9a &minus; 3a = 6a", "c": 0}, {"t": "Suku b: 4b &minus; 6b = &minus;2b", "c": 0}, {"t": "Hasilnya 6a &minus; 2b", "c": 0}, {"t": "Hasilnya 6a + 2b", "c": 1}], "sol": "Buka kurung: 9a + 4b &minus; 3a &minus; 6b<br>Kelompokkan: (9a &minus; 3a) + (4b &minus; 6b) = <b>6a &minus; 2b</b><br>4b &minus; 6b bernilai negatif karena yang dikurangi lebih kecil.", "no": 79}, {"st": 4, "type": "kat", "q": "Tentukan apakah setiap hasil pengurangan berikut benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "(5x + 7) &minus; (5x + 2) = 5", "c": 0}, {"t": "(4m + 3) &minus; (4m + 3) = 0", "c": 0}, {"t": "(6y + 8) &minus; (2y + 8) = 4y + 16", "c": 1}, {"t": "(10k &minus; 5) &minus; (3k &minus; 5) = 7k", "c": 0}], "sol": "&bull; 5x&minus;5x = 0, 7&minus;2 = 5 &rarr; hasil 5 &rarr; Benar.<br>&bull; Bentuk yang sama dikurangkan sendiri = 0 &rarr; Benar.<br>&bull; 8 &minus; 8 = <b>0</b>, bukan 16 &rarr; Salah (ini kesalahan menjumlahkan, bukan mengurangkan).<br>&bull; 10k&minus;3k = 7k, &minus;5&minus;(&minus;5) = 0 &rarr; Benar.", "no": 80}, {"st": 5, "type": "pg", "q": "Bentuk sederhana dari <b>4x + 3y &minus; 2x + 5y</b> adalah &hellip;", "opts": ["2x &minus; 8y", "2x + 8y", "4x + 8y", "10x"], "ans": 1, "sol": "<b>Langkah 1</b> &mdash; Tandai suku-suku yang sejenis (variabel dan pangkatnya sama).<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(4x &minus; 2x) + (3y + 5y)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>2x + 8y</b>", "no": 81}, {"st": 5, "type": "pg", "q": "Bentuk sederhana dari <b>7a &minus; 3 + 2a + 8</b> adalah &hellip;", "opts": ["11a + 5", "14a", "9a + 5", "9a &minus; 5"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Tandai suku-suku yang sejenis (variabel dan pangkatnya sama).<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(7a + 2a) + (&minus;3 + 8)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>9a + 5</b>", "no": 82}, {"st": 5, "type": "pg", "q": "Bentuk sederhana dari <b>5m + 9 &minus; 2m &minus; 4</b> adalah &hellip;", "opts": ["8m", "3m &minus; 5", "3m + 5", "5m + 5"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Tandai suku-suku yang sejenis (variabel dan pangkatnya sama).<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(5m &minus; 2m) + (9 &minus; 4)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>3m + 5</b>", "no": 83}, {"st": 5, "type": "pg", "q": "Bentuk sederhana dari <b>6p &minus; 2q + 3p + 7q</b> adalah &hellip;", "opts": ["9p + 5q", "9p &minus; 5q", "14p", "11p + 5q"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Tandai suku-suku yang sejenis (variabel dan pangkatnya sama).<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(6p + 3p) + (&minus;2q + 7q)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>9p + 5q</b>", "no": 84}, {"st": 5, "type": "pg", "q": "Bentuk sederhana dari <b>2x + 8 + 5x &minus; 3</b> adalah &hellip;", "opts": ["7x &minus; 5", "9x + 5", "7x + 5", "12x"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Tandai suku-suku yang sejenis (variabel dan pangkatnya sama).<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(2x + 5x) + (8 &minus; 3)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>7x + 5</b>", "no": 85}, {"st": 5, "type": "pg", "q": "Bentuk sederhana dari <b>10k &minus; 4 &minus; 6k + 9</b> adalah &hellip;", "opts": ["4k &minus; 5", "6k + 5", "9k", "4k + 5"], "ans": 3, "sol": "<b>Langkah 1</b> &mdash; Tandai suku-suku yang sejenis (variabel dan pangkatnya sama).<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(10k &minus; 6k) + (&minus;4 + 9)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>4k + 5</b>", "no": 86}, {"st": 5, "type": "pg", "q": "Bentuk sederhana dari <b>3a + 5b &minus; a &minus; 2b</b> adalah &hellip;", "opts": ["2a + 3b", "4a + 3b", "5a", "2a &minus; 3b"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Tandai suku-suku yang sejenis (variabel dan pangkatnya sama).<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(3a &minus; a) + (5b &minus; 2b)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>2a + 3b</b>", "no": 87}, {"st": 5, "type": "pg", "q": "Bentuk sederhana dari <b>9y &minus; 2 &minus; 4y &minus; 6</b> adalah &hellip;", "opts": ["5y + 8", "7y &minus; 8", "5y &minus; 8", "-3y"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Tandai suku-suku yang sejenis (variabel dan pangkatnya sama).<br><br><b>Langkah 2</b> &mdash; Kelompokkan suku sejenis:<br>(9y &minus; 4y) + (&minus;2 &minus; 6)<br><br><b>Langkah 3</b> &mdash; Jumlahkan koefisien tiap kelompok:<br><b>5y &minus; 8</b>", "no": 88}, {"st": 5, "type": "pg", "q": "Umur Rani <i>x</i> tahun. Umur kakaknya 5 tahun lebih tua daripada Rani.<br>Bentuk aljabar yang menyatakan <b>jumlah umur mereka</b> adalah &hellip;", "opts": ["5x", "2x &minus; 5", "2x + 5", "x + 5"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Tulis masing-masing umur:<br>Umur Rani = x<br>Umur kakak = x + 5<br><br><b>Langkah 2</b> &mdash; Jumlahkan:<br>x + (x + 5)<br><br><b>Langkah 3</b> &mdash; Gabungkan suku sejenis:<br>(x + x) + 5 = <b>2x + 5</b>", "no": 89}, {"st": 5, "type": "pg", "q": "Harga 1 buku <i>x</i> rupiah dan harga 1 pulpen <i>y</i> rupiah.<br>Ani membeli 3 buku dan 2 pulpen, Budi membeli 2 buku dan 4 pulpen.<br>Bentuk aljabar <b>total belanja mereka berdua</b> adalah &hellip;", "opts": ["11xy", "6x + 5y", "5x + 6y", "5x + 8y"], "ans": 2, "sol": "<b>Langkah 1</b> &mdash; Tulis belanja masing-masing:<br>Ani = 3x + 2y<br>Budi = 2x + 4y<br><br><b>Langkah 2</b> &mdash; Jumlahkan:<br>(3x + 2y) + (2x + 4y)<br><br><b>Langkah 3</b> &mdash; Gabungkan suku sejenis:<br>(3x + 2x) + (2y + 4y) = <b>5x + 6y</b><br><br>Ingat: x dan y <b>tidak boleh digabung</b> menjadi xy.", "no": 90}, {"st": 5, "type": "pg", "q": "Sebuah persegi panjang memiliki panjang (<i>x</i> + 3) cm dan lebar <i>x</i> cm.<br>Bentuk aljabar <b>keliling</b> persegi panjang tersebut adalah &hellip;", "opts": ["4x + 6", "x&sup2; + 3x", "4x + 3", "2x + 6"], "ans": 0, "sol": "<b>Langkah 1</b> &mdash; Rumus keliling: K = 2 &times; (panjang + lebar)<br><br><b>Langkah 2</b> &mdash; Substitusi:<br>K = 2 &times; ((x + 3) + x)<br>K = 2 &times; (2x + 3)<br><br><b>Langkah 3</b> &mdash; Kalikan:<br>K = <b>4x + 6</b> cm", "no": 91}, {"st": 5, "type": "pg", "q": "Ardi memiliki 5<i>a</i> kelereng. Ia diberi 3<i>a</i> kelereng oleh ayahnya, lalu memberikan 2<i>a</i> kelereng kepada adiknya.<br>Banyak kelereng Ardi sekarang adalah &hellip;", "opts": ["6a + 1", "10a", "4a", "6a"], "ans": 3, "sol": "<b>Langkah 1</b> &mdash; Tulis bentuknya:<br>5a + 3a &minus; 2a<br><br><b>Langkah 2</b> &mdash; Semua suku sejenis (sama-sama a), jumlahkan koefisiennya:<br>5 + 3 &minus; 2 = 6<br><br><b>Langkah 3</b> &mdash; Hasilnya <b>6a</b> kelereng", "no": 92}, {"st": 5, "type": "mcma", "q": "Pilih <b>semua</b> bentuk yang <b>senilai</b> dengan <b>5x + 7</b>.", "opts": ["2x + 3x + 7", "8x + 7 &minus; 3x", "5x + 4 + 3", "3x + 7 + 2x", "5x + 7x"], "ans": [0, 1, 2, 3], "sol": "&bull; 2x + 3x + 7 = 5x + 7 &#10004;<br>&bull; 8x &minus; 3x + 7 = 5x + 7 &#10004;<br>&bull; 5x + (4 + 3) = 5x + 7 &#10004;<br>&bull; (3x + 2x) + 7 = 5x + 7 &#10004;<br>&bull; 5x + 7x = 12x &rarr; konstantanya hilang &#10007;", "no": 93}, {"st": 5, "type": "mcma", "q": "Perhatikan bentuk <b>6a + 4b &minus; 2a + b</b>.<br>Pilih <b>semua</b> pernyataan yang <b>benar</b>.", "opts": ["Suku a: 6a &minus; 2a = 4a", "Suku b: 4b + b = 5b", "Bentuk sederhananya 4a + 5b", "Bentuk sederhananya 9ab", "Bentuk ini memiliki 4 suku"], "ans": [0, 1, 2, 4], "sol": "&bull; 6a &minus; 2a = 4a &#10004;<br>&bull; 4b + b = 5b (ingat b = 1b) &#10004;<br>&bull; Hasil: 4a + 5b &#10004;<br>&bull; 9ab salah, suku tidak sejenis tidak digabung &#10007;<br>&bull; Sukunya: 6a, 4b, &minus;2a, b &rarr; 4 suku &#10004;", "no": 94}, {"st": 5, "type": "mcma", "q": "Keliling sebuah segitiga memiliki sisi-sisi <i>x</i>, (<i>x</i> + 2), dan (2<i>x</i> &minus; 1) cm.<br>Pilih <b>semua</b> pernyataan yang <b>benar</b>.", "opts": ["Kelilingnya = x + (x + 2) + (2x &minus; 1)", "Suku x: x + x + 2x = 4x", "Konstanta: 2 &minus; 1 = 1", "Kelilingnya = 4x + 1", "Kelilingnya = 4x + 3"], "ans": [0, 1, 2, 3], "sol": "Keliling = jumlah semua sisi:<br>x + (x + 2) + (2x &minus; 1)<br>= (x + x + 2x) + (2 &minus; 1)<br>= <b>4x + 1</b> cm<br>Pilihan 4x + 3 salah karena konstantanya dijumlahkan, padahal 2 &minus; 1 = 1.", "no": 95}, {"st": 5, "type": "mcma", "q": "Pilih <b>semua</b> bentuk yang <b>sudah paling sederhana</b> (tidak bisa disederhanakan lagi).", "opts": ["3x + 5y", "7a &minus; 2", "4m + 3m", "2p + 9 &minus; 4", "x + y + z"], "ans": [0, 1, 4], "sol": "Sebuah bentuk masih bisa disederhanakan jika <b>masih ada suku sejenis</b>.<br>&bull; 3x + 5y &rarr; tidak sejenis &#10004; sudah sederhana<br>&bull; 7a &minus; 2 &rarr; sudah sederhana &#10004;<br>&bull; 4m + 3m &rarr; masih bisa jadi 7m &#10007;<br>&bull; 2p + 9 &minus; 4 &rarr; 9 &minus; 4 masih bisa dihitung &#10007;<br>&bull; x + y + z &rarr; sudah sederhana &#10004;", "no": 96}, {"st": 5, "type": "kat", "q": "Tentukan apakah setiap penyederhanaan berikut benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "3x + 5x = 8x", "c": 0}, {"t": "4a + 3b = 7ab", "c": 1}, {"t": "9m &minus; 2m + 4 = 7m + 4", "c": 0}, {"t": "2p + 6 = 8p", "c": 1}], "sol": "&bull; 3x + 5x = 8x &rarr; Benar (suku sejenis).<br>&bull; 4a + 3b tidak sejenis, tidak bisa digabung &rarr; Salah.<br>&bull; (9m &minus; 2m) + 4 = 7m + 4 &rarr; Benar.<br>&bull; 2p dan 6 tidak sejenis &rarr; Salah.", "no": 97}, {"st": 5, "type": "kat", "q": "Kelompokkan setiap bentuk berikut berdasarkan bentuk sederhananya.", "cats": ["Menjadi 7x + 5", "Menjadi 7x + 3"], "items": [{"t": "4x + 2 + 3x + 3", "c": 0}, {"t": "5x + 8 + 2x &minus; 5", "c": 1}, {"t": "9x &minus; 2x + 5", "c": 0}, {"t": "6x + 1 + x + 2", "c": 1}], "sol": "&bull; (4x + 3x) + (2 + 3) = 7x + 5<br>&bull; (5x + 2x) + (8 &minus; 5) = 7x + 3<br>&bull; (9x &minus; 2x) + 5 = 7x + 5<br>&bull; (6x + x) + (1 + 2) = 7x + 3", "no": 98}, {"st": 5, "type": "kat", "q": "Harga 1 kg beras <i>p</i> rupiah dan 1 kg gula <i>q</i> rupiah.<br>Tentukan benar atau salah.", "cats": ["Benar", "Salah"], "items": [{"t": "Harga 3 kg beras = 3p", "c": 0}, {"t": "Harga 2 kg beras dan 4 kg gula = 2p + 4q", "c": 0}, {"t": "Harga 2 kg beras dan 4 kg gula = 6pq", "c": 1}, {"t": "Harga 5 kg gula = 5q", "c": 0}], "sol": "Banyak barang menjadi koefisien, jenis barang menjadi variabel.<br>&bull; 3 kg beras = 3p &rarr; Benar.<br>&bull; 2p + 4q &rarr; Benar.<br>&bull; 6pq salah, beras dan gula adalah suku tidak sejenis &rarr; Salah.<br>&bull; 5 kg gula = 5q &rarr; Benar.", "no": 99}, {"st": 5, "type": "kat", "q": "Tentukan apakah setiap bentuk berikut sudah sederhana atau masih bisa disederhanakan.", "cats": ["Sudah sederhana", "Masih bisa disederhanakan"], "items": [{"t": "5a + 2b", "c": 0}, {"t": "3x + 4x &minus; 1", "c": 1}, {"t": "7m &minus; 9", "c": 0}, {"t": "2y + 5 + 3y", "c": 1}], "sol": "Masih bisa disederhanakan jika ada suku sejenis:<br>&bull; 5a + 2b &rarr; tidak sejenis &rarr; sudah sederhana<br>&bull; 3x + 4x &rarr; sejenis &rarr; masih bisa (jadi 7x &minus; 1)<br>&bull; 7m &minus; 9 &rarr; sudah sederhana<br>&bull; 2y dan 3y sejenis &rarr; masih bisa (jadi 5y + 5)", "no": 100}];
+
+const ST_NAMES = {
+  1:"Unsur Bentuk Aljabar", 2:"Suku Sejenis", 3:"Penjumlahan",
+  4:"Pengurangan", 5:"Menyederhanakan & Soal Cerita"
+};
+const TYPE_NAMES = { pg:"Pilihan Ganda", mcma:"PGK MCMA", kat:"PGK Kategori" };
+const HINTS = {
+  pg: "Pilih satu jawaban yang paling tepat.",
+  mcma: "Jawaban benar bisa lebih dari satu. Centang semua yang benar.",
+  kat: "Tentukan kategori untuk setiap pernyataan."
+};
+
+let filter = 0;
+let idx = 0;
+let state = {};   // no -> {picked, correct, checked}
+
+function pool(){
+  return filter === 0 ? QUESTIONS : QUESTIONS.filter(q => q.st === filter);
+}
+function save(){
+  try { localStorage.setItem("p14state", JSON.stringify(state)); } catch(e){}
+}
+function load(){
+  try {
+    const s = localStorage.getItem("p14state");
+    if (s) state = JSON.parse(s) || {};
+  } catch(e){ state = {}; }
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.querySelectorAll('section.page').forEach(s => s.classList.remove('on'));
+    document.getElementById(b.dataset.go).classList.add('on');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* ---------- render soal ---------- */
+function render(){
+  const list = pool();
+  if (idx < 0) idx = 0;
+  if (idx >= list.length) idx = list.length - 1;
+  const q = list[idx];
+  const st = state[q.no] || null;
+  const box = document.getElementById('qcard');
+
+  let html = '';
+  html += '<div class="qtop">';
+  html += '<span class="qno">Soal ' + q.no + ' dari 100 &middot; Sub-topik ' + q.st + ': ' + ST_NAMES[q.st] + '</span>';
+  html += '<span class="tag ' + q.type + '">' + TYPE_NAMES[q.type] + '</span>';
+  html += '</div>';
+  html += '<div class="qtext">' + q.q + '</div>';
+  html += '<div class="hintline">' + HINTS[q.type] + '</div>';
+
+  if (q.type === 'pg' || q.type === 'mcma'){
+    const inputType = q.type === 'pg' ? 'radio' : 'checkbox';
+    const picked = st ? st.picked : [];
+    q.opts.forEach((o, i) => {
+      let cls = 'opt';
+      let mark = '';
+      const isPicked = picked.indexOf(i) > -1;
+      if (st && st.checked){
+        const isAns = q.type === 'pg' ? (i === q.ans) : (q.ans.indexOf(i) > -1);
+        if (isAns){ cls += ' right'; mark = '<span class="mark">&#10004;</span>'; }
+        else if (isPicked){ cls += ' wrong'; mark = '<span class="mark">&#10007;</span>'; }
+      } else if (isPicked){ cls += ' sel'; }
+      html += '<label class="' + cls + '">'
+            + '<input type="' + inputType + '" name="opt" value="' + i + '"'
+            + (isPicked ? ' checked' : '') + (st && st.checked ? ' disabled' : '') + '>'
+            + '<span class="lbl">' + o + '</span>' + mark + '</label>';
+    });
+  } else {
+    const picked = st ? st.picked : [];
+    html += '<table class="kat"><thead><tr><th>Pernyataan</th>';
+    q.cats.forEach(c => { html += '<th>' + c + '</th>'; });
+    html += '</tr></thead><tbody>';
+    q.items.forEach((it, i) => {
+      let rowcls = '';
+      if (st && st.checked) rowcls = (picked[i] === it.c) ? 'right' : 'wrong';
+      html += '<tr class="' + rowcls + '"><td>' + it.t + '</td>';
+      q.cats.forEach((c, ci) => {
+        html += '<td><input type="radio" name="kat' + i + '" value="' + ci + '"'
+             + (picked[i] === ci ? ' checked' : '')
+             + (st && st.checked ? ' disabled' : '') + '></td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    if (st && st.checked){
+      html += '<p style="font-size:.86rem;color:#4b5568;margin:8px 0 0">Kunci: ';
+      html += q.items.map(it => it.t.replace(/<[^>]+>/g,'') + ' &rarr; <b>' + q.cats[it.c] + '</b>').join(' &nbsp;|&nbsp; ');
+      html += '</p>';
+    }
+  }
+
+  html += '<div class="verdict" id="verdict"></div>';
+  if (!st || !st.checked){
+    html += '<div style="margin-top:16px"><button class="btn primary" id="btnCheck">Periksa jawaban</button></div>';
+  }
+  html += '<details class="sol"' + (st && st.checked && !st.correct ? ' open' : '') + '>'
+        + '<summary>Lihat langkah penyelesaian</summary>'
+        + '<div class="inner">' + q.sol + '</div></details>';
+
+  box.innerHTML = html;
+
+  if (st && st.checked) showVerdict(st.correct);
+
+  const chk = document.getElementById('btnCheck');
+  if (chk) chk.addEventListener('click', () => check(q));
+
+  box.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('change', () => {
+      if (q.type !== 'kat'){
+        box.querySelectorAll('.opt').forEach(l => l.classList.remove('sel'));
+        box.querySelectorAll('.opt input:checked').forEach(c => c.closest('.opt').classList.add('sel'));
+      }
+    });
+  });
+
+  document.getElementById('btnPrev').disabled = (idx === 0);
+  document.getElementById('btnNext').disabled = (idx === list.length - 1);
+  buildPager();
+  updateProgress();
+}
+
+function warn(msg){
+  const v = document.getElementById('verdict');
+  if (!v) return;
+  v.className = 'verdict show warnbox';
+  v.innerHTML = msg;
+}
+
+function showVerdict(ok){
+  const v = document.getElementById('verdict');
+  if (!v) return;
+  v.className = 'verdict show ' + (ok ? 'ok' : 'no');
+  v.innerHTML = ok
+    ? '&#10004; Benar. Lanjut ke soal berikutnya.'
+    : '&#10007; Belum tepat. Buka langkah penyelesaian di bawah, lalu kerjakan ulang soal sejenis.';
+}
+
+function check(q){
+  const box = document.getElementById('qcard');
+  let picked, correct;
+  if (q.type === 'pg'){
+    const sel = box.querySelector('.opt input:checked');
+    if (!sel){ warn('Pilih satu jawaban dulu.'); return; }
+    picked = [parseInt(sel.value)];
+    correct = (picked[0] === q.ans);
+  } else if (q.type === 'mcma'){
+    picked = Array.from(box.querySelectorAll('.opt input:checked')).map(i => parseInt(i.value));
+    if (picked.length === 0){ warn('Centang minimal satu jawaban yang menurutmu benar.'); return; }
+    const a = q.ans.slice().sort((x,y)=>x-y).join(',');
+    correct = (picked.slice().sort((x,y)=>x-y).join(',') === a);
+  } else {
+    picked = [];
+    for (let i = 0; i < q.items.length; i++){
+      const sel = box.querySelector('input[name="kat' + i + '"]:checked');
+      if (!sel){ warn('Masih ada pernyataan yang belum dipilih kategorinya.'); return; }
+      picked.push(parseInt(sel.value));
+    }
+    correct = q.items.every((it, i) => picked[i] === it.c);
+  }
+  state[q.no] = { picked: picked, correct: correct, checked: true };
+  save();
+  render();
+}
+
+function buildPager(){
+  const list = pool();
+  const p = document.getElementById('pager');
+  let h = '';
+  list.forEach((q, i) => {
+    let c = 'pager-btn';
+    if (i === idx) c = 'cur';
+    else if (state[q.no] && state[q.no].checked) c = state[q.no].correct ? 'done' : 'err';
+    h += '<button class="' + c + '" data-i="' + i + '">' + q.no + '</button>';
+  });
+  p.innerHTML = h;
+  p.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => { idx = parseInt(b.dataset.i); render(); scrollTop(); });
+  });
+}
+
+function updateProgress(){
+  const list = pool();
+  const done = list.filter(q => state[q.no] && state[q.no].checked).length;
+  const right = list.filter(q => state[q.no] && state[q.no].correct).length;
+  document.getElementById('progFill').style.width = (list.length ? (done / list.length * 100) : 0) + '%';
+  document.getElementById('progText').textContent = done + ' dari ' + list.length + ' soal dikerjakan';
+  document.getElementById('scoreText').textContent = 'Benar: ' + right + (done ? ' (' + Math.round(right / done * 100) + '%)' : '');
+}
+
+function scrollTop(){
+  document.getElementById('p-latihan').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.getElementById('btnPrev').addEventListener('click', () => { idx--; render(); scrollTop(); });
+document.getElementById('btnNext').addEventListener('click', () => { idx++; render(); scrollTop(); });
+document.getElementById('selSt').addEventListener('change', e => {
+  filter = parseInt(e.target.value); idx = 0; render();
+});
+let resetArmed = false, resetTimer = null;
+const btnReset = document.getElementById('btnReset');
+btnReset.addEventListener('click', () => {
+  if (!resetArmed){
+    resetArmed = true;
+    btnReset.textContent = 'Yakin? Tekan sekali lagi';
+    btnReset.style.borderColor = '#b03b36';
+    btnReset.style.color = '#b03b36';
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(disarmReset, 4000);
+    return;
+  }
+  disarmReset();
+  state = {}; save(); idx = 0; render();
+});
+function disarmReset(){
+  resetArmed = false;
+  btnReset.textContent = 'Ulang dari awal';
+  btnReset.style.borderColor = '';
+  btnReset.style.color = '';
+}
+
+/* tabel perkalian */
+(function(){
+  let h = '<table class="kali"><tr><th>&times;</th>';
+  for (let j = 1; j <= 10; j++) h += '<th>' + j + '</th>';
+  h += '</tr>';
+  for (let i = 1; i <= 10; i++){
+    h += '<tr><th>' + i + '</th>';
+    for (let j = 1; j <= 10; j++)
+      h += '<td' + (i === j ? ' class="diag"' : '') + '>' + (i * j) + '</td>';
+    h += '</tr>';
+  }
+  h += '</table>';
+  document.getElementById('kaliBox').innerHTML = h;
+})();
+
+function snapshotState(){ return { state: state, idx: idx, filter: filter }; }
+
+function boot(d){
+  load();
+  if (d && d.state && Object.keys(d.state).length) state = d.state;
+  if (d && typeof d.filter === 'number'){
+    filter = d.filter;
+    const sel = document.getElementById('selSt');
+    if (sel) sel.value = String(filter);
+  }
+  if (d && typeof d.idx === 'number') idx = d.idx;
+  render();
+  try { window.claude?.hot?.snapshot(snapshotState); } catch(e){}
+}
+
+try {
+  if (window.claude?.hot?.ready) window.claude.hot.ready(boot);
+  else boot({});
+} catch(e){ boot({}); }
+</script>
+</body>
+</html>
